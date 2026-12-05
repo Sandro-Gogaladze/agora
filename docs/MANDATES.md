@@ -10,37 +10,51 @@ It's on when `data/payments.json` has `"flow": "mandate"` (the default). `"flow"
 
 ## The flow
 
+In the chat, four cards in this order, and nothing to fill in: the mandate, the top picks, my choice, the payment.
+
 ```
-Buyer: "Dinner tonight: flowers, chocolates and wine by 19:00, max 200 ₾"
-   │
-   │ search_catalog, get_product, get_merchant, show_products     (discovery, unchanged)
-   ▼
-create_mandate(user_request = the buyer's words, categories, max_total_gel, valid_until, planned_items)
-   │ Agora checks the draft against the buyer's own words (amount, categories, deadline),
-   │ the chat caps, and that every planned item is real and its shop is verified
-   ▼
-Card in the chat: the rules, the planned items, "Approve at your bank"
+Buyer: "A bottle of dry Saperavi for dinner tomorrow, delivered to Vake by 19:00, up to 80 lari"
    │
    ▼
-/mandate/AGM-…            Agora: choose your bank (BOG or TBC, demo)
+create_mandate(user_request = the buyer's words, categories, max_total_gel, valid_until, delivery_area)
+   │ first, before any search. Agora checks the draft against the buyer's own words (amount,
+   │ categories, deadline) and the chat caps; payees = verified shops that state a delivery price
+   ▼
+Card 1, the mandate: its fields as in a commercial VRP consent (total limit, max per payment,
+   │ valid until, payees, categories, payments) and two bank buttons (BOG, TBC)
+   ▼
+/mandate/AGM-…?bank=tbc-demo      straight to that bank (Agora's chooser page stays for other entries)
    │ POST /sandbox-bank/v1/agentic-mandates  → TBC-AG-… (awaiting_authorisation)
    ▼
-/sandbox-bank/mandates/TBC-AG-…   the bank's consent: the rules it will enforce, the shops,
-   │                               the planned items, the account → "Confirm with Face ID"
+/sandbox-bank/mandates/TBC-AG-…   the bank's consent: Initiator, VRPType, ValidFrom/ToDateTime,
+   │                               MaximumIndividualAmount, PeriodicLimits, Currency, Reference,
+   │                               CreditorAccount (the shops), DebtorAccount (the buyer's account),
+   │                               SCA; then what the bank also checks → "Confirm with Face ID"
    ▼
-Face ID (simulated) → mandate active → signed callback to Agora → /mandate/AGM-…/done
+Face ID (simulated) → mandate active → signed callback to Agora → /mandate/AGM-…/done, which
+   │ closes its own tab (the tab keeps one history entry from the chat to here, so browsers allow it)
    │
-   │ the card sees "active" (get_mandate every 2.5 s) and tells the assistant to go on
+   │ the card sees "active" (get_mandate every 2 s), turns green and posts
+   │ "Approved at my bank (mandate AGM-…). Go ahead." by itself: the chat goes on, no typing
    ▼
-For each shop:  create_checkout(items, delivery) → pay(mandate_id, checkout_token, payer)
-   │ Agora checks the signed cart and its live price check, then sends one payment request
-   │ to the bank under the mandate; the bank checks it and pays the shop, or refuses with a code
+search_catalog(mandate_id)        only what the mandate can pay: its shops and categories,
+   │                               deliverable at a stated price, within the total with delivery
+   ▼
+Card 2, show_products: the top 3–5 (photo, name, shop link, price)
+   ▼
+Card 3, show_best_pick: "My choice · buying this one", the reason, price + delivery, "fits your mandate"
+   ▼
+Card 4, buy(mandate_id, product_id): prices delivery to the buyer's area, checks the item on the
+   │ shop's site, pays under the mandate. The bank checks the payment against the mandate; the card
+   │ ticks each check green (mandate active, shop, category, 18+, per payment, budget, payments
+   │ left, the bank paid), then "Paid"; or shows the check that failed
    ▼
 Paid = ordered: the order goes to the shop (sandbox: its Agora merchant page, /merchant/<id>)
-   │
-   ▼
-get_mandate → a two- or three-line receipt: paid per shop, arrival, budget left
 ```
+
+After the mandate, the buyer does nothing: no second approval, no delivery or pickup choice, no form. Delivery goes to the address the buyer gave, else to the profile of the account that approved (sandbox: the test buyer's demo address). The same product is never paid twice under one mandate.
+
+The older path still works and is what `scripts/demo-mandate.ts` scenes 1–6 play: picks first, `create_mandate` with `planned_items`, then `create_checkout` and `pay` per shop. In the mandate flow those two tools are callable but not listed, so assistants follow the four-card path.
 
 The buyer can pause, resume or revoke the mandate in the bank app at any time (`/sandbox-bank/app`). A shop refunds from its merchant page; the money goes back to the account that paid, and the mandate gets that budget back.
 
@@ -48,13 +62,15 @@ The buyer can pause, resume or revoke the mandate in the bank app at any time (`
 
 | Tool | What it does |
 |---|---|
-| `create_mandate` | Drafts one task mandate from the buyer's own words and the planned items; returns the card with "Approve at your bank" |
-| `get_mandate` | Status, rules, budget and payments left, each shop's order, the audit trail and the AP2-shaped objects |
-| `pay` | Pays one shop's checkout under the mandate (`checkout_token` from `create_checkout`) |
+| `create_mandate` | Drafts one task mandate from the buyer's own words, first; returns the mandate card with its fields and the bank buttons |
+| `show_best_pick` | The one pick the assistant chooses, as a card that stands out, with whether it fits the mandate |
+| `buy` | Buys one product under the active mandate in one step (delivery priced, item checked live, paid); the card shows each mandate check |
+| `get_mandate` | Status, rules, budget and payments left, each shop's order, the audit trail and the AP2-shaped objects (text only) |
+| `pay` | Unlisted. Pays one shop's checkout under the mandate (`checkout_token` from `create_checkout`) |
 | `revoke_mandate` | Stops the mandate (the buyer asked) |
 | `request_refund` | Refunds a paid order, to the account that paid |
 
-With `"flow": "mandate"`, `start_payment` and `get_payment_status` are not listed: there is nothing to approve per payment.
+With `"flow": "mandate"`, `start_payment` and `get_payment_status` are not listed (there is nothing to approve per payment), and `create_checkout` and `pay` are callable but unlisted. The cards come from their own view, `src/shop/agent-view.html` (`ui://georgian-shops/agent-…`).
 
 ### Example: `create_mandate`
 

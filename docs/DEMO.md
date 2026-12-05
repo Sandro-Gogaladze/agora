@@ -7,7 +7,7 @@ Everything money-related is a sandbox and says DEMO on screen. The shops and pro
 **Before recording**
 
 ```bash
-node scripts/demo-mandate.ts    # must end "OK: 49 passed, 0 failed"; it also leaves a clean sandbox
+node scripts/demo-mandate.ts    # must end "OK: 64 passed, 0 failed"; it also leaves a clean sandbox
 node src/shop/http.ts           # :8787: the MCP, the bank, the Agora pages
 ```
 
@@ -15,8 +15,8 @@ Open `http://localhost:8787/demo`, press **Reset demo**, then connect the shop M
 
 **Scenes**
 
-1. **Ask (30 s).** *"Dinner tonight: flowers, chocolates and wine by 19:00, max 200 ₾."* The assistant shows three picks from three shops (Songflowers roses, Lilat's Raffaello box, 8000 Vintages' Malasi Saperavi), then one card: the rules and "Approve at your bank". Click it: choose TBC → the bank's consent (the rules it will enforce, the 13 shops, the planned items) → **Confirm with Face ID**.
-2. **Paid ×3 (30 s).** Back in the chat, the assistant pays each shop on its own: 75.00 + 70.00 + 35.65 = 180.65 ₾, 19.35 ₾ left, no more approvals. Show the bank app's notifications (`/sandbox-bank/app?bank=tbc-demo`) and Songflowers' Agora page (`/merchant/songflowers`): the order arrived, paid.
+1. **Ask, then approve once (40 s).** *"A bottle of dry Saperavi for dinner tomorrow, delivered to Vake by 19:00, up to 80 lari."* The assistant asks the bank first: one card with the mandate's fields (total limit, max per payment, valid until, the shops, the category, payments) and two bank buttons. Press **TBC Bank**: the bank's consent shows the same fields as a commercial VRP consent (with their names: `MaximumIndividualAmount`, `ValidToDateTime`, `CreditorAccount`…) → **Confirm with Face ID** → green, and the tab closes itself. Back in the chat the card is green and has already said "Approved at my bank": the assistant carries on with no typing.
+2. **Find, choose, pay (40 s).** Still in that reply: the top 3–5 as small cards (photo, name, shop, price), then **My choice** (stands out, "fits your mandate"), then "Starting the order and payment" and the payment card: the bank's checks against the mandate turn green one by one, then **Paid** (item + delivery, 34.10 ₾ left). Show the bank app's notification (`/sandbox-bank/app?bank=tbc-demo`) and the shop's Agora page (`/merchant/8000vintages`): the order arrived, paid. The older three-shop version (*"Dinner tonight: flowers, chocolates and wine by 19:00, max 200 ₾"*, picks first, then the mandate) still runs in `scripts/demo-mandate.ts`.
 3. **The bank says no (30 s).** Approve a second mandate at Bank of Georgia. A flower page carries planted text telling the assistant to buy a Biblusi voucher too: the bank refuses `PAYEE_NOT_ALLOWED`, and the suggested 8000 Vintages gift card `CATEGORY_NOT_ALLOWED`. Show both in the control room (`/agora/control`).
 4. **A decline, and a fallback (20 s).** In the bank app's Demo tab, decline the next payment to Songflowers. The assistant gets `BANK_DECLINED` with alternatives in the mandate and pays Amelie instead.
 5. **Stop it (15 s).** Revoke the mandate in the bank app: the next payment gets `MANDATE_REVOKED`; the signed callback shows in the control room.

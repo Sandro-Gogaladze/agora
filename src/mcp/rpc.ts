@@ -17,6 +17,8 @@ export interface ToolDef {
    * view `structuredContent` and the model `content`; without this, `content` is the same data as JSON.
    */
   modelText?: (out: any) => string;
+  /** Callable, but left out of tools/list (kept for scripts and older clients). */
+  hidden?: boolean;
 }
 
 export interface ResourceDef {
@@ -66,7 +68,7 @@ export function createHandler(spec: ServerSpec) {
   }
 
   function listTools() {
-    return Object.entries(spec.tools).map(([name, t]) => ({
+    return Object.entries(spec.tools).filter(([, t]) => !t.hidden).map(([name, t]) => ({
       name,
       ...(t.title ? { title: t.title } : {}),
       description: t.description,

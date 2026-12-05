@@ -31,7 +31,7 @@ export interface PaymentsConfig {
   bank: { name: string; code: string };
   banks: BankConfig[];
   expiry_minutes: number;
-  test_buyers: { name: string; account: string; balance_gel: number; birth_year?: number; note?: string }[];
+  test_buyers: { name: string; account: string; balance_gel: number; birth_year?: number; note?: string; phone?: string; address?: string }[];
   merchants: Record<string, { iban: string; holder?: string }>;
 }
 
@@ -70,6 +70,13 @@ export function merchantAccount(merchantId: string, merchantName: string): { iba
 
 export const buyerAccounts = () =>
   paymentsConfig().test_buyers.map(b => ({ name: b.name, iban: georgianIban(paymentsConfig().bank.code, b.account), balance: b.balance_gel, note: b.note, birth_year: b.birth_year }));
+
+/** The delivery details on file for a test buyer's account (sandbox profile), by IBAN. */
+export function buyerProfile(iban: string | undefined): { name: string; phone?: string; address?: string } | undefined {
+  const c = paymentsConfig();
+  const b = c.test_buyers.find(x => georgianIban(c.bank.code, x.account) === iban);
+  return b ? { name: b.name, ...(b.phone ? { phone: b.phone } : {}), ...(b.address ? { address: b.address } : {}) } : undefined;
+}
 
 // Where the bank's pages live: PUBLIC_URL if set, otherwise the address the HTTP server was reached at
 // (Cloud Run), or the local bank server started next to a stdio server.

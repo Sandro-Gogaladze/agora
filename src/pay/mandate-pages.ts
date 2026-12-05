@@ -1,9 +1,13 @@
 // The screens of an agent-payment mandate, in the BOG and TBC demo style of demo-pages.ts:
-//   Agora   /mandate/<id>                choose your bank (same pattern as the payment chooser)
-//   bank    /sandbox-bank/mandates/<id>  consent: who asks, the rules in plain words, the shops, the planned
-//                                        items, the account; "Confirm with Face ID" or "Decline"
+//   Agora   /mandate/<id>                choose your bank (same pattern as the payment chooser);
+//           /mandate/<id>?bank=<id>      straight to that bank (the chat card's bank buttons)
+//   bank    /sandbox-bank/mandates/<id>  consent: the mandate's fields (as in a commercial VRP consent), the
+//                                        shops, the account; "Confirm with Face ID" or "Decline"
 //           …?step=faceid                Face ID (simulated), then back to Agora
-//   Agora   /mandate/<id>/done           "approved: go back to the chat"
+//   Agora   /mandate/<id>/done           approved (or not), then the tab closes itself: the chat card has
+//                                        already seen the approval and carried on.
+// From the chat to the done page the tab keeps ONE history entry (redirects, location.replace, fetch), so
+// the browser lets the done page close it.
 //   bank    /sandbox-bank/app            the bank app: agent payments, a mandate's purchases and refunds,
 //                                        pause / resume / revoke, live notifications, a new standing mandate,
 //                                        demo controls
@@ -50,6 +54,9 @@ select{color:#41484d;background:#fff;border:1px solid #e5e5e5;border-radius:4px;
 .ghost{display:block;width:100%;border:0;background:none;color:${bog ? "#7c848c" : "#8bc7d7"};padding:12px;font-size:12px;cursor:pointer}
 .note{background:#f3f5f5;padding:10px 11px;font-size:11px;color:#344149;border-radius:4px;margin-top:12px}
 .error{font-size:12px;color:#be3030;margin:10px 0 0}
+.lead{font-size:12.5px;color:#55606a;margin:0 0 4px}
+.vrp{border:1px solid #e8e8e8;border-radius:6px;overflow:hidden}.vrp .r{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;padding:8px 11px;border-bottom:1px solid #eee;align-items:baseline}.vrp .r:last-child{border:0}.vrp .k{font-size:12px;color:#55606a}.vrp .v{font-size:12.5px;font-weight:600;text-align:right;overflow-wrap:anywhere}.vrp .c{grid-column:1/-1;font:10px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9aa3ab}
+.fc{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9aa3ab;font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px}
 .bottom{margin-top:auto;background:${bog ? bar : "#fff"};padding:12px 0 7px}.home{width:130px;max-width:40%;height:4px;border-radius:4px;margin:auto;background:${bog ? "#fff" : "#181818"}}
 .intro{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:${bog ? "#071b2b" : "#fff"};color:${bog ? "#fff" : "#191d22"};padding:50px 16px 20px}.intro h1{font-size:14px;margin:16px 0 5px}.intro p{font-size:11px;max-width:320px;color:${bog ? "#b6c5cf" : "#7c848c"}}
 .loading{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:10px}.progress{width:180px;height:4px;border-radius:4px;background:${bog ? "rgba(255,255,255,.14)" : "#e3f5fc"};overflow:hidden}.progress span{display:block;height:100%;width:0;border-radius:4px;background:${bog ? "#ff9f00" : "#00adee"};animation:fill 1.8s ease-in-out forwards}@keyframes fill{to{width:100%}}
@@ -96,7 +103,7 @@ function shopChips(m: Pick<Mandate, "payees" | "planned_items">) {
   const planned = new Set(m.planned_items.map(p => p.merchant_id));
   const sorted = [...m.payees].sort((a, b) => Number(planned.has(b.merchant_id)) - Number(planned.has(a.merchant_id)));
   return `<div class="shops">${sorted.map(p => `<span class="chip${planned.has(p.merchant_id) ? " plan" : ""}" title="${esc(p.legal_name ?? p.name)} · ${esc(formatIban(p.iban))}">${esc(p.name)}</span>`).join("")}</div>
-${m.payees.length > planned.size ? `<p class="small" style="margin:6px 0 0">Highlighted: planned. The others are allowed as fallbacks, in case a shop can't take the order.</p>` : ""}`;
+${planned.size && m.payees.length > planned.size ? `<p class="small" style="margin:6px 0 0">Highlighted: planned. The others are allowed as fallbacks, in case a shop can't take the order.</p>` : ""}`;
 }
 
 // ---------- Agora: choose your bank ----------
@@ -124,14 +131,18 @@ export function mandateChooserPage(am: AgoraMandate, words?: ChooserWords) {
 export function mandateDonePage(am: AgoraMandate) {
   const ok = am.status === "active" || am.status === "completed" || am.status === "paused";
   const waiting = am.status === "awaiting_authorisation" || am.status === "awaiting_bank";
+  // Approved (or declined): the chat card has seen it already and carried on, so this tab closes itself.
+  // Browsers allow that for a tab with one history entry, which is how the bank screens keep it; where
+  // they don't, the page says the chat has moved on.
+  const closeTab = `<p class="big" id="back">${ok ? "Taking you back to the chat…" : "You can go back to the chat."}</p><script>setTimeout(()=>{window.close();setTimeout(()=>{const b=document.getElementById("back");if(b)b.textContent=${JSON.stringify(ok ? "Done. Your chat has already moved on: you can close this tab." : "You can close this tab and go back to the chat.")}},500)},${ok ? 1800 : 3500})</script>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">${waiting ? `<meta http-equiv="refresh" content="3">` : ""}<title>${ok ? "Approved" : "Mandate"} · Agora · Demo</title><style>body{margin:0;font:14px system-ui;text-align:center;color:#191735;background:#fff}.notice{background:#fff3cd;color:#604400;padding:6px;font-size:10px;font-weight:700;margin:0 -22px}.receipt{max-width:430px;margin:auto;min-height:100dvh;padding:0 22px;overflow:hidden}.check{display:grid;place-items:center;width:70px;height:70px;margin:110px auto 26px;border-radius:50%;background:${ok ? "#83c63f" : waiting ? "#c9c4ef" : "#e46b61"};color:white;font-size:38px}h1{font-size:18px;margin:0 0 8px}p{color:#888;font-size:13px;margin:6px 0}.big{color:#191735;font-size:15px;font-weight:600;margin-top:18px}a{color:#7161f5}@media (min-width:760px){body{background:#f1eff8}.receipt{max-width:760px;min-height:0;margin:40px auto;padding:0 40px 64px;background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(24,6,55,.14)}.notice{margin:0 -40px}.check{margin:72px auto 26px;width:84px;height:84px;font-size:46px}h1{font-size:22px}}</style></head><body><main class="receipt"><div class="notice">DEMO · simulated bank · no real money</div>
-${ok ? `<div class="check">✓</div><h1>Approved at ${esc(bankName(am.bank_id))}</h1><p>Mandate ${esc(am.bank_mandate_id ?? am.id)} · ${esc(mandateRules(am)[0])}</p><p>Until ${esc(tbilisiTime(am.valid_until))}</p><p class="big">Go back to the chat: your assistant pays each shop now.</p><p>You'll see every payment in your bank app. You can pause or stop it there any time.</p>`
+${ok ? `<div class="check">✓</div><h1>Approved at ${esc(bankName(am.bank_id))}</h1><p>Mandate ${esc(am.bank_mandate_id ?? am.id)} · ${esc(mandateRules(am)[0])}</p><p>Until ${esc(tbilisiTime(am.valid_until))}</p>${closeTab}<p>Your assistant now finds and pays within these limits. You'll see every payment in your bank app, and can pause or stop it there any time.</p>`
   : waiting ? `<div class="check">…</div><h1>Waiting for your bank</h1><p>Approve the request in your bank. This page updates by itself.</p><p><a href="/mandate/${esc(am.id)}">Open your bank again</a></p>`
   : am.status === "expired" && !(am.bank_mandate_id && getMandate(am.bank_mandate_id)?.authorised_at)
     ? `<div class="check">×</div><h1>This request has ended</h1><p>Its time ran out (${esc(tbilisiTime(am.valid_until))}, Tbilisi time) before it was approved. Nothing was paid.</p><p class="big">Go back to the chat and ask your assistant for a new one, with a later time.</p>`
   : am.status === "expired"
     ? `<div class="check">×</div><h1>This mandate has ended</h1><p>Its time ran out (${esc(tbilisiTime(am.valid_until))}, Tbilisi time). Nothing more can be paid under it; payments already made stay paid.</p><p class="big">Go back to the chat if you need anything else.</p>`
-  : `<div class="check">×</div><h1>Not approved</h1><p>The mandate is ${esc(am.status)}. Nothing can be paid under it.</p><p class="big">Go back to the chat if you want to try again.</p>`}
+  : `<div class="check">×</div><h1>Not approved</h1><p>The mandate is ${esc(am.status)}. Nothing can be paid under it.</p>${closeTab}`}
 </main></body></html>`;
 }
 
@@ -144,6 +155,18 @@ function accountSelect(accounts: { name: string; iban: string; balance: number }
 
 const accountsNow = (s: State = load()) => buyerAccounts().map(b => ({ ...b, balance: s.accounts[b.iban]?.balance ?? b.balance }));
 
+// Posts a form without adding a history entry, then replaces the page with where the bank sends the
+// buyer (Agora's done page), so the done page may close the tab. An error page replaces this one.
+const SAME_TAB = (m: Mandate) => `<script>
+async function post(form,data){
+  try{
+    const r=await fetch(location.pathname,{method:"POST",redirect:"manual",headers:{"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data||new FormData(form)).toString()});
+    if(r.type==="opaqueredirect"||(r.status>=300&&r.status<400)){location.replace(${JSON.stringify(m.return_url ?? `/sandbox-bank/app?bank=${m.bank_id}`).replace(/</g, "\\u003c")});return}
+    const t=await r.text();document.open();document.write(t);document.close();
+  }catch{form.submit()}
+}
+</script>`;
+
 export function consentPage(m: Mandate, step: string | null, error?: string, account?: string, onBehalf = "On behalf of your shopping assistant.") {
   const bog = isBog(m.bank_id);
   if (step !== "review" && step !== "faceid" && !error) {
@@ -152,23 +175,49 @@ export function consentPage(m: Mandate, step: string | null, error?: string, acc
   }
   if (step === "faceid" && account) {
     return shell(m.bank_id, "Face ID", `<section class="face"><div class="scan" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="${bog ? "#fff" : "#191d22"}" stroke-width="4" stroke-linecap="round"><path d="M8 34V20a12 12 0 0 1 12-12h14M86 8h14a12 12 0 0 1 12 12v14M112 86v14a12 12 0 0 1-12 12H86M34 112H20a12 12 0 0 1-12-12V86"/><g class="face-line"><path d="M42 44v8M78 44v8M60 46v18h-5M46 82c8 7 20 7 28 0"/></g><g class="ok-mark" stroke="${bog ? "#ff9f00" : "#00adee"}" stroke-width="6"><path d="M38 62l15 15 30-32"/></g></svg><div class="beam"></div></div><b>Face ID</b><p>Confirming it's you (simulated in this demo)</p>
-<form method="post" id="ok"><input type="hidden" name="action" value="approve"><input type="hidden" name="account" value="${esc(account)}"><noscript><button class="primary">Continue</button></noscript></form></section><script>setTimeout(()=>document.getElementById("ok").submit(),2900)</script>`);
+<form method="post" id="ok"><input type="hidden" name="action" value="approve"><input type="hidden" name="account" value="${esc(account)}"><noscript><button class="primary">Continue</button></noscript></form></section><script>setTimeout(()=>post(document.getElementById("ok")),2900)</script>${SAME_TAB(m)}`);
   }
-  const content = `${topBar(m.bank_id, "Agent payments", `<form method="post" style="margin:0"><button class="close" name="action" value="decline" aria-label="Decline" style="color:${bog ? "#fff" : "#00adee"}">×</button></form>`)}
+  const task = m.kind === "task", reg = mandatesConfig().initiator.registration;
+  const unit = m.period ? m.period.unit[0].toUpperCase() + m.period.unit.slice(1) : "";
+  const vrp: [string, string, string][] = [
+    ["Initiated by", `${m.initiator.name} · payment initiation provider`, `Initiator (PISP)${reg ? " · " + reg : ""}`],
+    ["Type", task ? "Commercial VRP · one purchase" : "Commercial VRP · recurring", "VRPType"],
+    ["Valid from", tbilisiTime(m.created_at), "ValidFromDateTime"],
+    ["Valid until", tbilisiTime(m.valid_until), "ValidToDateTime"],
+    ["Max per payment", gel(m.max_per_payment_gel), "MaximumIndividualAmount"],
+    ["Total limit", task ? `${gel(m.max_total_gel ?? 0)} for the whole mandate` : `${gel(m.period!.max_gel)} a ${m.period!.unit}`, task ? "PeriodicLimits · PeriodAlignment Consent" : `PeriodicLimits · PeriodType ${unit} · Calendar`],
+    ["Currency", "GEL", "Currency"],
+    ["Reference", m.agora_mandate_id ?? m.id, "RemittanceInformation.Reference"],
+    ["Confirm with", "Face ID", "PSUAuthenticationMethods (SCA)"],
+  ];
+  const alcohol = m.categories.some(c => c === "wine" || c === "spirits");
+  const also = [
+    ...(m.categories.some(c => c !== "other") ? [`Only ${m.categories.map(catWord).join(", ")}`] : []),
+    `At most ${m.max_payments} payment${m.max_payments === 1 ? "" : "s"}`,
+    ...(alcohol ? ["The account holder is 18 or older (alcohol)"] : []),
+    "You can pause or stop it any time in the app",
+  ];
+  const content = `${topBar(m.bank_id, "Agent payments", `<form method="post" class="decline" style="margin:0"><button class="close" name="action" value="decline" aria-label="Decline" style="color:${bog ? "#fff" : "#00adee"}">×</button></form>`)}
 <div class="body"><div class="sheet"><div class="cols"><div>
-<h1>Allow ${esc(m.initiator.name)} to pay for you?</h1>
-<div class="who"><span class="mark">A</span><div><b>${esc(m.initiator.name)}</b> · payment initiation<div class="small">${esc(onBehalf)} Registered payment provider (sandbox).</div></div></div>
+<h1>Approve a payment mandate</h1>
+<p class="lead">${esc(m.initiator.name)} asks to pay shops from your account for you, only within the limits below. ${esc(bankName(m.bank_id))} checks every payment against them. ${esc(onBehalf)}</p>
 ${m.user_request ? `<div class="quote">You asked: “${esc(m.user_request)}”</div>` : ""}
-<h2>The rules your bank will enforce</h2>${rulesFor(m)}
-<h2>Shops (${m.payees.length})</h2>${shopChips(m)}
+<h2>The mandate<span class="fc">commercial VRP consent</span></h2>
+<div class="vrp">${vrp.map(([k, v, c]) => `<div class="r"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><span class="c">${esc(c)}</span></div>`).join("")}</div>
+<h2>Also checked by your bank</h2><ul class="rules">${also.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
 </div><div>
-${m.planned_items.length ? `<h2 style="margin-top:0">Planned purchases</h2>${plannedTable(m)}` : ""}
-<form method="post"><h2>Pay from</h2>${accountSelect(accountsNow(), account)}
-<div class="note">Your bank checks every payment: the shop and its account, the amount, the time and the number of payments. Item categories are declared by ${esc(m.initiator.name)} and kept for disputes.</div>
+<h2 style="margin-top:0">Pay to: ${m.payees.length === 1 ? esc(m.payees[0].name) : `${m.payees.length} verified shops`}<span class="fc">CreditorAccount</span></h2>${shopChips(m)}
+${m.planned_items.length ? `<h2>Planned purchases</h2>${plannedTable(m)}` : ""}
+<form method="post" id="consent"><h2>Pay from<span class="fc">DebtorAccount</span></h2>${accountSelect(accountsNow(), account)}
+<div class="note">Each payment goes from your account straight to the shop's own account. ${esc(m.initiator.name)} never holds your money and never sees your login.</div>
 ${error ? `<p class="error">${esc(error)}</p>` : ""}
 <button class="primary" name="action" value="confirm">Confirm with Face ID</button></form>
-<form method="post"><button class="ghost" name="action" value="decline">Decline</button></form>
-</div></div></div></div>`;
+<form method="post" class="decline"><button class="ghost" name="action" value="decline">Decline</button></form>
+</div></div></div></div>
+<script>
+document.getElementById("consent").addEventListener("submit",e=>{e.preventDefault();location.replace("?step=faceid&account="+encodeURIComponent(e.target.querySelector("select").value))});
+document.querySelectorAll("form.decline").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const b=new FormData();b.set("action","decline");post(f,b)}));
+</script>${SAME_TAB(m)}`;
   return shell(m.bank_id, "Agent payments", content);
 }
 
@@ -361,6 +410,12 @@ export async function handleAgoraMandatePages(req: IncomingMessage, res: ServerR
   try {
     const { am } = await refreshAgora(found);
     if (m[2]) { html(res, 200, mandateDonePage(am)); return true; }
+    // From the chat card's bank buttons: straight to that bank's consent screen (a redirect, no new history entry).
+    const direct = req.method === "GET" ? url.searchParams.get("bank") : null;
+    if (direct && (am.status === "awaiting_bank" || am.status === "awaiting_authorisation")) {
+      const out = await beginMandateAtBank(am.id, direct);
+      redirect(res, "done" in out ? `/mandate/${am.id}/done` : out.redirect); return true;
+    }
     if (req.method === "POST") {
       const bank = new URLSearchParams(await readBody()).get("bank") ?? "";
       const out = await beginMandateAtBank(am.id, bank);

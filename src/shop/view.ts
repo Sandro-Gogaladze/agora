@@ -22,6 +22,8 @@ const APP_CLIENT = "https://unpkg.com/@modelcontextprotocol/ext-apps@1.7.5/dist/
 const IMAGE_RESIZER = "https://wsrv.nl";
 
 const HTML = readFileSync(new URL("./view.html", import.meta.url), "utf8").replace("__APP_CLIENT__", APP_CLIENT);
+// The agent-payments view (flow "mandate"): the mandate card, the picks, the best pick and the payment.
+const AGENT_HTML = readFileSync(new URL("./agent-view.html", import.meta.url), "utf8").replace("__APP_CLIENT__", APP_CLIENT);
 
 // The sites the view may load from: the app client, the resizer and every shop's image host.
 function allowedOrigins(): string[] {
@@ -36,6 +38,9 @@ function allowedOrigins(): string[] {
 const VIEW_BASE = "ui://georgian-shops/products";
 export const VIEW_URI = `${VIEW_BASE}-${createHash("sha256").update(HTML).update("\n" + allowedOrigins().join(" ")).digest("hex").slice(0, 10)}`;
 
+const AGENT_BASE = "ui://georgian-shops/agent";
+export const AGENT_VIEW_URI = `${AGENT_BASE}-${createHash("sha256").update(AGENT_HTML).update("\n" + allowedOrigins().join(" ")).digest("hex").slice(0, 10)}`;
+
 /** The view resource, with a CSP that allows the app client, the resizer and the shops' image hosts. */
 export function productView(): ResourceDef {
   return {
@@ -47,6 +52,21 @@ export function productView(): ResourceDef {
     alsoAnswers: (uri) => uri === VIEW_BASE || uri.startsWith(VIEW_BASE + "-"),
     read: () => ({
       text: HTML,
+      _meta: { ui: { csp: { resourceDomains: allowedOrigins() }, prefersBorder: false } },
+    }),
+  };
+}
+
+/** The agent-payments view: mandate card (with its bank), picks, best pick, payment with the mandate checks. */
+export function agentView(): ResourceDef {
+  return {
+    uri: AGENT_VIEW_URI,
+    name: "Agora agent payments view",
+    description: "The bank mandate card, product picks, the chosen pick and the payment checked against the mandate.",
+    mimeType: "text/html;profile=mcp-app",
+    alsoAnswers: (uri) => uri === AGENT_BASE || uri.startsWith(AGENT_BASE + "-"),
+    read: () => ({
+      text: AGENT_HTML,
       _meta: { ui: { csp: { resourceDomains: allowedOrigins() }, prefersBorder: false } },
     }),
   };

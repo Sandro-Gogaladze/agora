@@ -1,15 +1,17 @@
 <!doctype html>
 <!-- Test host for the product view (an MCP App), without a chat client.
      Plays the host side of the MCP Apps protocol for its scenarios (5 wines with reasons, flowers in the compare layout,
-     a 3-shop checkout with bank payments, and a payment the assistant starts, when the test bank is on; in the mandate
-     flow, the task card and a checkout the assistant pays), proxies the
-     view's tool calls to a shop server, and logs messages, context updates and links (approval links: open them yourself).
+     a 3-shop checkout with bank payments, and a payment the assistant starts, when the test bank is on), proxies the
+     view's tool calls to a shop server, and logs messages, context updates and links.
+     In the mandate flow ("flow": "mandate") it plays the chat instead: the buyer's request, the mandate card (its bank
+     buttons open the bank in a new tab: approve there), and, when the card posts "Approved…", the top picks, my choice
+     and the payment, each as its own card, as the assistant would.
        PORT=8787 node src/shop/http.ts
        cd scripts && python3 -m http.server 8765      then open http://localhost:8765/view-harness.html
      Another server: http://localhost:8765/view-harness.html#https://<host>/mcp -->
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Card view harness</title>
 <style>body{font:14px system-ui;margin:16px;background:#faf9f5;color:#222} .wrap{max-width:720px;margin:0 auto 28px} h3{font-size:13px;color:#666;margin:0 0 6px}
-.chat{background:#fff;border:1px solid #e5e2da;border-radius:14px;padding:14px} iframe{width:100%;border:0;display:block;height:60px;background:transparent}
+.chat{background:#fff;border:1px solid #e5e2da;border-radius:14px;padding:14px} .me{margin:0 0 12px auto;max-width:80%;width:fit-content;background:#efece4;padding:9px 13px;border-radius:14px} .say{margin:0 0 10px} iframe{width:100%;border:0;display:block;height:60px;background:transparent}
 iframe.fs{position:fixed;inset:0;width:100vw;height:100vh!important;z-index:10;background:#fff}
 #log{position:fixed;right:8px;bottom:8px;width:330px;max-height:40vh;overflow:auto;font:11px monospace;white-space:pre-wrap;background:#222;color:#cfc;padding:8px;border-radius:8px;z-index:20}</style></head><body>
 <div id="frames"></div><pre id="log"></pre>
@@ -18,58 +20,93 @@ const H = location.hash.slice(1) || "http://localhost:8787/mcp";
 let n = 0;
 const rpc = async (method, params) => (await (await fetch(H, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++n, method, params }) })).json()).result;
 const log = (s) => { const l = document.getElementById("log"); l.textContent += s + "\n"; l.scrollTop = 1e9; window.__log = (window.__log || []).concat(s); };
-const res = (await rpc("resources/list", {})).resources[0];
-const html = (await rpc("resources/read", { uri: res.uri })).contents[0].text;
+const listed = (await rpc("tools/list", {})).tools;
+const tools = listed.map(t => t.name);
+const uriOf = (name) => listed.find(t => t.name === name)?._meta?.ui?.resourceUri;
+const htmlCache = {};
+const viewFor = async (name) => { const uri = uriOf(name) || (await rpc("resources/list", {})).resources[0].uri; return htmlCache[uri] ??= (await rpc("resources/read", { uri })).contents[0].text; };
 const search = async (a) => JSON.parse((await rpc("tools/call", { name: "search_catalog", arguments: a })).content[0].text).results.map(r => r.id);
-const wines = await search({ query: "saperavi qvevri", max_price: 50, limit: 5 });
-const flowers = await search({ category: "flowers", query: "roses", limit: 3 });
-const books = await search({ merchant_id: "biblusi", query: "throne glass", limit: 2 });
-const scenarios = [
-  { label: "show_products — 5 wines with reasons", tool: "show_products", args: { ids: wines, heading: "Dry qvevri Saperavi under 50 ₾", reasons: ["Best value qvevri", "Cellar-aged, 2020", "Lightest of the five", "Qvevri + oak", "Rare Otskhanuri Sapere"], search: { query: "saperavi qvevri", max_price: 50 } } },
-  { label: "show_products — flowers, compare layout", tool: "show_products", args: { ids: flowers, heading: "Red roses in Tbilisi", layout: "compare", reasons: ["Classic, arrives in 90 min", "Biggest bouquet", "In a box"] } },
-  { label: "create_checkout — wine + book + flowers to Vake", tool: "create_checkout", args: { items: [{ id: wines[0], quantity: 2 }, { id: books[0] }, { id: flowers[0] }], delivery_area: "Vake, Tbilisi", deliver_at: "today 19:00", card_message: "Happy birthday, Nino!" } },
-  { label: "create_checkout — pickup at Alcozon (two pickup points)", tool: "create_checkout", args: { items: [{ id: (await search({ merchant_id: "alcozon", query: "saperavi", limit: 1 }))[0] }], fulfilment: "pickup", recipient: { name: "Nino Beridze", phone: "555 12 34 56" } } },
-];
-// When payments are on (test bank): the assistant starts a bank payment itself.
-const tools = (await rpc("tools/list", {})).tools.map(t => t.name);
-if (tools.includes("start_payment")) {
-  const co = JSON.parse((await rpc("tools/call", { name: "create_checkout", arguments: { items: [{ id: books[0] }], delivery_area: "Tbilisi", verify: false } })).content[0].text);
-  const token = co.checkouts?.[0]?.pay?.token;
-  if (token) scenarios.push({ label: "start_payment — the assistant starts a bank payment (test bank)", tool: "start_payment", args: { checkout_token: token, payer: { name: "Test Buyer", phone: "555000000", address: "Test street 1, Tbilisi" } } });
-}
-// Mandate flow (data/payments.json "flow": "mandate"): the task card; approve in the bank page it opens.
-if (tools.includes("create_mandate")) {
-  const lilat = (await search({ merchant_id: "lilat", query: "roses", max_price: 120, limit: 1 }))[0];
-  const wine = (await search({ merchant_id: "8000vintages", query: "saperavi", max_price: 60, limit: 1 }))[0];
-  scenarios.push({ label: "create_mandate — approve once at the bank, then the assistant pays (test bank)", tool: "create_mandate", args: {
-    user_request: "Send roses to my mum in Tbilisi tomorrow and a bottle of Saperavi for dad. Up to 200 lari in total.", categories: ["flowers", "wine"], max_total_gel: 200,
-    planned_items: [{ id: lilat, reason: "for mum" }, { id: wine, reason: "for dad" }] } });
-  scenarios.push({ label: "create_checkout — under a mandate (the assistant pays)", tool: "create_checkout", args: { items: [{ id: lilat }], delivery_area: "Tbilisi", verify: false } });
-}
-for (const s of scenarios) {
-  const result = await rpc("tools/call", { name: s.tool, arguments: s.args });
-  const wrap = Object.assign(document.createElement("div"), { className: "wrap" });
-  wrap.innerHTML = `<h3>${s.label}</h3><div class="chat"></div>`;
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+/** One tool call shown as a card: the view gets the input at once and the result when the call returns. */
+async function card(tool, args, { label, into, onMessage } = {}) {
+  const wrap = Object.assign(document.createElement("div"), { className: into ? "" : "wrap" });
+  if (!into) { wrap.innerHTML = `<h3>${label || tool}</h3><div class="chat"></div>`; document.getElementById("frames").append(wrap); }
+  const host = into || wrap.querySelector(".chat");
   const f = document.createElement("iframe");
   f.setAttribute("sandbox", "allow-scripts allow-popups allow-forms");
-  f.srcdoc = html;
-  wrap.querySelector(".chat").append(f);
-  document.getElementById("frames").append(wrap);
+  f.srcdoc = await viewFor(tool);
+  f.dataset.tool = tool;
+  host.append(f);
   const send = (m) => f.contentWindow.postMessage(m, "*");
+  let result = null, ready = false;
+  const deliver = () => { if (ready && result) send({ jsonrpc: "2.0", method: "ui/notifications/tool-result", params: result }); };
   window.addEventListener("message", async (e) => {
     if (e.source !== f.contentWindow) return;
     const m = e.data; if (!m || m.jsonrpc !== "2.0") return;
-    const reply = (result) => send({ jsonrpc: "2.0", id: m.id, result });
+    const reply = (r) => send({ jsonrpc: "2.0", id: m.id, result: r });
     if (m.method === "ui/initialize") reply({ protocolVersion: m.params?.protocolVersion ?? "2026-01-26", hostCapabilities: { openLinks: {}, serverTools: {}, message: { text: {} }, updateModelContext: { text: {} } }, hostInfo: { name: "harness", version: "1" }, hostContext: { theme: "light", displayMode: "inline", availableDisplayModes: ["inline", "fullscreen"] } });
-    else if (m.method === "ui/notifications/initialized") { send({ jsonrpc: "2.0", method: "ui/notifications/tool-input", params: { arguments: s.args } }); setTimeout(() => send({ jsonrpc: "2.0", method: "ui/notifications/tool-result", params: result }), 300); }
+    else if (m.method === "ui/notifications/initialized") { send({ jsonrpc: "2.0", method: "ui/notifications/tool-input", params: { arguments: args } }); ready = true; deliver(); }
     else if (m.method === "ui/notifications/size-changed") { if (!f.classList.contains("fs")) f.style.height = m.params.height + "px"; }
-    else if (m.method === "ui/open-link") { log("open-link " + m.params.url.slice(0, 120)); reply({}); }
-    else if (m.method === "ui/message") { log("MESSAGE> " + m.params.content[0].text); reply({}); }
+    else if (m.method === "ui/open-link") { log("open-link " + m.params.url.slice(0, 120)); window.__opened = m.params.url; if (window.__openLinks !== false) window.open(m.params.url, "_blank", "noopener"); reply({}); }
+    else if (m.method === "ui/message") { const t = m.params.content[0].text; log("MESSAGE> " + t); reply({}); onMessage?.(t); }
     else if (m.method === "ui/update-model-context") { log("CONTEXT> " + (m.params.content?.[0]?.text || "").slice(0, 300)); reply({}); }
     else if (m.method === "ui/request-display-mode") { f.classList.toggle("fs", m.params.mode === "fullscreen"); log("display " + m.params.mode); reply({ mode: m.params.mode }); send({ jsonrpc: "2.0", method: "ui/notifications/host-context-changed", params: { displayMode: m.params.mode } }); }
     else if (m.method === "tools/call") { log("tools/call " + m.params.name + " " + JSON.stringify(m.params.arguments).slice(0, 140)); const r = await rpc("tools/call", m.params); reply(r); }
     else if (m.id != null) { log("req " + m.method); reply({}); }
   });
+  await sleep(250);   // the call takes a moment: the view shows its placeholder first
+  result = await rpc("tools/call", { name: tool, arguments: args });
+  deliver();
+  return result;
+}
+const bubble = (chat, cls, text) => { const p = Object.assign(document.createElement("p"), { className: cls, textContent: text }); chat.append(p); return p; };
+
+if (tools.includes("buy")) {
+  // The agent-payments chat: mandate first, then everything else in one reply once the card says "Approved".
+  const wrap = Object.assign(document.createElement("div"), { className: "wrap" });
+  wrap.innerHTML = `<h3>Agent payments: the whole chat</h3><div class="chat"></div>`;
+  document.getElementById("frames").append(wrap);
+  const chat = wrap.querySelector(".chat");
+  const words = new URLSearchParams(location.search).get("ask") || "Buy a bottle of dry Saperavi for dinner tomorrow, delivered to Vake by 19:00. Up to 80 lari.";
+  bubble(chat, "me", words);
+  bubble(chat, "say", "I'll ask your bank for one approval that covers this purchase. Approve it below with Face ID (demo bank, no real money).");
+  await card("create_mandate", { user_request: words, categories: ["wine"], max_total_gel: 80, delivery_area: "Vake, Tbilisi" }, { into: chat, onMessage: (t) => go(t) });
+  let went = false;
+  async function go(said) {
+    if (went) return; went = true;
+    bubble(chat, "me", said);
+    const id = said.match(/AGM-[0-9A-F]{6}/)?.[0];
+    const ids = (await search({ query: "saperavi", mandate_id: id, limit: 4 }));
+    bubble(chat, "say", "Here are the best dry Saperavis your mandate allows:");
+    await card("show_products", { ids, reasons: ["Best value", "Cellar-aged", "Lightest", "Qvevri"], heading: "Dry Saperavi for dinner" }, { into: chat });
+    await sleep(600);
+    bubble(chat, "say", "I'm choosing the first one: dry, food-friendly, and it fits your budget with delivery.");
+    await card("show_best_pick", { product_id: ids[0], reason: "A dry Saperavi that suits dinner, from a shop that delivers to Vake in time.", mandate_id: id }, { into: chat });
+    await sleep(600);
+    bubble(chat, "say", "Starting the order and payment now, under your mandate.");
+    await card("buy", { mandate_id: id, product_id: ids[0], verify: false }, { into: chat });
+    await sleep(2800);
+    bubble(chat, "say", "Done: paid and ordered. It arrives tomorrow by 19:00.");
+    log("flow done");
+  }
+} else {
+  const wines = await search({ query: "saperavi qvevri", max_price: 50, limit: 5 });
+  const flowers = await search({ category: "flowers", query: "roses", limit: 3 });
+  const books = await search({ merchant_id: "biblusi", query: "throne glass", limit: 2 });
+  const scenarios = [
+    { label: "show_products — 5 wines with reasons", tool: "show_products", args: { ids: wines, heading: "Dry qvevri Saperavi under 50 ₾", reasons: ["Best value qvevri", "Cellar-aged, 2020", "Lightest of the five", "Qvevri + oak", "Rare Otskhanuri Sapere"], search: { query: "saperavi qvevri", max_price: 50 } } },
+    { label: "show_products — flowers, compare layout", tool: "show_products", args: { ids: flowers, heading: "Red roses in Tbilisi", layout: "compare", reasons: ["Classic, arrives in 90 min", "Biggest bouquet", "In a box"] } },
+    { label: "create_checkout — wine + book + flowers to Vake", tool: "create_checkout", args: { items: [{ id: wines[0], quantity: 2 }, { id: books[0] }, { id: flowers[0] }], delivery_area: "Vake, Tbilisi", deliver_at: "today 19:00", card_message: "Happy birthday, Nino!" } },
+    { label: "create_checkout — pickup at Alcozon (two pickup points)", tool: "create_checkout", args: { items: [{ id: (await search({ merchant_id: "alcozon", query: "saperavi", limit: 1 }))[0] }], fulfilment: "pickup", recipient: { name: "Nino Beridze", phone: "555 12 34 56" } } },
+  ];
+  // When payments are on (test bank): the assistant starts a bank payment itself.
+  if (tools.includes("start_payment")) {
+    const co = JSON.parse((await rpc("tools/call", { name: "create_checkout", arguments: { items: [{ id: books[0] }], delivery_area: "Tbilisi", verify: false } })).content[0].text);
+    const token = co.checkouts?.[0]?.pay?.token;
+    if (token) scenarios.push({ label: "start_payment — the assistant starts a bank payment (test bank)", tool: "start_payment", args: { checkout_token: token, payer: { name: "Test Buyer", phone: "555000000", address: "Test street 1, Tbilisi" } } });
+  }
+  for (const sc of scenarios) await card(sc.tool, sc.args, { label: sc.label });
 }
 log("ready");
 </script></body></html>

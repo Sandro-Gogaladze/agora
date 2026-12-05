@@ -144,6 +144,7 @@ export interface AgoraMandate {
   max_payments: number;
   valid_until: string;
   deadline?: string;
+  delivery_area?: string;              // where the buyer wants it (their words), for buy; not sent to the bank
   planned_items: PlannedItem[];
   payees: Payee[];
   status: "awaiting_bank" | "awaiting_authorisation" | "active" | "paused" | "revoked" | "expired" | "completed" | "rejected";
