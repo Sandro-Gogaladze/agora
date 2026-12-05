@@ -1,0 +1,1488 @@
+[
+  {
+    "id": "8000vintages",
+    "name": "8000 Vintages",
+    "name_ka": "8000 მოსავალი",
+    "website": "https://8000vintages.ge",
+    "sells": "Georgian wine shop and wine bar: about 1,900 wines (white, red, rosé, qvevri/amber, sparkling, family cellars), gift boxes and accessories.",
+    "city": "Tbilisi (also Batumi; a separate Berlin store ships in Europe)",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol. The shop asks buyers to confirm they are 18 or older. Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 4.9,
+        "free_over_gel": 250,
+        "eta": "1–2 hours",
+        "note": "Orders after 23:45 are delivered the next day."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "price_by_items": [
+          {
+            "up_to": 6,
+            "price_gel": 15
+          },
+          {
+            "up_to": 12,
+            "price_gel": 30
+          },
+          {
+            "up_to": 18,
+            "price_gel": 45
+          },
+          {
+            "up_to": 24,
+            "price_gel": 60
+          },
+          {
+            "up_to": 30,
+            "price_gel": 75
+          },
+          {
+            "up_to": 100000,
+            "price_gel": 90
+          }
+        ],
+        "eta": "3–4 working days",
+        "note": "By bottle count: 1–6 = 15 GEL, 7–12 = 30, 13–18 = 45, 19–24 = 60, 25–30 = 75, 31+ = 90."
+      },
+      {
+        "area": "Europe",
+        "price_gel": null,
+        "eta": "see the Berlin store",
+        "note": "Ships from the separate Berlin store: https://8000vintages.ge/de/delivery-terms-berlin/"
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm: card types)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://8000vintages.ge/checkout-cart/",
+      "note": "Add to cart happens on the product page (a POST form), so the buyer is sent to the product page. To check: whether a link can pre-fill the cart.",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        "address*",
+        "apartment"
+      ],
+      "fields_source": "CS-Cart's standard checkout; the shop's own form only shows with a filled cart (its sign-up form asks first name, last name, date of birth and email). To confirm."
+    },
+    "contact": {
+      "address": [
+        "S. Tsintsadze 26, Tbilisi, 0160",
+        "I. Abashidze 60, Tbilisi, 0162"
+      ]
+    },
+    "policies": {
+      "delivery": "https://8000vintages.ge/delivery/?sl=en",
+      "terms": "https://8000vintages.ge/terms-and-conditions/?sl=en",
+      "faq": "https://8000vintages.ge/faq/?sl=en",
+      "privacy": "https://8000vintages.ge/privacy/?sl=en"
+    },
+    "catalog_language": "English"
+  },
+  {
+    "id": "biblusi",
+    "name": "Biblusi",
+    "name_ka": "ბიბლუსი",
+    "website": "https://biblusi.ge",
+    "sells": "Georgian bookstore chain: about 21,000 books, mostly in Georgian, plus English-language titles (e.g. Bloomsbury).",
+    "city": "Tbilisi (head office), with stores across Georgia: Batumi, Kutaisi, Rustavi, Zugdidi, Gori, Telavi and more",
+    "languages": [
+      "Georgian"
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 6,
+        "eta": "3–4 working days",
+        "note": "Price and time as shown on product pages (Nov 2026). The terms page still says 5 GEL and up to 5 working days after the order is processed."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 8,
+        "eta": "4–5 working days",
+        "note": "Price and time as shown on product pages (Nov 2026). The terms page still says 7 GEL and up to 7 working days, up to 10 in bad weather."
+      },
+      {
+        "area": "Express (area to confirm)",
+        "price_gel": null,
+        "eta": "45 minutes",
+        "note": "Product pages offer delivery in 45 minutes; the fee depends on the address."
+      }
+    ],
+    "payment": [
+      "Bank card on the shop's own online checkout (terms: the buyer enters bank details and pays on the site)",
+      "Installments: product pages offer 'buy in installments' (lender and conditions to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://biblusi.ge/basket",
+      "note": "Add to basket is done by the site's app, so the buyer is sent to the product page.",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Not stated on the shop's pages: the details any delivery needs. To confirm."
+    },
+    "contact": {
+      "phone": "+995 32 248 68 44",
+      "address": [
+        "Iosebidze St. 49, Saburtalo, Tbilisi (head office; info@biblusi.ge)"
+      ]
+    },
+    "policies": {
+      "terms": "https://biblusi.ge/terms",
+      "returns": "https://biblusi.ge/return",
+      "stores": "https://biblusi.ge/contact",
+      "about": "https://biblusi.ge/about"
+    },
+    "catalog_language": "Georgian (some English titles)"
+  },
+  {
+    "id": "flowerstore",
+    "name": "FlowerStore.ge",
+    "website": "https://flowerstore.ge",
+    "sells": "Flower shop in Tbilisi and Batumi, open 24/7: rose and mixed bouquets, chocolate-covered strawberries, combo sets with gifts and sweets, and a live showcase of ready bouquets.",
+    "city": "Tbilisi (35 Pekini St.) and Batumi (59 Rustaveli Ave.)",
+    "languages": [
+      "Russian",
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "hours": "24/7 (both stores)",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "40–90 minutes, 24/7",
+        "note": "By district (typical, up to): Saburtalo 10 ₾ (20), Vake 15 (25), Vera 15 (25), Mtatsminda 15 (30), Tskneti 15, Didube, Isani, Chugureti, Old Tbilisi, Krtsanisi, Ortachala 20 (25), Didi Dighomi 25 (30), Gldani 25 (35), Samgori 25 (30), Avlabari 25, Nadzaladevi 25, suburbs 30 (60), Mukhiani 35. The operator confirms the exact amount and time on WhatsApp."
+      },
+      {
+        "area": "Batumi",
+        "price_gel": 10,
+        "eta": "from 30 minutes, 24/7",
+        "note": "From 10 GEL across the city."
+      },
+      {
+        "area": "Other cities (Kutaisi, Gori, Telavi, Mtskheta)",
+        "price_gel": null,
+        "eta": "on request",
+        "note": "Price and time agreed on WhatsApp."
+      }
+    ],
+    "payment": [
+      "Card or bank transfer (the delivery page lists the options; to confirm the full list)",
+      "After ordering, the operator confirms delivery details and payment on WhatsApp"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Order on the site; the operator then confirms details and payment on WhatsApp.",
+      "delivery_fields": [
+        {
+          "key": "name",
+          "required": true,
+          "label": "Your name"
+        },
+        {
+          "key": "phone",
+          "required": true,
+          "label": "Your phone (WhatsApp)"
+        },
+        "recipient_name",
+        "recipient_phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi",
+            "Batumi",
+            "Kutaisi",
+            "Gori",
+            "Telavi",
+            "Mtskheta"
+          ]
+        },
+        "address*",
+        "deliver_at*",
+        "card_message"
+      ],
+      "fields_source": "Delivery and terms pages (28 Nov 2026): the operator confirms the address, date and time on WhatsApp; the courier delivers to the recipient, whose address and phone the sender gives."
+    },
+    "contact": {
+      "phone": "+995 500 33 70 30 (Tbilisi), +995 500 88 55 30 (Batumi)",
+      "address": [
+        "35 Pekini St., Tbilisi",
+        "59 Rustaveli Ave., Batumi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://flowerstore.ge/en/delivery.html",
+      "contacts": "https://flowerstore.ge/en/contacts.html",
+      "terms": "https://flowerstore.ge/en/terms.html"
+    },
+    "socials": {
+      "instagram": "https://instagram.com/flowerstore.ge",
+      "facebook": "https://www.facebook.com/people/FlowerStorege/61556740481824",
+      "whatsapp": "https://wa.me/995500337030",
+      "whatsapp_2": "https://wa.me/995500885530"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://flowerstore.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995500337030"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995500885530"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 500 33 70 30 (Tbilisi), +995 500 88 55 30 (Batumi)"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://instagram.com/flowerstore.ge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "amelie",
+    "name": "Amelie",
+    "name_ka": "ამელი",
+    "website": "https://amelie.ge",
+    "sells": "Flower studio in Vake, Tbilisi: hand-tied bouquets made to order (roses, peonies in season, seasonal mixes, baskets and boxes, gifts with flowers), most in three sizes S, M and L. Also a floristry school and event decoration.",
+    "city": "Tbilisi (studio at 68 Z. Paliashvili St., Vake)",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "hours": "Studio daily 09:00–22:00; online orders any time",
+    "delivery": [
+      {
+        "area": "Tbilisi, all districts",
+        "price_gel": 15,
+        "eta": "Same day, in a chosen window: 09:00–14:00, 14:00–20:00 or 18:00–00:00",
+        "note": "Same-day orders until 20:00. Can be planned up to 14 days ahead."
+      },
+      {
+        "area": "Tbilisi, express",
+        "price_gel": 50,
+        "eta": "90 minutes",
+        "note": "Express orders taken 09:00–20:45."
+      },
+      {
+        "area": "Tbilisi, exact time",
+        "price_gel": 35,
+        "eta": "At a chosen time between 09:00 and 21:00",
+        "note": "For today, at least 90 minutes after ordering."
+      },
+      {
+        "area": "Tbilisi outskirts and other cities",
+        "price_gel": null,
+        "eta": "to confirm",
+        "note": "From 50 GEL; the price shows at checkout."
+      },
+      {
+        "area": "Pickup at the studio",
+        "price_gel": 0,
+        "eta": "—",
+        "note": "Free."
+      }
+    ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Amelie studio",
+          "address": "68 Z. Paliashvili St., Vake, Tbilisi",
+          "hours": "Daily 09:00–22:00"
+        }
+      ],
+      "note": "Collect within 24 hours of ordering.",
+      "source": "Terms page (28 Nov 2026)."
+    },
+    "payment": [
+      "Card, Apple Pay or Google Pay on the site"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Order online: choose the bouquet, write the card text, choose the delivery time and pay. A photo of the finished bouquet appears on the order page before the courier leaves; the courier calls the recipient first.",
+      "delivery_fields": [
+        {
+          "key": "name",
+          "required": true,
+          "label": "Your name"
+        },
+        {
+          "key": "phone",
+          "required": true,
+          "label": "Your phone"
+        },
+        {
+          "key": "email",
+          "required": true,
+          "hint": "The order status comes by email"
+        },
+        "recipient_name",
+        "recipient_phone*",
+        "city*",
+        {
+          "key": "address",
+          "required": true,
+          "label": "Address (office or hotel name, floor, room)"
+        },
+        {
+          "key": "deliver_at",
+          "required": true,
+          "label": "Day and time window",
+          "hint": "Windows: 09:00–14:00, 14:00–20:00 or 18:00–00:00"
+        },
+        "card_message"
+      ],
+      "fields_source": "Delivery and terms pages (28 Nov 2026): the order status comes by email; the address with the office or hotel name, floor or room, and the recipient's phone; a delivery window; card text."
+    },
+    "contact": {
+      "address": [
+        "68 Z. Paliashvili St., Vake, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://amelie.ge/flower-delivery-tbilisi",
+      "delivery_late": "https://amelie.ge/flower-delivery-24-7",
+      "terms": "https://amelie.ge/terms",
+      "refund": "https://amelie.ge/refund",
+      "about": "https://amelie.ge/about"
+    },
+    "notes": "Cashback of 1–8% of each delivered order. The site offers a first-order code (AMELIE10, −10%).",
+    "socials": {
+      "instagram": "https://instagram.com/amelieflowersshop",
+      "facebook": "https://www.facebook.com/www.amelie.ge",
+      "whatsapp": "https://wa.me/995592064064"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://amelie.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995592064064"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://instagram.com/amelieflowersshop",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "montago",
+    "name": "Monta&Go",
+    "website": "https://montago.ge",
+    "sells": "Florist in Tbilisi: rose bouquets and colourful mixed bouquets. Also wedding and event decoration and a floristry academy.",
+    "city": "Tbilisi (Vazha-Pshavela Ave 20); delivers in Tbilisi and Kutaisi",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "hours": "Delivery daily 10:00–01:00",
+    "delivery": [
+      {
+        "area": "Tbilisi and Kutaisi",
+        "price_gel": null,
+        "eta": "Daily 10:00–01:00; best ordered 2–3 hours ahead",
+        "note": "10, 15 or 20 GEL depending on location. Give the recipient's phone number; if nobody is in, the bouquet is left with family, a neighbour or a colleague."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm the methods)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "recipient_phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi",
+            "Kutaisi"
+          ]
+        },
+        "address*",
+        {
+          "key": "apartment",
+          "label": "Entrance, floor, apartment (or company)"
+        },
+        "deliver_at"
+      ],
+      "fields_source": "Delivery page (28 Nov 2026): street, house number, entrance, floor, apartment (the company name for an office) and the recipient's phone."
+    },
+    "contact": {
+      "phone": "+995 551 06 33 22",
+      "address": [
+        "Vazha-Pshavela Ave 20, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://montago.ge/delivery/",
+      "rules": "https://montago.ge/rules/",
+      "contact": "https://montago.ge/contact/"
+    },
+    "socials": {},
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://montago.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 551 06 33 22"
+      }
+    ]
+  },
+  {
+    "id": "songflowers",
+    "name": "Songflowers",
+    "website": "https://songflowers.ge",
+    "sells": "Flower shop in Tbilisi: roses, author bouquets, lilies, chrysanthemums, tulips, gypsophila, gerberas, exotic flowers, flowers in boxes and baskets, bridal bouquets, peonies and hydrangeas in season, soft toys and helium balloons.",
+    "city": "Tbilisi (shops in Dighomi, Gldani and Zghvis Ubani)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "hours": "Dighomi and Gldani shops 24 hours; Zghvis Ubani 08:00–23:00",
+    "delivery": [
+      {
+        "area": "Tbilisi and all of Georgia",
+        "price_gel": 10,
+        "eta": "Same day if ordered before 14:00; otherwise the next day or a chosen day",
+        "note": "The delivery page also says the fee depends on the products ordered."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm the methods)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        "address*",
+        {
+          "key": "deliver_at",
+          "label": "Delivery day",
+          "hint": "Orders before 14:00 arrive the same day"
+        }
+      ],
+      "fields_source": "WooCommerce's standard checkout; delivery page (28 Nov 2026): same day before 14:00, otherwise the next day or a chosen day. To confirm."
+    },
+    "contact": {
+      "phone": "+995 511 23 88 88",
+      "address": [
+        "57 Rostevani St., Dighomi, Tbilisi (24 hours)",
+        "5 Ramaz Shengelia St., Gldani, Tbilisi (24 hours)",
+        "139 Nikoloz Khudadov St., Zghvis Ubani, Tbilisi (08:00–23:00)"
+      ]
+    },
+    "policies": {
+      "delivery": "https://songflowers.ge/miwodebis-pirobebi/",
+      "returns": "https://songflowers.ge/dabrunebis-politika/",
+      "contact": "https://songflowers.ge/contact-us/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/profile.php",
+      "instagram": "https://www.instagram.com/songflowers.ge",
+      "tiktok": "https://www.tiktok.com/@songflowers.ge"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://songflowers.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 511 23 88 88"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/songflowers.ge",
+        "note": "DM"
+      }
+    ],
+    "notes": "About one in three product pages carry no product data, so they are not imported yet (they need the page-reading step)."
+  },
+  {
+    "id": "camellia",
+    "name": "Camellia",
+    "website": "https://camellia.ge",
+    "sells": "Flower salon in Tbilisi: bouquets, roses, tulips, chrysanthemums, orchids, mixed bouquets and funeral wreaths.",
+    "city": "Tbilisi (Vazha-Pshavela 1)",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "hours": "Salon and delivery 24/7",
+    "delivery": [
+      {
+        "area": "Tbilisi and all of Georgia",
+        "price_gel": null,
+        "eta": "24/7",
+        "note": "The salon's own courier delivers; price not stated on the delivery page (to confirm)."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout; prices can be shown in GEL, USD or EUR (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Give the recipient's address, the time and the card text when ordering.",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        {
+          "key": "address",
+          "required": true,
+          "label": "Recipient's address"
+        },
+        "deliver_at*",
+        "card_message"
+      ],
+      "fields_source": "Delivery page (28 Nov 2026): give the recipient's address, the time and the card text; WooCommerce's standard checkout for the rest."
+    },
+    "contact": {
+      "phone": "+995 571 93 11 88",
+      "address": [
+        "Vazha-Pshavela 1, Tbilisi 0160"
+      ]
+    },
+    "policies": {
+      "delivery": "https://camellia.ge/მიწოდება-და-დაბრუნება/",
+      "terms": "https://camellia.ge/წესები-და-პირობები/",
+      "contact": "https://camellia.ge/კონტაქტი/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Camellia.ge",
+      "instagram": "https://www.instagram.com/camellia_flowers_art_salon"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://camellia.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 571 93 11 88"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/camellia_flowers_art_salon",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "lilat",
+    "name": "Lilat Flowers",
+    "website": "https://lilatflowers.ge",
+    "sells": "Flower shop chain in Tbilisi: bouquets, rose bouquets, 101 roses, bouquets in boxes, vases, greeting cards, wedding bouquets, gift sets, teddy bears, tulips, peonies and helium balloons; build-your-own bouquet.",
+    "city": "Tbilisi (branches incl. East Point, Tvalchrelidze St. 2, and City Mall Gldani, Vekua St. 1)",
+    "languages": [
+      "Georgian",
+      "English",
+      "Russian"
+    ],
+    "catalog_language": "Georgian",
+    "hours": "Branches daily 10:00–22:00",
+    "delivery": [
+      {
+        "area": "Tbilisi (all districts)",
+        "price_gel": 15,
+        "eta": "from 60 minutes after the order is confirmed",
+        "note": "60 minutes is possible, not guaranteed. Advance orders for an available date and time."
+      },
+      {
+        "area": "Tbilisi outskirts",
+        "price_gel": 40,
+        "eta": "confirmed at checkout"
+      },
+      {
+        "area": "Rustavi",
+        "price_gel": 35,
+        "eta": "confirmed at checkout"
+      },
+      {
+        "area": "Mtskheta",
+        "price_gel": 50,
+        "eta": "confirmed at checkout"
+      }
+    ],
+    "pickup": {
+      "points": [
+        {
+          "name": "East Point",
+          "address": "Aleksandre Tvalchrelidze St. 2, Tbilisi",
+          "hours": "Daily 10:00–22:00"
+        },
+        {
+          "name": "City Mall Gldani",
+          "address": "Ilia Vekua St. 1, Tbilisi",
+          "hours": "Daily 10:00–22:00"
+        },
+        {
+          "name": "Marjanishvili",
+          "address": "Egnate Ninoshvili St. 7, Tbilisi",
+          "hours": "Daily 10:00–22:00"
+        },
+        {
+          "name": "Tbilisi International Airport",
+          "address": "Tbilisi International Airport",
+          "hours": "24 hours"
+        }
+      ],
+      "note": "By arrangement: the shop agrees the pickup time with you.",
+      "source": "Delivery and branches pages (28 Nov 2026)."
+    },
+    "payment": [
+      "The methods shown on the website at checkout (to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Choose the date and time, add a card or comment, pay on the site. Orders from abroad are possible.",
+      "delivery_fields": [
+        {
+          "key": "name",
+          "required": true,
+          "label": "Your name"
+        },
+        {
+          "key": "phone",
+          "required": true,
+          "label": "Your phone"
+        },
+        "recipient_name*",
+        "recipient_phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi",
+            "Rustavi",
+            "Mtskheta"
+          ]
+        },
+        "address*",
+        {
+          "key": "deliver_at",
+          "required": true,
+          "label": "Delivery date and time"
+        },
+        "card_message"
+      ],
+      "fields_source": "Delivery and FAQ pages (28 Nov 2026): the recipient's name, phone and delivery address, and the date; a card or comment."
+    },
+    "contact": {
+      "phone": "+995 599 10 80 71",
+      "address": [
+        "East Point, Tvalchrelidze St. 2, Tbilisi",
+        "City Mall Gldani, Vekua St. 1, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://www.lilatflowers.ge/delivery-and-payment/",
+      "contact": "https://www.lilatflowers.ge/contact-us-2/",
+      "branches": "https://www.lilatflowers.ge/branches/",
+      "faq": "https://www.lilatflowers.ge/faq/"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/lilatflowers.ge",
+      "tiktok": "https://www.tiktok.com/@lilatflowershop",
+      "whatsapp": "https://wa.me/995599108071",
+      "facebook": "https://www.facebook.com/lilatflowershop"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://lilatflowers.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995599108071"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 599 10 80 71"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/lilatflowers.ge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "orbeliani",
+    "name": "Wine Store Orbeliani",
+    "website": "https://shop.winestoreorbeliani.ge",
+    "sells": "Wine shop and tasting room in Old Tbilisi (Orbeliani Square): Georgian wines from small producers (classic Rkatsiteli and Saperavi, rare grape varieties, qvevri and amber wines), Pét-Nat sparkling, chacha and late-harvest icewines; sommelier-guided tastings.",
+    "city": "Tbilisi (16 Anton Purtseladze St, Orbeliani Square)",
+    "hours": "Daily 11:00–23:00",
+    "languages": [
+      "Georgian",
+      "English",
+      "Russian"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day",
+        "note": "Orders placed during store hours (until 23:00) are delivered the same day; after 23:00, the next day. The fee is calculated at checkout from the order total and the address; larger orders may qualify for free delivery. The courier calls ahead to agree the time and may ask for ID (18+)."
+      }
+    ],
+    "payment": [
+      "Card or cash"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*"
+      ],
+      "fields_source": "Terms and delivery pages (28 Nov 2026): the delivery address and contact details; Tbilisi only; the courier calls ahead and may ask for ID (18+)."
+    },
+    "contact": {
+      "phone": "+995 599 224 407",
+      "address": [
+        "16 Anton Purtseladze St (Orbeliani Square), Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://shop.winestoreorbeliani.ge/en/delivery-returns",
+      "about": "https://shop.winestoreorbeliani.ge/en/about-us",
+      "terms": "https://shop.winestoreorbeliani.ge/ka/terms"
+    },
+    "notes": "Tasting packages on site (Introductory, Classic, Premium, with Georgian cheese and snacks).",
+    "socials": {
+      "instagram": "https://www.instagram.com/wine_store__orbeliani",
+      "telegram": "https://t.me/+fWVqJUGa8NtmNThi",
+      "whatsapp": "https://wa.me/995599224407"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://shop.winestoreorbeliani.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995599224407"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 599 224 407"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wine_store__orbeliani",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "wineland",
+    "name": "Wineland",
+    "website": "https://wineland.ge",
+    "sells": "Online Georgian wine shop: wines from Georgian producers, each with style, grape, region and PDO, plus spirits such as brandy.",
+    "city": "Tbilisi (Davit Gamrekeli St 3); delivers across Georgia",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 100,
+        "eta": "1–3 business days",
+        "note": "Fee shown at checkout."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "free_over_gel": 200,
+        "eta": "1–3 business days",
+        "note": "All major regions; fee shown at checkout."
+      },
+      {
+        "area": "Pickup in Tbilisi (Davit Gamrekeli St 3)",
+        "price_gel": 0,
+        "eta": "during business hours",
+        "note": "Free."
+      }
+    ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Wineland",
+          "address": "Davit Gamrekeli St 3, Tbilisi",
+          "hours": "Business hours"
+        }
+      ],
+      "note": "The shop tells you when the order is ready.",
+      "source": "Delivery, terms, FAQ and contact pages (28 Nov 2026)."
+    },
+    "payment": [
+      "Card online",
+      "Cash on local pickup"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Not stated on the shop's pages: the details any delivery needs. To confirm."
+    },
+    "contact": {
+      "phone": "+995 591 70 83 04",
+      "address": [
+        "Davit Gamrekeli St 3, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://wineland.ge/delivery",
+      "terms": "https://wineland.ge/terms",
+      "returns": "https://wineland.ge/return-policy",
+      "faq": "https://wineland.ge/faq",
+      "contact": "https://wineland.ge/contact"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/wineland.ge",
+      "instagram": "https://www.instagram.com/wineland.ge",
+      "tiktok": "https://www.tiktok.com/@wineland.ge"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://wineland.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 591 70 83 04"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wineland.ge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "winedelivery",
+    "name": "WineDelivery.ge",
+    "website": "https://www.winedelivery.ge",
+    "sells": "Wine delivery in Tbilisi, open 24/7: Georgian wines picked by a sommelier (qvevri, amber, sparkling, red, white, tap wine), gift boxes and accessories.",
+    "city": "Tbilisi (15 Paliashvili St)",
+    "hours": "24/7",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 150,
+        "eta": "1–2 hours, 24/7",
+        "note": "The homepage says 'anywhere in Tbilisi in 60 minutes', the FAQ '1–2 hours'. The fee below 150 GEL isn't stated (to confirm)."
+      }
+    ],
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "email*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*"
+      ],
+      "fields_source": "Wix's standard checkout; FAQ (28 Nov 2026): Tbilisi only, the recipient's address for a gift. To confirm."
+    },
+    "contact": {
+      "phone": "+995 555 55 99 22",
+      "address": [
+        "15 Paliashvili St, Tbilisi"
+      ]
+    },
+    "policies": {
+      "faq": "https://www.winedelivery.ge/faq"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/winedeliveryge",
+      "instagram": "https://www.instagram.com/winedeliveryge",
+      "whatsapp": "https://wa.me/+995555559922"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.winedelivery.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/+995555559922"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 555 55 99 22"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/winedeliveryge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "alcozon",
+    "name": "Alcozon",
+    "website": "https://alcozon.ge",
+    "sells": "Online wine and spirits store in Tbilisi: Georgian and imported wines (red, white, amber, rosé, sparkling, Champagne), chacha, whisky, gin, rum, tequila, liqueurs, gift boxes, cocktail sets and bar tools; cold delivery available.",
+    "city": "Tbilisi (8 Dimitri Arakishvili St)",
+    "languages": [
+      "English",
+      "Georgian"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 200,
+        "eta": "15–60 minutes",
+        "note": "Minimum order 50 GEL for delivery: 5 GEL for orders of 50–199.99 GEL, free from 200 GEL. Pickup available, with no minimum.",
+        "min_order_gel": 50
+      }
+    ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Alco Brand Vake",
+          "address": "8 Dimitri Arakishvili St, Vake, Tbilisi",
+          "hours": "Mon–Sun 10:00–23:00"
+        },
+        {
+          "name": "Tablanova",
+          "address": "5 Maksim Gorki St, Tbilisi",
+          "hours": "Mon–Sun 11:00–23:00"
+        }
+      ],
+      "note": "No minimum order for pickup.",
+      "source": "The store's pickup locations and delivery policy on alcozon.ge (28 Nov 2026)."
+    },
+    "payment": [
+      "Secure online payment on the shop's checkout (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "email*",
+        "first_name",
+        "last_name*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*",
+        "apartment"
+      ],
+      "fields_source": "Shopify's standard checkout (email, last name and address required; first name and apartment optional); delivery policy: Tbilisi only."
+    },
+    "contact": {
+      "phone": "+995 574 000 919",
+      "address": [
+        "8 Dimitri Arakishvili St, 0179 Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://alcozon.ge/policies/shipping-policy",
+      "contact": "https://alcozon.ge/policies/contact-information",
+      "about": "https://alcozon.ge/pages/about-us"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/alcozon.store"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://alcozon.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 574 000 919"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/alcozon.store",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "leonidas",
+    "name": "Leonidas Georgia",
+    "name_ka": "ლეონიდასი",
+    "website": "https://www.belgianchocolate.ge",
+    "sells": "Belgian chocolate shop in Tbilisi (Leonidas, since 1913): pralines, gift boxes and sets, chocolate figures, advent calendars and seasonal New Year collections.",
+    "city": "Tbilisi (39 Irakli Abashidze St)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day if ordered before 15:00; otherwise the next working day",
+        "note": "Delivery only within Tbilisi. The fee isn't stated on the terms page (to confirm)."
+      }
+    ],
+    "payment": [
+      "Online, through electronic payment systems on the shop's checkout"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "email*",
+        "first_name",
+        "last_name*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*",
+        "apartment"
+      ],
+      "fields_source": "Shopify's standard checkout (email, last name and address required; first name and apartment optional); terms: Tbilisi only."
+    },
+    "contact": {
+      "phone": "+995 551 45 22 66",
+      "address": [
+        "39 Irakli Abashidze St, Tbilisi 0179"
+      ]
+    },
+    "policies": {
+      "terms": "https://www.belgianchocolate.ge/pages/terms-and-conditions",
+      "contact": "https://www.belgianchocolate.ge/pages/contact",
+      "about": "https://www.belgianchocolate.ge/pages/about-us"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/LeonidasGeorgiaOfficial",
+      "instagram": "https://www.instagram.com/leonidas_georgia",
+      "whatsapp": "https://wa.me/995551452266"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.belgianchocolate.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995551452266"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 551 45 22 66"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/leonidas_georgia",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "chocola",
+    "name": "Chocola",
+    "website": "https://chocola.ge",
+    "sells": "Handmade chocolate from Kutaisi: chocolate bars (also build-your-own), bonbons and assortments, made in small batches from real cocoa; custom and holiday orders, chocolate fountains for events.",
+    "city": "Kutaisi (shops for pickup); ships across Georgia",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "All of Georgia",
+        "price_gel": null,
+        "eta": "to confirm",
+        "note": "The FAQ says delivery is across Georgia; price and time aren't stated (to confirm)."
+      },
+      {
+        "area": "Pickup from the shops (Kutaisi)",
+        "price_gel": 0,
+        "eta": "—",
+        "note": "Pickup from the shops is possible."
+      }
+    ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Chocola, Kutaisi",
+          "address": "Kutaisi (the shop gives the branch address when it confirms)"
+        }
+      ],
+      "note": "Branches are listed on chocola.ge/locations.",
+      "source": "FAQ (28 Nov 2026): delivery across Georgia, or pickup from the shops. Branch addresses aren't in the page's text."
+    },
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Not stated on the shop's pages: the details any delivery needs. To confirm."
+    },
+    "contact": {
+      "phone": "+995 595 65 45 27"
+    },
+    "policies": {
+      "faq": "https://chocola.ge/faq",
+      "about": "https://chocola.ge/about",
+      "custom_orders": "https://chocola.ge/custom-orders"
+    },
+    "notes": "Custom bars can be designed in the site's online studio (/create); custom orders also via Facebook, Instagram or WhatsApp.",
+    "socials": {
+      "instagram": "https://www.instagram.com/chocola.ge",
+      "facebook": "https://www.facebook.com/chocola.georgia",
+      "tiktok": "https://www.tiktok.com/@chocola.ge"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://chocola.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 595 65 45 27"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/chocola.ge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "sulakauri",
+    "name": "Sulakauri Publishing",
+    "name_ka": "სულაკაურის გამომცემლობა",
+    "website": "https://sulakauri.ge",
+    "sells": "Georgian publisher and bookshop chain: about 1,900 books in Georgian (translated and Georgian fiction, world classics, non-fiction, children's and teen books, school and English-learning books), plus some stationery.",
+    "city": "Tbilisi (Aghmashenebeli Ave 150); 11 bookshops in Tbilisi, Batumi, Kutaisi, Rustavi and Gori",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 3,
+        "eta": "1–2 working days",
+        "note": "FAQ: delivery costs 3 GEL; books arrive in Tbilisi on the second working day after the order (the terms page says the next working day)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 3,
+        "eta": "up to 6 working days",
+        "note": "FAQ: 3 GEL delivery (no separate regional price is stated); regions within 6 working days at most."
+      }
+    ],
+    "payment": [
+      "Bank card on the shop's own checkout (Visa, MasterCard or American Express from any bank in Georgia)",
+      "Bank transfer (the account is emailed; the order is accepted once the money arrives)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://sulakauri.ge/kalatha/",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "email*",
+        "phone*",
+        "city*",
+        "address*",
+        "postcode*"
+      ],
+      "fields_source": "Terms page (28 Nov 2026), required at checkout: first name, last name, email, phone, city or municipality, street address, postal code."
+    },
+    "contact": {
+      "phone": "+995 32 291 11 65",
+      "address": [
+        "Aghmashenebeli Ave 150, Tbilisi (info@sulakauri.ge)"
+      ]
+    },
+    "hours": "Bookshops in malls (Axis Towers, East Point, Gldani Mall, City Mall Saburtalo, Galleria Tbilisi, Gori, Kutaisi, Rustavi) open daily 10:00–22:00; Tsintsadze, Chavchavadze and Batumi branches Mon–Sat 10:00–20:00, Sun 11:00–19:00.",
+    "policies": {
+      "terms": "https://sulakauri.ge/tsesebi-da-pirobebi/",
+      "faq": "https://sulakauri.ge/kithkhva-pasukhi/",
+      "stores": "https://sulakauri.ge/tsignis-maghazia/",
+      "contact": "https://sulakauri.ge/chven-shesakheb/kontaqti/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/sulakauripublishing",
+      "instagram": "https://www.instagram.com/sulakauri_publishing",
+      "youtube": "https://www.youtube.com/user/Sulakauripublishing"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://sulakauri.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 291 11 65"
+      }
+    ],
+    "notes": "Returns within 14 days of delivery. Loyalty points: 1 point per 1 GEL spent, 20 points = 1 GEL off. New Year schedule (FAQ): Tbilisi orders placed by 29 Dec arrive on 30 Dec; regional orders placed by 26 Dec arrive by 31 Dec; deliveries resume after 8 Jan."
+  },
+  {
+    "id": "parnasi",
+    "name": "Parnasi",
+    "name_ka": "პარნასი",
+    "website": "https://parnasi.ge",
+    "sells": "Tbilisi bookstore (since 2002): about 15,000 books from many Georgian publishers, plus Russian- and English-language books; fiction, children's and young adult, history, philosophy, art and albums, science, second-hand books, puzzles and gifts.",
+    "city": "Tbilisi (Ilia Chavchavadze Ave 22)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian (also Russian and English titles)",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "1–2 working days",
+        "note": "Delivered by QuickShipper partner couriers; the buyer picks the service at checkout: express (same day or within 24 hours) or next day (1–2 working days). The courier's fee depends on the address, service and parcel weight and is shown at checkout. The site's banner offers free delivery in 3–5 days on orders over 30 GEL and also over 50 GEL (both are shown; to confirm)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "eta": "2–5 working days",
+        "note": "Intercity delivery by QuickShipper partner couriers; fee set by the courier at checkout (address, weight)."
+      }
+    ],
+    "payment": [
+      "Bank card (Visa, MasterCard) on the shop's own checkout"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://parnasi.ge/cart/",
+      "delivery_fields": [
+        {
+          "key": "first_name",
+          "required": true,
+          "label": "Recipient's first name"
+        },
+        {
+          "key": "last_name",
+          "required": true,
+          "label": "Recipient's last name"
+        },
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Delivery policy (28 Nov 2026): the delivery address, a contact phone, and the recipient's first and last name."
+    },
+    "contact": {
+      "phone": "+995 32 2 25 02 55",
+      "address": [
+        "Ilia Chavchavadze Ave 22, Tbilisi 0179 (info@parnasi.ge)"
+      ]
+    },
+    "hours": "Mon–Sat 11:00–20:00, Sun 11:00–19:00",
+    "policies": {
+      "delivery": "https://parnasi.ge/delivery-policy/",
+      "terms": "https://parnasi.ge/terms-and-conditions/",
+      "contact": "https://parnasi.ge/contact-us/",
+      "about": "https://parnasi.ge/about-us/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Parnassus.books",
+      "instagram": "https://www.instagram.com/parnassusbookstore"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://parnasi.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 25 02 55"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/parnassusbookstore",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "palitral",
+    "name": "Palitra L",
+    "name_ka": "პალიტრა L",
+    "website": "https://palitral.ge",
+    "sells": "Georgian publisher's own shop (Palitra L): its books in Georgian (fiction, children's books, business, classics, English-language readers), plus puzzles, diaries and accessories; some titles also as e-books or audiobooks.",
+    "city": "Tbilisi (Iosebidze St. 49)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 50,
+        "eta": "3–4 working days",
+        "note": "Terms: 5 GEL, at most 4 working days (the FAQ says 3). Free courier delivery on orders of 50 GEL or more (product pages)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 8,
+        "free_over_gel": 50,
+        "eta": "6–7 working days",
+        "note": "Terms: 8 GEL, at most 7 working days from the order (the FAQ says 6). Free courier delivery on orders of 50 GEL or more (product pages)."
+      }
+    ],
+    "payment": [
+      "Bank card from any Georgian bank on the shop's own checkout",
+      "Site balance (top it up first)",
+      "Online installments, for orders of at least 100 GEL",
+      "Bank loyalty points (Plus, MR)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        {
+          "key": "address",
+          "required": true,
+          "label": "Exact address",
+          "hint": "Micro-district, building, street, apartment"
+        },
+        {
+          "key": "personal_id",
+          "required": true,
+          "collect": false
+        }
+      ],
+      "fields_source": "FAQ and terms (28 Nov 2026): first name, last name, exact address, city, mobile number, personal ID number and email."
+    },
+    "contact": {
+      "phone": "+995 32 2 38 38 71",
+      "address": [
+        "Iosebidze St. 49, 0160 Tbilisi"
+      ]
+    },
+    "policies": {
+      "faq": "https://palitral.ge/faq",
+      "terms": "https://palitral.ge/terms",
+      "about": "https://palitral.ge/about"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://palitral.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 38 38 71"
+      }
+    ],
+    "notes": "Returns within 14 calendar days through the return form in the buyer's order history. A second phone: +995 32 2 47 00 45."
+  }
+]

@@ -1,0 +1,2846 @@
+[
+  {
+    "id": "8000vintages",
+    "name": "8000 Vintages",
+    "name_ka": "8000 მოსავალი",
+    "website": "https://8000vintages.ge",
+    "logo": "https://8000vintages.ge/images/promo/32/Web_cover_%C2%B7_2048%C3%97642_1x_229m-6i.png",
+    "sells": "Georgian wine shop and wine bar: about 1,900 wines (white, red, rosé, qvevri/amber, sparkling, family cellars), gift boxes and accessories.",
+    "city": "Tbilisi (also Batumi; a separate Berlin store ships in Europe)",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "CS-Cart",
+      "pages_read": "/(tetri|witeli|qvevri|rose|otherproducts|family-wine-cellars|fortified|alcohol|sale|dafebi|category-60)/",
+      "sitemaps": [
+        "https://8000vintages.ge/sitemap.xml"
+      ],
+      "product_pages_found": 1942
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": [
+        "amazonbot"
+      ]
+    },
+    "catalog": {
+      "products": 1442,
+      "in_stock": 972,
+      "out_of_stock": 470,
+      "stock_unknown": 0,
+      "with_photos": 1442,
+      "price": {
+        "min": 1,
+        "median": 40.15,
+        "max": 7000,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 1353,
+        "dry": 908,
+        "white": 563,
+        "red": 558,
+        "qvevri": 169,
+        "semi-sweet": 114,
+        "amber": 93,
+        "other": 89,
+        "rosé": 81,
+        "family cellar": 44,
+        "sparkling": 35,
+        "semi-dry": 30,
+        "accessories": 22,
+        "gift card": 16,
+        "sweet": 11,
+        "fortified": 9,
+        "on sale": 6,
+        "gift box": 6
+      },
+      "imported_at": "2026-11-27T09:20:22.020Z",
+      "discovered": 1942,
+      "skipped": 500,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "8000vintages:200920218",
+        "title": "Pumpkin Jam",
+        "price": 21.2,
+        "currency": "GEL",
+        "image": "https://8000vintages.ge/images/detailed/14/nino-pumpkin-min.png",
+        "url": "https://8000vintages.ge/category-60/pumpkin-jam/"
+      },
+      {
+        "id": "8000vintages:3003054",
+        "title": "Tbilvino Kindzmarauli 2022",
+        "price": 31.5,
+        "currency": "GEL",
+        "image": "https://8000vintages.ge/images/detailed/18/tbilvino_kindzmarauli_2022.png",
+        "url": "https://8000vintages.ge/witeli/witelinaxevradtkbili/tbilvino-kindzmarauli-2022/"
+      },
+      {
+        "id": "8000vintages:4860115440025",
+        "title": "Gida Wine Kisi 2020",
+        "price": 37.15,
+        "currency": "GEL",
+        "image": "https://8000vintages.ge/images/detailed/19/gida_kisi_2020.png",
+        "url": "https://8000vintages.ge/tetri/tetrimshrali/gida-wine-kisi-2020/"
+      },
+      {
+        "id": "8000vintages:30026314",
+        "title": "Pataridze's Rachuli Rose 2022",
+        "price": 43.2,
+        "currency": "GEL",
+        "image": "https://8000vintages.ge/images/detailed/15/pataridze_rachuli_rose_2022.png",
+        "url": "https://8000vintages.ge/rose/rosemshrali/pataridzes-rachuli-rose-2022/"
+      },
+      {
+        "id": "8000vintages:3003274",
+        "title": "Victory Tavkveri 2021",
+        "price": 51.2,
+        "currency": "GEL",
+        "image": "https://8000vintages.ge/images/detailed/23/victory_tavkveri_nnew22.png",
+        "url": "https://8000vintages.ge/qvevri/qvevriwiteli/victory-tavkveri-2021/"
+      },
+      {
+        "id": "8000vintages:4860118690106",
+        "title": "Eiphoria Ojaleshi qvevri 2020",
+        "price": 86.4,
+        "currency": "GEL",
+        "image": "https://8000vintages.ge/images/detailed/23/euphoria_ojaleshi_qvevri_2020.png",
+        "url": "https://8000vintages.ge/witeli/witelimshrali/eiphoria-ojaleshi-qvevri-2020/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 4.9,
+        "free_over_gel": 250,
+        "eta": "1–2 hours",
+        "note": "Orders after 23:45 are delivered the next day."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "price_by_items": [
+          {
+            "up_to": 6,
+            "price_gel": 15
+          },
+          {
+            "up_to": 12,
+            "price_gel": 30
+          },
+          {
+            "up_to": 18,
+            "price_gel": 45
+          },
+          {
+            "up_to": 24,
+            "price_gel": 60
+          },
+          {
+            "up_to": 30,
+            "price_gel": 75
+          },
+          {
+            "up_to": 100000,
+            "price_gel": 90
+          }
+        ],
+        "eta": "3–4 working days",
+        "note": "By bottle count: 1–6 = 15 GEL, 7–12 = 30, 13–18 = 45, 19–24 = 60, 25–30 = 75, 31+ = 90."
+      },
+      {
+        "area": "Europe",
+        "price_gel": null,
+        "eta": "see the Berlin store",
+        "note": "Ships from the separate Berlin store: https://8000vintages.ge/de/delivery-terms-berlin/"
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm: card types)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://8000vintages.ge"
+      }
+    ],
+    "contact": {
+      "address": [
+        "S. Tsintsadze 26, Tbilisi, 0160",
+        "I. Abashidze 60, Tbilisi, 0162"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/8000mosavali",
+      "instagram": "https://www.instagram.com/8000vintages"
+    },
+    "policies": {
+      "delivery": "https://8000vintages.ge/delivery/?sl=en",
+      "terms": "https://8000vintages.ge/terms-and-conditions/?sl=en",
+      "faq": "https://8000vintages.ge/faq/?sl=en",
+      "privacy": "https://8000vintages.ge/privacy/?sl=en"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol. The shop asks buyers to confirm they are 18 or older. Never buy for a minor."
+    },
+    "mcp": {
+      "this_shop": "/m/8000vintages/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:34.692Z"
+  },
+  {
+    "id": "biblusi",
+    "name": "Biblusi",
+    "name_ka": "ბიბლუსი",
+    "website": "https://biblusi.ge",
+    "logo": "https://api.biblusi.tk/assets/11111.jpg",
+    "sells": "Georgian bookstore chain: about 21,000 books, mostly in Georgian, plus English-language titles (e.g. Bloomsbury).",
+    "city": "Tbilisi (head office), with stores across Georgia: Batumi, Kutaisi, Rustavi, Zugdidi, Gori, Telavi and more",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian (some English titles)",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "Nuxt app",
+      "pages_read": "/products/d+$",
+      "sitemaps": [],
+      "product_pages_found": 5000
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 5000,
+      "in_stock": 5000,
+      "out_of_stock": 0,
+      "stock_unknown": 0,
+      "with_photos": 5000,
+      "price": {
+        "min": 0.15,
+        "median": 26.99,
+        "max": 1750,
+        "currency": "GEL"
+      },
+      "categories": {
+        "other": 2857,
+        "books": 2113,
+        "georgian": 1243,
+        "paperback": 965,
+        "hardcover": 474,
+        "english": 309
+      },
+      "imported_at": "2026-11-28T15:29:17.995Z",
+      "discovered": 5000,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "biblusi:28490",
+        "title": "ხაზებიანი ბლოკნოტი ი. ჩარკვიანი. ''მოვიდა დრო ''",
+        "price": 9.59,
+        "currency": "GEL",
+        "image": "https://apiv1.biblusi.ge/storage/book/ASdWjeQRhMi28vWrKn4qQXppKqmXc9bQrlHH27EY.jpg",
+        "url": "https://biblusi.ge/products/28490/khazebiani-bloknoti-i-charkviani-movida-dro"
+      },
+      {
+        "id": "biblusi:26826",
+        "title": "ბოსტანი კონფლიქტის ზონაში",
+        "price": 14.99,
+        "currency": "GEL",
+        "image": "https://apiv1.biblusi.ge/storage/book/jGHgnNBMRIpO7lIxVsqbL0TBt33HI0BwOTjwjXjL.jpg",
+        "url": "https://biblusi.ge/products/26826/bostani-konfliqtis-zonashi"
+      },
+      {
+        "id": "biblusi:8682",
+        "title": "პატრიარქის შემოდგომა",
+        "price": 21.42,
+        "currency": "GEL",
+        "image": "https://apiv1.biblusi.ge/storage/book/8w1otFa7BzBer9vwX91ssdBIux0KtCdKR0HMp2lc.jpg",
+        "url": "https://biblusi.ge/products/8682/patriarqis-shemodgoma"
+      },
+      {
+        "id": "biblusi:19569",
+        "title": "რბილი სათამაშო \"Easter \" ასორტიმენტში",
+        "price": 34.6,
+        "currency": "GEL",
+        "image": "https://apiv1.biblusi.ge/storage/book/YPhTF2CAVyVtzpgZtn1MXYcvi64ZcO0eah0DVvT7.jpg",
+        "url": "https://biblusi.ge/products/19569/rbili-satamasho-easter-asortimentshi"
+      },
+      {
+        "id": "biblusi:28765",
+        "title": "ვეფხისტყაოსანი − შაირობა − თამაში ბარათებით",
+        "price": 59.95,
+        "currency": "GEL",
+        "image": "https://apiv1.biblusi.ge/storage/book/eBGhns1mmrc1NvH1CHp8Y1kOd0Na3sPthO8PcXYM.jpg",
+        "url": "https://biblusi.ge/products/28765/vefkhistyaosani-shairoba-tamashi-baratebit"
+      },
+      {
+        "id": "biblusi:22758",
+        "title": "Disney Princess - არიელის თოჯინა აქსესუარებით",
+        "price": 158.35,
+        "currency": "GEL",
+        "image": "https://apiv1.biblusi.ge/storage/book/COHqyyYfe7ewM9dmgD68fWiYXqKaMGcnz8IV3SAe.jpg",
+        "url": "https://biblusi.ge/products/22758/disney-princess-arielis-tojina-aqsesuarebit"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 6,
+        "eta": "3–4 working days",
+        "note": "Price and time as shown on product pages (Nov 2026). The terms page still says 5 GEL and up to 5 working days after the order is processed."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 8,
+        "eta": "4–5 working days",
+        "note": "Price and time as shown on product pages (Nov 2026). The terms page still says 7 GEL and up to 7 working days, up to 10 in bad weather."
+      },
+      {
+        "area": "Express (area to confirm)",
+        "price_gel": null,
+        "eta": "45 minutes",
+        "note": "Product pages offer delivery in 45 minutes; the fee depends on the address."
+      }
+    ],
+    "payment": [
+      "Bank card on the shop's own online checkout (terms: the buyer enters bank details and pays on the site)",
+      "Installments: product pages offer 'buy in installments' (lender and conditions to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://biblusi.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 248 68 44"
+      }
+    ],
+    "contact": {
+      "phone": "+995 32 248 68 44",
+      "address": [
+        "Iosebidze St. 49, Saburtalo, Tbilisi (head office; info@biblusi.ge)"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/biblusi.ge",
+      "instagram": "https://www.instagram.com/biblusi_official",
+      "tiktok": "https://www.tiktok.com/@biblusi_official"
+    },
+    "policies": {
+      "terms": "https://biblusi.ge/terms",
+      "returns": "https://biblusi.ge/return",
+      "stores": "https://biblusi.ge/contact",
+      "about": "https://biblusi.ge/about"
+    },
+    "mcp": {
+      "this_shop": "/m/biblusi/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:35.766Z"
+  },
+  {
+    "id": "flowerstore",
+    "name": "FlowerStore.ge",
+    "website": "https://flowerstore.ge",
+    "logo": "https://flowerstore.ge/assets/img/logo.png",
+    "sells": "Flower shop in Tbilisi and Batumi, open 24/7: rose and mixed bouquets, chocolate-covered strawberries, combo sets with gifts and sweets, and a live showcase of ready bouquets.",
+    "city": "Tbilisi (35 Pekini St.) and Batumi (59 Rustaveli Ave.)",
+    "hours": "24/7 (both stores)",
+    "languages": [
+      "Russian",
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "custom",
+      "pages_read": "/en/(bukety|vitrina)/",
+      "sitemaps": [
+        "https://flowerstore.ge/sitemap.xml"
+      ],
+      "product_pages_found": 230
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 228,
+      "in_stock": 228,
+      "out_of_stock": 0,
+      "stock_unknown": 0,
+      "with_photos": 228,
+      "price": {
+        "min": 25,
+        "median": 155,
+        "max": 1990,
+        "currency": "GEL"
+      },
+      "categories": {
+        "flowers": 228,
+        "chocolate strawberries": 59,
+        "ready now": 56,
+        "combo set": 55,
+        "bouquet": 46,
+        "premium": 11,
+        "gifts": 1
+      },
+      "imported_at": "2026-11-28T12:36:54.698Z",
+      "discovered": 230,
+      "skipped": 2,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "flowerstore:65b7f90391edd50026b0ade3",
+        "title": "Chocolate-Covered Strawberries 8 pcs",
+        "price": 45,
+        "currency": "GEL",
+        "image": "https://flowerstore.ge/assets/img/products/65b7f90391edd50026b0ade3-0.webp",
+        "url": "https://flowerstore.ge/en/bukety/klubnika-v-shokolade/nabor-klubniki-v-shokolade-8-sht-b0ade3/"
+      },
+      {
+        "id": "flowerstore:fb233bbccd07ce18c9bda01d",
+        "title": "Strawberries in Milk and White Chocolate",
+        "price": 90,
+        "currency": "GEL",
+        "image": "https://flowerstore.ge/assets/img/products/fb233bbccd07ce18c9bda01d-0.webp",
+        "url": "https://flowerstore.ge/en/bukety/klubnika-v-shokolade/klubnika-v-molochnom-i-belom-shokolade/"
+      },
+      {
+        "id": "flowerstore:2554355055415977b3e931a0",
+        "title": "Chocolate Covered Berry Basket",
+        "price": 140,
+        "currency": "GEL",
+        "image": "https://flowerstore.ge/assets/img/products/2554355055415977b3e931a0-0.webp",
+        "url": "https://flowerstore.ge/en/bukety/klubnika-v-shokolade/korzina-s-yagodami-v-shokolade/"
+      },
+      {
+        "id": "flowerstore:eb760fc21a0d76a80014ee04",
+        "title": "Bow Box with Chocolate-Covered Strawberries and Flowers",
+        "price": 180,
+        "currency": "GEL",
+        "image": "https://flowerstore.ge/assets/img/products/eb760fc21a0d76a80014ee04-0.webp",
+        "url": "https://flowerstore.ge/en/bukety/kombo/korobka-bant-s-klubnikoy-v-shokolade-i-cvetami-14ee04/"
+      },
+      {
+        "id": "flowerstore:67a3bae5e7377ae868144d5d",
+        "title": "Ideal Combo: 15 Spray Roses + 12 Chocolate-Covered Strawberries",
+        "price": 275,
+        "currency": "GEL",
+        "image": "https://flowerstore.ge/assets/img/products/67a3bae5e7377ae868144d5d-0.webp",
+        "url": "https://flowerstore.ge/en/bukety/kombo/ideal-noe-kombo-15-kustovyh-roz-12-klubnik-v-shokolade-144d5d/"
+      },
+      {
+        "id": "flowerstore:633ef225df1e2cfe23e1ef4f",
+        "title": "Tender Gift",
+        "price": 570,
+        "currency": "GEL",
+        "image": "https://flowerstore.ge/assets/img/products/633ef225df1e2cfe23e1ef4f-0.webp",
+        "url": "https://flowerstore.ge/en/bukety/kombo/nezhnyy-podarok/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "40–90 minutes, 24/7",
+        "note": "By district (typical, up to): Saburtalo 10 ₾ (20), Vake 15 (25), Vera 15 (25), Mtatsminda 15 (30), Tskneti 15, Didube, Isani, Chugureti, Old Tbilisi, Krtsanisi, Ortachala 20 (25), Didi Dighomi 25 (30), Gldani 25 (35), Samgori 25 (30), Avlabari 25, Nadzaladevi 25, suburbs 30 (60), Mukhiani 35. The operator confirms the exact amount and time on WhatsApp."
+      },
+      {
+        "area": "Batumi",
+        "price_gel": 10,
+        "eta": "from 30 minutes, 24/7",
+        "note": "From 10 GEL across the city."
+      },
+      {
+        "area": "Other cities (Kutaisi, Gori, Telavi, Mtskheta)",
+        "price_gel": null,
+        "eta": "on request",
+        "note": "Price and time agreed on WhatsApp."
+      }
+    ],
+    "payment": [
+      "Card or bank transfer (the delivery page lists the options; to confirm the full list)",
+      "After ordering, the operator confirms delivery details and payment on WhatsApp"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://flowerstore.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995500337030"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995500885530"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 500 33 70 30 (Tbilisi), +995 500 88 55 30 (Batumi)"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://instagram.com/flowerstore.ge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 500 33 70 30 (Tbilisi), +995 500 88 55 30 (Batumi)",
+      "address": [
+        "35 Pekini St., Tbilisi",
+        "59 Rustaveli Ave., Batumi"
+      ]
+    },
+    "socials": {
+      "instagram": "https://instagram.com/flowerstore.ge",
+      "facebook": "https://www.facebook.com/people/FlowerStorege/61556740481824",
+      "whatsapp": "https://wa.me/995500337030",
+      "whatsapp_2": "https://wa.me/995500885530"
+    },
+    "policies": {
+      "delivery": "https://flowerstore.ge/en/delivery.html",
+      "contacts": "https://flowerstore.ge/en/contacts.html",
+      "terms": "https://flowerstore.ge/en/terms.html"
+    },
+    "mcp": {
+      "this_shop": "/m/flowerstore/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:35.987Z"
+  },
+  {
+    "id": "amelie",
+    "name": "Amelie",
+    "name_ka": "ამელი",
+    "website": "https://amelie.ge",
+    "logo": "https://amelie.ge/assets/img/2026/05/2X8A8118-2.jpg",
+    "sells": "Flower studio in Vake, Tbilisi: hand-tied bouquets made to order (roses, peonies in season, seasonal mixes, baskets and boxes, gifts with flowers), most in three sizes S, M and L. Also a floristry school and event decoration.",
+    "city": "Tbilisi (studio at 68 Z. Paliashvili St., Vake)",
+    "hours": "Studio daily 09:00–22:00; online orders any time",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "custom",
+      "pages_read": "/en/product/",
+      "sitemaps": [
+        "https://amelie.ge/sitemap.xml"
+      ],
+      "product_pages_found": 424
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 407,
+      "in_stock": 314,
+      "out_of_stock": 93,
+      "stock_unknown": 0,
+      "with_photos": 407,
+      "price": {
+        "min": 55,
+        "median": 230,
+        "max": 2950,
+        "currency": "GEL"
+      },
+      "categories": {
+        "flowers": 407
+      },
+      "imported_at": "2026-11-28T12:40:10.980Z",
+      "discovered": 424,
+      "skipped": 17,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "amelie:gamchvirvale-burtebi",
+        "title": "Transparent Balloons",
+        "price": 125,
+        "currency": "GEL",
+        "image": "https://amelie.ge/assets/img/uploads/gamchvirvale-burtebi-mu8tizes.jpg",
+        "url": "https://amelie.ge/en/product/gamchvirvale-burtebi"
+      },
+      {
+        "id": "amelie:zetiskhilis-baghebshi",
+        "title": "In the Olive Groves",
+        "price": 165,
+        "currency": "GEL",
+        "image": "https://amelie.ge/assets/img/uploads/zetiskhilis-baghebshi-mtv6klzy.jpg",
+        "url": "https://amelie.ge/en/product/zetiskhilis-baghebshi"
+      },
+      {
+        "id": "amelie:my-heart-is-shaking",
+        "title": "My Heart Is Shaking",
+        "price": 185,
+        "currency": "GEL",
+        "image": "https://amelie.ge/assets/img/wp/202510-2X8A2283.jpg",
+        "url": "https://amelie.ge/en/product/my-heart-is-shaking"
+      },
+      {
+        "id": "amelie:violet",
+        "title": "Butterflies in the Stomach (Violet)",
+        "price": 271,
+        "currency": "GEL",
+        "image": "https://amelie.ge/assets/img/wp/202602-2X8A6519.jpg",
+        "url": "https://amelie.ge/en/product/violet"
+      },
+      {
+        "id": "amelie:trench-coat",
+        "title": "Trench coat",
+        "price": 420,
+        "currency": "GEL",
+        "image": "https://amelie.ge/assets/img/uploads/trench-coat-mtxcw4xd.jpg",
+        "url": "https://amelie.ge/en/product/trench-coat"
+      },
+      {
+        "id": "amelie:6159",
+        "title": "Remember Spring",
+        "price": 880,
+        "currency": "GEL",
+        "image": "https://amelie.ge/assets/img/wp/202012-ED5CAEBB-7F01-4650-8AF3-0AEF9FE901A0.png",
+        "url": "https://amelie.ge/en/product/6159"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi, all districts",
+        "price_gel": 15,
+        "eta": "Same day, in a chosen window: 09:00–14:00, 14:00–20:00 or 18:00–00:00",
+        "note": "Same-day orders until 20:00. Can be planned up to 14 days ahead."
+      },
+      {
+        "area": "Tbilisi, express",
+        "price_gel": 50,
+        "eta": "90 minutes",
+        "note": "Express orders taken 09:00–20:45."
+      },
+      {
+        "area": "Tbilisi, exact time",
+        "price_gel": 35,
+        "eta": "At a chosen time between 09:00 and 21:00",
+        "note": "For today, at least 90 minutes after ordering."
+      },
+      {
+        "area": "Tbilisi outskirts and other cities",
+        "price_gel": null,
+        "eta": "to confirm",
+        "note": "From 50 GEL; the price shows at checkout."
+      },
+      {
+        "area": "Pickup at the studio",
+        "price_gel": 0,
+        "eta": "—",
+        "note": "Free."
+      }
+    ],
+    "payment": [
+      "Card, Apple Pay or Google Pay on the site"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://amelie.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995592064064"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://instagram.com/amelieflowersshop",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "address": [
+        "68 Z. Paliashvili St., Vake, Tbilisi"
+      ]
+    },
+    "socials": {
+      "instagram": "https://instagram.com/amelieflowersshop",
+      "facebook": "https://www.facebook.com/www.amelie.ge",
+      "whatsapp": "https://wa.me/995592064064"
+    },
+    "policies": {
+      "delivery": "https://amelie.ge/flower-delivery-tbilisi",
+      "delivery_late": "https://amelie.ge/flower-delivery-24-7",
+      "terms": "https://amelie.ge/terms",
+      "refund": "https://amelie.ge/refund",
+      "about": "https://amelie.ge/about"
+    },
+    "notes": "Cashback of 1–8% of each delivered order. The site offers a first-order code (AMELIE10, −10%).",
+    "mcp": {
+      "this_shop": "/m/amelie/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:36.048Z"
+  },
+  {
+    "id": "montago",
+    "name": "Monta&Go",
+    "website": "https://montago.ge",
+    "logo": "https://montago.ge/wp-content/uploads/2025/02/B652EA2A-120C-47BF-AD9C-6C9D73B89D31-1024x683.jpeg",
+    "sells": "Florist in Tbilisi: rose bouquets and colourful mixed bouquets. Also wedding and event decoration and a floristry academy.",
+    "city": "Tbilisi (Vazha-Pshavela Ave 20); delivers in Tbilisi and Kutaisi",
+    "hours": "Delivery daily 10:00–01:00",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "WooCommerce",
+      "pages_read": "/product/",
+      "sitemaps": [
+        "https://montago.ge/sitemap_index.xml"
+      ],
+      "product_pages_found": 48
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 48,
+      "in_stock": 48,
+      "out_of_stock": 0,
+      "stock_unknown": 0,
+      "with_photos": 48,
+      "price": {
+        "min": 20,
+        "median": 270,
+        "max": 7000,
+        "currency": "GEL"
+      },
+      "categories": {
+        "flowers": 48
+      },
+      "imported_at": "2026-11-28T12:33:45.092Z",
+      "discovered": 48,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "montago:33738bcd0637",
+        "title": "თაიგული #37",
+        "price": 90,
+        "currency": "GEL",
+        "image": "https://montago.ge/wp-content/uploads/2025/03/IMG_0239.jpg",
+        "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-37/"
+      },
+      {
+        "id": "montago:447dc3ad2330",
+        "title": "თაიგული #28",
+        "price": 170,
+        "currency": "GEL",
+        "image": "https://montago.ge/wp-content/uploads/2025/03/IMG_1737-scaled.jpg",
+        "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-28/"
+      },
+      {
+        "id": "montago:6de8335c066a",
+        "title": "თაიგული #11",
+        "price": 210,
+        "currency": "GEL",
+        "image": "https://montago.ge/wp-content/uploads/2021/02/image20.jpeg",
+        "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-11/"
+      },
+      {
+        "id": "montago:749ed2f5f196",
+        "title": "თაიგული #32",
+        "price": 350,
+        "currency": "GEL",
+        "image": "https://montago.ge/wp-content/uploads/2025/03/IMG_1544-scaled.jpg",
+        "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-32/"
+      },
+      {
+        "id": "montago:d821448a710f",
+        "title": "თაიგული #9",
+        "price": 550,
+        "currency": "GEL",
+        "image": "https://montago.ge/wp-content/uploads/2025/02/480632871_1334083774455171_4513253133233907813_n.jpg",
+        "url": "https://montago.ge/product/1388/"
+      },
+      {
+        "id": "montago:27061aa0f575",
+        "title": "თაიგული #18",
+        "price": 1700,
+        "currency": "GEL",
+        "image": "https://montago.ge/wp-content/uploads/2025/02/IMG_9684-2.jpg",
+        "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-18/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi and Kutaisi",
+        "price_gel": null,
+        "eta": "Daily 10:00–01:00; best ordered 2–3 hours ahead",
+        "note": "10, 15 or 20 GEL depending on location. Give the recipient's phone number; if nobody is in, the bouquet is left with family, a neighbour or a colleague."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm the methods)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://montago.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 551 06 33 22"
+      }
+    ],
+    "contact": {
+      "phone": "+995 551 06 33 22",
+      "address": [
+        "Vazha-Pshavela Ave 20, Tbilisi"
+      ]
+    },
+    "socials": {},
+    "policies": {
+      "delivery": "https://montago.ge/delivery/",
+      "rules": "https://montago.ge/rules/",
+      "contact": "https://montago.ge/contact/"
+    },
+    "mcp": {
+      "this_shop": "/m/montago/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:36.467Z"
+  },
+  {
+    "id": "songflowers",
+    "name": "Songflowers",
+    "website": "https://songflowers.ge",
+    "logo": "https://songflowers.ge/wp-content/uploads/2025/02/Songflowers-Cover.jpg",
+    "sells": "Flower shop in Tbilisi: roses, author bouquets, lilies, chrysanthemums, tulips, gypsophila, gerberas, exotic flowers, flowers in boxes and baskets, bridal bouquets, peonies and hydrangeas in season, soft toys and helium balloons.",
+    "city": "Tbilisi (shops in Dighomi, Gldani and Zghvis Ubani)",
+    "hours": "Dighomi and Gldani shops 24 hours; Zghvis Ubani 08:00–23:00",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "WooCommerce",
+      "pages_read": "/product/",
+      "sitemaps": [
+        "https://songflowers.ge/sitemap_index.xml"
+      ],
+      "product_pages_found": 335
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 268,
+      "in_stock": 229,
+      "out_of_stock": 39,
+      "stock_unknown": 0,
+      "with_photos": 268,
+      "price": {
+        "min": 15,
+        "median": 165,
+        "max": 1500,
+        "currency": "GEL"
+      },
+      "categories": {
+        "flowers": 268
+      },
+      "imported_at": "2026-11-28T13:20:56.177Z",
+      "discovered": 335,
+      "skipped": 67,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "songflowers:31654",
+        "title": "Lumen Cordis",
+        "price": 80,
+        "currency": "GEL",
+        "image": "https://songflowers.ge/wp-content/uploads/2026/02/Lumen-Cordis.jpeg",
+        "url": "https://songflowers.ge/product/lumen-cordis/"
+      },
+      {
+        "id": "songflowers:31116",
+        "title": "თაიგული 3 ჰორტენზიით",
+        "price": 115,
+        "currency": "GEL",
+        "image": "https://songflowers.ge/wp-content/uploads/2025/04/თაიგული-3-ჰორტენზიით.jpg",
+        "url": "https://songflowers.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-3-%e1%83%b0%e1%83%9d%e1%83%a0%e1%83%a2%e1%83%94%e1%83%9c%e1%83%96%e1%83%98%e1%83%98%e1%83%97/"
+      },
+      {
+        "id": "songflowers:15836",
+        "title": "13 ვარდის გული",
+        "price": 150,
+        "currency": "GEL",
+        "image": "https://songflowers.ge/wp-content/uploads/2025/02/WhatsApp-Image-2024-04-25-at-12.00.37.jpeg",
+        "url": "https://songflowers.ge/product/13-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1-%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98/"
+      },
+      {
+        "id": "songflowers:15734",
+        "title": "საავტორო თაიგულები.",
+        "price": 200,
+        "currency": "GEL",
+        "image": "https://songflowers.ge/wp-content/uploads/2025/02/WhatsApp-Image-2024-05-03-at-13.00.03-12.jpeg",
+        "url": "https://songflowers.ge/product/%e1%83%a1%e1%83%90%e1%83%90%e1%83%95%e1%83%a2%e1%83%9d%e1%83%a0%e1%83%9d-%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%94%e1%83%91%e1%83%98/"
+      },
+      {
+        "id": "songflowers:32092",
+        "title": "Aurea Rosa",
+        "price": 250,
+        "currency": "GEL",
+        "image": "https://songflowers.ge/wp-content/uploads/2026/03/Aurea-Rosa-scaled.jpeg",
+        "url": "https://songflowers.ge/product/aurea-rosa/"
+      },
+      {
+        "id": "songflowers:31601",
+        "title": "ყვითელი ენერგია",
+        "price": 500,
+        "currency": "GEL",
+        "image": "https://songflowers.ge/wp-content/uploads/2026/02/ტიტები-ყუთში-2.jpeg",
+        "url": "https://songflowers.ge/product/%e1%83%a7%e1%83%95%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98-%e1%83%94%e1%83%9c%e1%83%94%e1%83%a0%e1%83%92%e1%83%98%e1%83%90/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi and all of Georgia",
+        "price_gel": 10,
+        "eta": "Same day if ordered before 14:00; otherwise the next day or a chosen day",
+        "note": "The delivery page also says the fee depends on the products ordered."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm the methods)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://songflowers.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 511 23 88 88"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/songflowers.ge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 511 23 88 88",
+      "address": [
+        "57 Rostevani St., Dighomi, Tbilisi (24 hours)",
+        "5 Ramaz Shengelia St., Gldani, Tbilisi (24 hours)",
+        "139 Nikoloz Khudadov St., Zghvis Ubani, Tbilisi (08:00–23:00)"
+      ]
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/songflowers.ge",
+      "tiktok": "https://www.tiktok.com/@songflowers.ge",
+      "facebook": "https://www.facebook.com/profile.php"
+    },
+    "policies": {
+      "delivery": "https://songflowers.ge/miwodebis-pirobebi/",
+      "returns": "https://songflowers.ge/dabrunebis-politika/",
+      "contact": "https://songflowers.ge/contact-us/"
+    },
+    "notes": "About one in three product pages carry no product data, so they are not imported yet (they need the page-reading step).",
+    "mcp": {
+      "this_shop": "/m/songflowers/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:38.817Z"
+  },
+  {
+    "id": "camellia",
+    "name": "Camellia",
+    "website": "https://camellia.ge",
+    "logo": "https://camellia.ge/wp-content/uploads/2023/04/111-1-1-1.webp",
+    "sells": "Flower salon in Tbilisi: bouquets, roses, tulips, chrysanthemums, orchids, mixed bouquets and funeral wreaths.",
+    "city": "Tbilisi (Vazha-Pshavela 1)",
+    "hours": "Salon and delivery 24/7",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "WooCommerce",
+      "pages_read": "/en/product/",
+      "sitemaps": [
+        "https://camellia.ge/sitemap_index.xml"
+      ],
+      "product_pages_found": 69
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 68,
+      "in_stock": 57,
+      "out_of_stock": 11,
+      "stock_unknown": 0,
+      "with_photos": 68,
+      "price": {
+        "min": 40,
+        "median": 320,
+        "max": 1500,
+        "currency": "GEL"
+      },
+      "categories": {
+        "flowers": 68
+      },
+      "imported_at": "2026-11-28T13:20:55.730Z",
+      "discovered": 69,
+      "skipped": 1,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "camellia:R-19",
+        "title": "Bouquet of colorful roses",
+        "price": 154,
+        "currency": "GEL",
+        "image": "https://camellia.ge/wp-content/uploads/2026/02/R-19-e1779537863937.webp",
+        "url": "https://camellia.ge/en/product/bouquet-of-colorful-roses/"
+      },
+      {
+        "id": "camellia:T-37",
+        "title": "Tulips in differents colors",
+        "price": 220,
+        "currency": "GEL",
+        "image": "https://camellia.ge/wp-content/uploads/2025/03/3march2.webp",
+        "url": "https://camellia.ge/en/product/tulips-in-differents-colors/"
+      },
+      {
+        "id": "camellia:SP-08",
+        "title": "Funeral Bouquet",
+        "price": 265,
+        "currency": "GEL",
+        "image": "https://camellia.ge/wp-content/uploads/2026/09/SP-08-e1790793738190.webp",
+        "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9e%e1%83%90%e1%83%9c%e1%83%90%e1%83%a8%e1%83%95%e1%83%98%e1%83%93%e1%83%94-%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98/"
+      },
+      {
+        "id": "camellia:R-28",
+        "title": "Bouquet with lilac roses",
+        "price": 320,
+        "currency": "GEL",
+        "image": "https://camellia.ge/wp-content/uploads/2026/02/R-28-e1781637227265.webp",
+        "url": "https://camellia.ge/en/product/%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98-25%e1%83%aa%e1%83%90%e1%83%9a%e1%83%98/"
+      },
+      {
+        "id": "camellia:R-3",
+        "title": "Roses and Solidago",
+        "price": 380,
+        "currency": "GEL",
+        "image": "https://camellia.ge/wp-content/uploads/2026/05/R-3-e1781643947275.webp",
+        "url": "https://camellia.ge/en/product/%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%9d%e1%83%9a%e1%83%98%e1%83%93%e1%83%90%e1%83%92%e1%83%9d%e1%83%94%e1%83%91%e1%83%98/"
+      },
+      {
+        "id": "camellia:T-29",
+        "title": "Dutch flowers with Orchids",
+        "price": 600,
+        "currency": "GEL",
+        "image": "https://camellia.ge/wp-content/uploads/2022/02/T-29-e1645694166268.webp",
+        "url": "https://camellia.ge/en/product/dutch-flowers-with-orchids/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi and all of Georgia",
+        "price_gel": null,
+        "eta": "24/7",
+        "note": "The salon's own courier delivers; price not stated on the delivery page (to confirm)."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout; prices can be shown in GEL, USD or EUR (methods to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://camellia.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 571 93 11 88"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/camellia_flowers_art_salon",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 571 93 11 88",
+      "address": [
+        "Vazha-Pshavela 1, Tbilisi 0160"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Camellia.ge",
+      "instagram": "https://www.instagram.com/camellia_flowers_art_salon",
+      "telegram": "https://t.me/share/url"
+    },
+    "policies": {
+      "delivery": "https://camellia.ge/მიწოდება-და-დაბრუნება/",
+      "terms": "https://camellia.ge/წესები-და-პირობები/",
+      "contact": "https://camellia.ge/კონტაქტი/"
+    },
+    "mcp": {
+      "this_shop": "/m/camellia/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:39.067Z"
+  },
+  {
+    "id": "lilat",
+    "name": "Lilat Flowers",
+    "website": "https://lilatflowers.ge",
+    "logo": "https://lilatflowers.ge/brand/og-default.jpg",
+    "sells": "Flower shop chain in Tbilisi: bouquets, rose bouquets, 101 roses, bouquets in boxes, vases, greeting cards, wedding bouquets, gift sets, teddy bears, tulips, peonies and helium balloons; build-your-own bouquet.",
+    "city": "Tbilisi (branches incl. East Point, Tvalchrelidze St. 2, and City Mall Gldani, Vekua St. 1)",
+    "hours": "Branches daily 10:00–22:00",
+    "languages": [
+      "Georgian",
+      "English",
+      "Russian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "Next.js app",
+      "pages_read": "/product/",
+      "sitemaps": [
+        "https://lilatflowers.ge/sitemap.xml"
+      ],
+      "product_pages_found": 288
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 288,
+      "in_stock": 288,
+      "out_of_stock": 0,
+      "stock_unknown": 0,
+      "with_photos": 288,
+      "price": {
+        "min": 3,
+        "median": 119,
+        "max": 9999,
+        "currency": "GEL"
+      },
+      "categories": {
+        "flowers": 288
+      },
+      "imported_at": "2026-11-28T12:37:58.491Z",
+      "discovered": 288,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "lilat:wp-22508",
+        "title": "ლურჯი ბუშტი ვარსკვლავი",
+        "price": 15,
+        "currency": "GEL",
+        "image": "https://media.lilatflowers.ge/media/069a8ec5-a1df-598c-b827-0e5727813cc0/detail.webp",
+        "url": "https://lilatflowers.ge/product/%E1%83%9A%E1%83%A3%E1%83%A0%E1%83%AF%E1%83%98-%E1%83%91%E1%83%A3%E1%83%A8%E1%83%A2%E1%83%98/"
+      },
+      {
+        "id": "lilat:wp-23334",
+        "title": "A set of traditional balloons",
+        "price": 59,
+        "currency": "GEL",
+        "image": "https://media.lilatflowers.ge/media/bbf26fae-2fd3-54d8-922a-5809d662efdb/detail.webp",
+        "url": "https://lilatflowers.ge/product/a-set-of-traditional-balloons/"
+      },
+      {
+        "id": "lilat:wp-15942",
+        "title": "სასაჩუქრე ნაკრები '' Alstro Sprey ''",
+        "price": 96,
+        "currency": "GEL",
+        "image": "https://media.lilatflowers.ge/media/e1fa3279-ba2e-50db-a2fa-9c29a7c111fb/detail.webp",
+        "url": "https://lilatflowers.ge/product/sasachukre-nakrebi-alstro-sprey-2/"
+      },
+      {
+        "id": "lilat:wp-15973",
+        "title": "სასაჩუქრე ნაკრები Alstro Sprey + Teddy",
+        "price": 139,
+        "currency": "GEL",
+        "image": "https://media.lilatflowers.ge/media/4d3ded25-5074-5738-b043-568ada4c34d7/detail.webp",
+        "url": "https://lilatflowers.ge/product/sasachukre-nakrebi-alstro-sprey/"
+      },
+      {
+        "id": "lilat:wp-12404",
+        "title": "15 პრემიუმ წითელი ვარდის ყუთი M",
+        "price": 195,
+        "currency": "GEL",
+        "image": "https://media.lilatflowers.ge/media/41c08a61-c643-56ce-a258-8274c5176e3e/detail.webp",
+        "url": "https://lilatflowers.ge/product/15-%E1%83%9E%E1%83%A0%E1%83%94%E1%83%9B%E1%83%98%E1%83%A3%E1%83%9B-%E1%83%AC%E1%83%98%E1%83%97%E1%83%94%E1%83%9A%E1%83%98-%E1%83%95%E1%83%90%E1%83%A0%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A7%E1%83%A3/"
+      },
+      {
+        "id": "lilat:wp-29632",
+        "title": "9 პიონი და მატიოლა",
+        "price": 365,
+        "currency": "GEL",
+        "image": "https://media.lilatflowers.ge/media/113294e9-f281-5f14-b5bf-7a46f389f59c/detail.webp",
+        "url": "https://lilatflowers.ge/product/9-%E1%83%9E%E1%83%98%E1%83%9D%E1%83%9C%E1%83%98-%E1%83%93%E1%83%90-%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%9D%E1%83%9A%E1%83%90/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi (all districts)",
+        "price_gel": 15,
+        "eta": "from 60 minutes after the order is confirmed",
+        "note": "60 minutes is possible, not guaranteed. Advance orders for an available date and time."
+      },
+      {
+        "area": "Tbilisi outskirts",
+        "price_gel": 40,
+        "eta": "confirmed at checkout"
+      },
+      {
+        "area": "Rustavi",
+        "price_gel": 35,
+        "eta": "confirmed at checkout"
+      },
+      {
+        "area": "Mtskheta",
+        "price_gel": 50,
+        "eta": "confirmed at checkout"
+      }
+    ],
+    "payment": [
+      "The methods shown on the website at checkout (to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://lilatflowers.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995599108071"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 599 10 80 71"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/lilatflowers.ge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 599 10 80 71",
+      "address": [
+        "East Point, Tvalchrelidze St. 2, Tbilisi",
+        "City Mall Gldani, Vekua St. 1, Tbilisi"
+      ]
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/lilatflowers.ge",
+      "tiktok": "https://www.tiktok.com/@lilatflowershop",
+      "whatsapp": "https://wa.me/995599108071",
+      "facebook": "https://www.facebook.com/lilatflowershop"
+    },
+    "policies": {
+      "delivery": "https://www.lilatflowers.ge/delivery-and-payment/",
+      "contact": "https://www.lilatflowers.ge/contact-us-2/",
+      "branches": "https://www.lilatflowers.ge/branches/",
+      "faq": "https://www.lilatflowers.ge/faq/"
+    },
+    "mcp": {
+      "this_shop": "/m/lilat/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:39.342Z"
+  },
+  {
+    "id": "orbeliani",
+    "name": "Wine Store Orbeliani",
+    "website": "https://shop.winestoreorbeliani.ge",
+    "logo": "https://shop.winestoreorbeliani.ge/assets/images/og/share.jpg?v=1795332958",
+    "sells": "Wine shop and tasting room in Old Tbilisi (Orbeliani Square): Georgian wines from small producers (classic Rkatsiteli and Saperavi, rare grape varieties, qvevri and amber wines), Pét-Nat sparkling, chacha and late-harvest icewines; sommelier-guided tastings.",
+    "city": "Tbilisi (16 Anton Purtseladze St, Orbeliani Square)",
+    "hours": "Daily 11:00–23:00",
+    "languages": [
+      "Georgian",
+      "English",
+      "Russian"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "custom",
+      "pages_read": "/en/product/",
+      "sitemaps": [
+        "https://shop.winestoreorbeliani.ge/sitemap.xml",
+        "https://shop.winestoreorbeliani.ge/sitemap-pages.xml",
+        "https://shop.winestoreorbeliani.ge/sitemap-images.xml"
+      ],
+      "product_pages_found": 424
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 423,
+      "in_stock": 374,
+      "out_of_stock": 49,
+      "stock_unknown": 0,
+      "with_photos": 423,
+      "price": {
+        "min": 6.5,
+        "median": 42,
+        "max": 2000,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 411,
+        "qvevri": 137,
+        "sparkling": 18,
+        "rosé": 13,
+        "spirits": 12,
+        "chacha": 12,
+        "semi-sweet": 10,
+        "white": 7,
+        "red": 5,
+        "semi-dry": 4,
+        "sweet": 2,
+        "amber": 1,
+        "brandy": 1
+      },
+      "imported_at": "2026-11-28T14:00:53.013Z",
+      "discovered": 424,
+      "skipped": 1,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "orbeliani:4860118540340",
+        "title": "Mtsvane / Khikhvi 2021",
+        "price": 27,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-5fbfd8af9b2fbd23-g.webp?v=1784962007",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/kardanakhi-1888-mtsvane-khikhvi-2021"
+      },
+      {
+        "id": "orbeliani:1001",
+        "title": "Saperavi 2024",
+        "price": 34,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-981b5d8c018e3109-g.webp?v=1784962025",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/mvm-wine-saperavi-2024"
+      },
+      {
+        "id": "orbeliani:4860117800155",
+        "title": "Kisi Qvevri 2021",
+        "price": 38,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-63423ec832ecfbe7-g.webp?v=1787650370",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/ikalto-winery-kisi-kvevri-2021"
+      },
+      {
+        "id": "orbeliani:5065018339349",
+        "title": "Mukuzani 2021",
+        "price": 45,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-48ba6c4d4f7bb3cf-g.webp?v=1789726869",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/tera-qissi-mukuzani-2021"
+      },
+      {
+        "id": "orbeliani:4860006705646",
+        "title": "Saperavi Unfiltered - Sulfite-Free 2021",
+        "price": 55,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-71b656eede3aad2e-g.webp?v=1786530208",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/mildiani-saperavi-gaufiltravi-ugogirdo-2021"
+      },
+      {
+        "id": "orbeliani:1640/176",
+        "title": "Mukuzani 2020",
+        "price": 90,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-5524affaa9bb8848-g.webp?v=1789725861",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/svanidze-mukuzani-2020"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day",
+        "note": "Orders placed during store hours (until 23:00) are delivered the same day; after 23:00, the next day. The fee is calculated at checkout from the order total and the address; larger orders may qualify for free delivery. The courier calls ahead to agree the time and may ask for ID (18+)."
+      }
+    ],
+    "payment": [
+      "Card or cash"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://shop.winestoreorbeliani.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995599224407"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 599 224 407"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wine_store__orbeliani",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 599 224 407",
+      "address": [
+        "16 Anton Purtseladze St (Orbeliani Square), Tbilisi"
+      ]
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/wine_store__orbeliani",
+      "telegram": "https://t.me/+fWVqJUGa8NtmNThi",
+      "whatsapp": "https://wa.me/995599224407"
+    },
+    "policies": {
+      "delivery": "https://shop.winestoreorbeliani.ge/en/delivery-returns",
+      "about": "https://shop.winestoreorbeliani.ge/en/about-us",
+      "terms": "https://shop.winestoreorbeliani.ge/ka/terms"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "notes": "Tasting packages on site (Introductory, Classic, Premium, with Georgian cheese and snacks).",
+    "mcp": {
+      "this_shop": "/m/orbeliani/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:39.392Z"
+  },
+  {
+    "id": "wineland",
+    "name": "Wineland",
+    "website": "https://wineland.ge",
+    "logo": "https://wineland.ge/og-image.png",
+    "sells": "Online Georgian wine shop: wines from Georgian producers, each with style, grape, region and PDO, plus spirits such as brandy.",
+    "city": "Tbilisi (Davit Gamrekeli St 3); delivers across Georgia",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "Next.js app",
+      "pages_read": "/products/",
+      "sitemaps": [
+        "https://wineland.ge/sitemap.xml"
+      ],
+      "product_pages_found": 235
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 235,
+      "in_stock": 208,
+      "out_of_stock": 27,
+      "stock_unknown": 0,
+      "with_photos": 235,
+      "price": {
+        "min": 10.49,
+        "median": 36.49,
+        "max": 309.99,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 218,
+        "dry": 154,
+        "red": 74,
+        "white": 74,
+        "amber": 44,
+        "semi-sweet": 28,
+        "other": 16,
+        "rosé": 12,
+        "semi-dry": 11,
+        "sparkling": 8
+      },
+      "imported_at": "2026-11-28T13:55:08.125Z",
+      "discovered": 235,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "wineland:10020",
+        "title": "Akhmeteli Tibaani",
+        "price": 14.99,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/IQa0UQfPhjzj7ftLCXfI4og1djT1KQ1PO_6m4t_XC60/fn:akhmeteli-tibaani-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy8yYWRhYmEyOWU2ZTFiYzRkYzQ2YjE4MzgxYjEwZDQ0MS5wbmc",
+        "url": "https://wineland.ge/products/akhmeteli-tibaani/10020"
+      },
+      {
+        "id": "wineland:10229",
+        "title": "Avandi Avandari Rkatsiteli Amber",
+        "price": 23.49,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/ZnOHUxUaqRvIEhuUszUS7ck4oYbfV3YBkcg978HtsmA/fn:avandi-avandari-rkatsiteli-amber-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy85YWY2OWQwMWY0OWIzYzQyYTJlMWQ3NDY3ZTBjNTkwOC5wbmc",
+        "url": "https://wineland.ge/products/avandi-avandari-rkatsiteli-amber/10229"
+      },
+      {
+        "id": "wineland:10223",
+        "title": "Eclipse Estate Esabi-Saperavi",
+        "price": 34.99,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/LsqvxEGlglANhguN10BZYRL4eG94KUhAeO-ZDONnpAk/fn:eclipse-estate-esabi-daperavi-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy9hN2FmODMwOWNlZWUzNTZmNTU5ZmExYWVlMWFmZTM5OS5wbmc",
+        "url": "https://wineland.ge/products/eclipse-estate-esabi-daperavi/10223"
+      },
+      {
+        "id": "wineland:10037",
+        "title": "Kardanakhi 1888 Mtsvane",
+        "price": 38.49,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/rzgqkdPdzSOW8l0UCDPOVS0K3XO2MKZt1NW2r3hS98c/fn:kardanakhi-1888-mtsvane-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy9kNzI1OGYwMjFjNzYzNjM1N2Y0Y2Y2NDY1NDI2YTg4My5wbmc",
+        "url": "https://wineland.ge/products/kardanakhi-1888-mtsvane/10037"
+      },
+      {
+        "id": "wineland:10128",
+        "title": "Gulordava Family Winery Rkatsiteli Qvevri",
+        "price": 46.49,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/0myMJooTizFVaKNbfa6xvzIeZl0K3jYQLmgJzfD9evM/fn:gulordava-rkatsiteli-qvevri-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy9iNDMzN2M1YjZiMDcwMTlmMDA4MTVjYzE3YjM5MzJjYy5wbmc",
+        "url": "https://wineland.ge/products/gulordava-rkatsiteli-qvevri/10128"
+      },
+      {
+        "id": "wineland:10127",
+        "title": "Gulordava Family Winery Kisi Qvevri Oak",
+        "price": 60.99,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/W2H1E_ZNh6QoJFzMPrDY230rGxG-uZqy4YwxuPU2ymA/fn:gulordava-kisi-qvevri-oak-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy80MGM4NjU1Y2ZmMGU0MDY2NTVmNzVlMDBiOWUxNmM2ZS5wbmc",
+        "url": "https://wineland.ge/products/gulordava-kisi-qvevri-oak/10127"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 100,
+        "eta": "1–3 business days",
+        "note": "Fee shown at checkout."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "free_over_gel": 200,
+        "eta": "1–3 business days",
+        "note": "All major regions; fee shown at checkout."
+      },
+      {
+        "area": "Pickup in Tbilisi (Davit Gamrekeli St 3)",
+        "price_gel": 0,
+        "eta": "during business hours",
+        "note": "Free."
+      }
+    ],
+    "payment": [
+      "Card online",
+      "Cash on local pickup"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://wineland.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 591 70 83 04"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wineland.ge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 591 70 83 04",
+      "address": [
+        "Davit Gamrekeli St 3, Tbilisi"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/wineland.ge",
+      "instagram": "https://www.instagram.com/wineland.ge",
+      "tiktok": "https://www.tiktok.com/@wineland.ge"
+    },
+    "policies": {
+      "delivery": "https://wineland.ge/delivery",
+      "terms": "https://wineland.ge/terms",
+      "returns": "https://wineland.ge/return-policy",
+      "faq": "https://wineland.ge/faq",
+      "contact": "https://wineland.ge/contact"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "mcp": {
+      "this_shop": "/m/wineland/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:39.665Z"
+  },
+  {
+    "id": "winedelivery",
+    "name": "WineDelivery.ge",
+    "website": "https://www.winedelivery.ge",
+    "logo": "https://static.wixstatic.com/media/8a71f2_e18fe57f949f4f1b8d1d60510386bfc9%7Emv2.png/v1/fit/w_2500,h_1330,al_c/8a71f2_e18fe57f949f4f1b8d1d60510386bfc9%7Emv2.png",
+    "sells": "Wine delivery in Tbilisi, open 24/7: Georgian wines picked by a sommelier (qvevri, amber, sparkling, red, white, tap wine), gift boxes and accessories.",
+    "city": "Tbilisi (15 Paliashvili St)",
+    "hours": "24/7",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "Wix",
+      "pages_read": "/product-page/",
+      "sitemaps": [
+        "https://www.winedelivery.ge/sitemap.xml"
+      ],
+      "product_pages_found": 341
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": [
+        "petalbot"
+      ]
+    },
+    "catalog": {
+      "products": 341,
+      "in_stock": 338,
+      "out_of_stock": 3,
+      "stock_unknown": 0,
+      "with_photos": 341,
+      "price": {
+        "min": 5,
+        "median": 42.5,
+        "max": 2050,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 310,
+        "dry": 75,
+        "white": 50,
+        "qvevri": 40,
+        "red": 38,
+        "spirits": 31,
+        "chacha": 22,
+        "sparkling": 21,
+        "semi-sweet": 18,
+        "rosé": 14,
+        "brandy": 9,
+        "semi-dry": 3,
+        "amber": 3,
+        "sweet": 2
+      },
+      "imported_at": "2026-11-28T14:00:53.947Z",
+      "discovered": 341,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "winedelivery:a9a8f82c1349",
+        "title": "Georgian Sun - Rkatsiteli Mtsvane White Dry",
+        "price": 20,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_8589a8f4abd74942a11c9a294bc471e0~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/georgian-sun-rkatsiteli-mtsvane-white-dry"
+      },
+      {
+        "id": "winedelivery:18771462cd1c",
+        "title": "Lento Winery - Rkatsiteli Qvevri White Dry",
+        "price": 31,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_2fb5ce8e128549dbb0b2a7be69607f92~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/lento-winery-rkatsiteli-qvevri-white-dry"
+      },
+      {
+        "id": "winedelivery:8ef7a4105a23",
+        "title": "Karalashvili 1396 - Rose Semi-Sweet 1+1",
+        "price": 40,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_e0e7a2a8630a4f2ea436e1351fe16c1a~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/karalashvili-1396-rose-semi-sweet-11"
+      },
+      {
+        "id": "winedelivery:56f3cf7e9586",
+        "title": "Kvareli Marani - Saperavi Red Dry",
+        "price": 43,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_6dc6781945bf46fcb3839f6acfdabaea~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/kvareli-marani-saperavi-red-dry"
+      },
+      {
+        "id": "winedelivery:14ac9b3d99c4",
+        "title": "Pirveli Winery - Saperavi Qvevri Red Dry",
+        "price": 51,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_f972a2b3a02e4164b64e8d2b2ec17545~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/pirveli-winery-saperavi-qvevri-red-dry"
+      },
+      {
+        "id": "winedelivery:1826845ccd3f",
+        "title": "Nimbi - Saperavi (Gift Box)",
+        "price": 70,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_66584b887fde4689a95adc0367c78643~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/nimbi-saperavi-gift-box"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 150,
+        "eta": "1–2 hours, 24/7",
+        "note": "The homepage says 'anywhere in Tbilisi in 60 minutes', the FAQ '1–2 hours'. The fee below 150 GEL isn't stated (to confirm)."
+      }
+    ],
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.winedelivery.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/+995555559922"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 555 55 99 22"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/winedeliveryge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 555 55 99 22",
+      "address": [
+        "15 Paliashvili St, Tbilisi"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/winedeliveryge",
+      "instagram": "https://www.instagram.com/winedeliveryge",
+      "whatsapp": "https://wa.me/+995555559922"
+    },
+    "policies": {
+      "faq": "https://www.winedelivery.ge/faq"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "mcp": {
+      "this_shop": "/m/winedelivery/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:39.813Z"
+  },
+  {
+    "id": "alcozon",
+    "name": "Alcozon",
+    "website": "https://alcozon.ge",
+    "logo": "http://www.alcozon.ge/cdn/shop/files/alcozon_8f363bca-9130-4807-901b-7bcf95e53d2c.png?v=1763050058",
+    "sells": "Online wine and spirits store in Tbilisi: Georgian and imported wines (red, white, amber, rosé, sparkling, Champagne), chacha, whisky, gin, rum, tequila, liqueurs, gift boxes, cocktail sets and bar tools; cold delivery available.",
+    "city": "Tbilisi (8 Dimitri Arakishvili St)",
+    "languages": [
+      "English",
+      "Georgian"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "the shop's product feed (Shopify /products.json)",
+      "platform": "Shopify",
+      "pages_read": "whole sitemap",
+      "sitemaps": [],
+      "product_pages_found": 4
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 841,
+      "in_stock": 841,
+      "out_of_stock": 0,
+      "stock_unknown": 0,
+      "with_photos": 841,
+      "price": {
+        "min": 3.75,
+        "median": 58,
+        "max": 2200,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 471,
+        "dry": 385,
+        "spirits": 264,
+        "red": 162,
+        "white": 153,
+        "sparkling": 99,
+        "whisky": 77,
+        "amber": 42,
+        "rosé": 42,
+        "accessories": 40,
+        "vodka": 34,
+        "gin": 33,
+        "qvevri": 27,
+        "prosecco": 24,
+        "gift set": 24,
+        "tequila": 22,
+        "rum": 20,
+        "semi-sweet": 19,
+        "cocktail": 17,
+        "sweet": 17,
+        "champagne": 15,
+        "liqueur": 14,
+        "chacha": 13,
+        "food": 12,
+        "brandy": 12,
+        "bourbon": 10,
+        "mixer": 9,
+        "bitters": 8,
+        "vermouth": 8,
+        "cava": 6,
+        "gift box": 6,
+        "soft drink": 5,
+        "aperitif": 5,
+        "non-alcoholic": 4,
+        "crémant": 4,
+        "beer": 4,
+        "semi-dry": 3,
+        "pét-nat": 3,
+        "lambrusco": 3,
+        "cognac": 2,
+        "fruit wine": 1,
+        "other": 1,
+        "mezcal": 1,
+        "absinthe": 1
+      },
+      "imported_at": "2026-11-28T14:00:51.408Z",
+      "discovered": 4,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "alcozon:8660115652762",
+        "title": "Vacu Vin Bottle Stoppers Set (Netherlands)",
+        "price": 22,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/1_e4ccc80d-cb38-4e6f-bfba-7105fbaee0aa.png?v=1761496206",
+        "url": "https://alcozon.ge/products/vacu-vin-bottle-stoppers-set"
+      },
+      {
+        "id": "alcozon:8805125652634",
+        "title": "Tiko Estate Wine Orange Kisi 2023 750ml 13% (Georgia)",
+        "price": 38,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/8805125652634-cold-ready-20261009.png?v=1791550175",
+        "url": "https://alcozon.ge/products/tiko-estate-wine-orange-kisi"
+      },
+      {
+        "id": "alcozon:8520339587226",
+        "title": "Berceo Crianza Tempranillo 2020 Dry Red wine 750ml 13.5% (Spain)",
+        "price": 50,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/berceo-crianza-2020-front.png?v=1790873608",
+        "url": "https://alcozon.ge/products/berceo-crianza-tempranillo-2020-dry-red-wine"
+      },
+      {
+        "id": "alcozon:8521845211290",
+        "title": "Bimbili Aleksandrouli Red Wine 750ml 14% (2020, Georgia)",
+        "price": 70,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/571dfae4e48a21371fc3a8e3ef5b8818873ce2928b62b3ccde0ad80d5c65b845.png?v=1783232769",
+        "url": "https://alcozon.ge/products/bimbili-aleksandrouli-red-wine-750ml-14-2020-georgia"
+      },
+      {
+        "id": "alcozon:8588992577690",
+        "title": "Monticino Rosso Conte Brutti Metodo Classico Rose Sparkling (Italy)",
+        "price": 110,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/25fd637802b0d1caa875b2957d4e40cd4b3df3ab8b5d603e944de9232806567b.png?v=1783232558",
+        "url": "https://alcozon.ge/products/fattoria-monticino-rosso-conte-brutti-metodo-classico-rose-sparkling-wine-italy-750ml"
+      },
+      {
+        "id": "alcozon:8731795914906",
+        "title": "Speymhor 12 Year Old Single Malt Scotch Whisky 700ml 40%",
+        "price": 220,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/speymhor-12-front-gift-tube-white.png?v=1789904732",
+        "url": "https://alcozon.ge/products/speymhor-12-year-old-single-malt-scotch-whisky-700ml-40-scotland"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 200,
+        "eta": "15–60 minutes",
+        "note": "Minimum order 50 GEL for delivery: 5 GEL for orders of 50–199.99 GEL, free from 200 GEL. Pickup available, with no minimum.",
+        "min_order_gel": 50
+      }
+    ],
+    "payment": [
+      "Secure online payment on the shop's checkout (methods to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://alcozon.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 574 000 919"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/alcozon.store",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 574 000 919",
+      "address": [
+        "8 Dimitri Arakishvili St, 0179 Tbilisi"
+      ]
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/alcozon.store"
+    },
+    "policies": {
+      "delivery": "https://alcozon.ge/policies/shipping-policy",
+      "contact": "https://alcozon.ge/policies/contact-information",
+      "about": "https://alcozon.ge/pages/about-us"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "mcp": {
+      "this_shop": "/m/alcozon/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:40.454Z"
+  },
+  {
+    "id": "leonidas",
+    "name": "Leonidas Georgia",
+    "name_ka": "ლეონიდასი",
+    "website": "https://www.belgianchocolate.ge",
+    "logo": "http://www.belgianchocolate.ge/cdn/shop/files/Leonidas_logo_google.png?height=628&pad_color=ffffff&v=1758753905&width=1200",
+    "sells": "Belgian chocolate shop in Tbilisi (Leonidas, since 1913): pralines, gift boxes and sets, chocolate figures, advent calendars and seasonal New Year collections.",
+    "city": "Tbilisi (39 Irakli Abashidze St)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "the shop's product feed (Shopify /products.json)",
+      "platform": "Shopify",
+      "pages_read": "whole sitemap",
+      "sitemaps": [],
+      "product_pages_found": 1
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 70,
+      "in_stock": 61,
+      "out_of_stock": 9,
+      "stock_unknown": 0,
+      "with_photos": 70,
+      "price": {
+        "min": 14.26,
+        "median": 35,
+        "max": 305,
+        "currency": "GEL"
+      },
+      "categories": {
+        "chocolate": 70
+      },
+      "imported_at": "2026-11-28T14:10:17.796Z",
+      "discovered": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "leonidas:16028390359409",
+        "title": "ლოლიპოპი - პანდა",
+        "price": 18,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_fe3d5959-b76c-4d0f-9ac3-a519f9aa793e.webp?v=1790525968",
+        "url": "https://www.belgianchocolate.ge/products/ლოლიპოპი-პანდა"
+      },
+      {
+        "id": "leonidas:15260016738673",
+        "title": "ქოქოსის ბარი რძიანი შოკოლადით, 80 გრ.",
+        "price": 21.41,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/BuceCocoMilk_1.webp?v=1772923059",
+        "url": "https://www.belgianchocolate.ge/products/coconut-bar-milk-chocolate-80g"
+      },
+      {
+        "id": "leonidas:15260001403249",
+        "title": "ვეგანური შოკოლადის ფილა ბრინჯის სიროფით, 100 გრ.",
+        "price": 31.42,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Vegan_Rice_Syrup_web.webp?v=1775402449",
+        "url": "https://www.belgianchocolate.ge/products/vegan-chocolate-bar-rice-syrup-100g"
+      },
+      {
+        "id": "leonidas:15264650985841",
+        "title": "ლიქიორიანი შოკოლადების მინი ასორტი (100–200 გრ.)",
+        "price": 35,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Pureliquires_1.webp?v=1775832745",
+        "url": "https://www.belgianchocolate.ge/products/alcohol-chocolate-mixed-set-100g"
+      },
+      {
+        "id": "leonidas:15259477115249",
+        "title": "შოკოლადის ნაკრები \"ამორე\"",
+        "price": 85,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Heart_2.webp?v=1775422640",
+        "url": "https://www.belgianchocolate.ge/products/chocolate-set-metal-heart"
+      },
+      {
+        "id": "leonidas:16133408981361",
+        "title": "საშობაო კალენდარი",
+        "price": 185,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/k2_1.webp?v=1794167792",
+        "url": "https://www.belgianchocolate.ge/products/საშობაო-კალენდარი"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day if ordered before 15:00; otherwise the next working day",
+        "note": "Delivery only within Tbilisi. The fee isn't stated on the terms page (to confirm)."
+      }
+    ],
+    "payment": [
+      "Online, through electronic payment systems on the shop's checkout"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.belgianchocolate.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995551452266"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 551 45 22 66"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/leonidas_georgia",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 551 45 22 66",
+      "address": [
+        "39 Irakli Abashidze St, Tbilisi 0179"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/LeonidasGeorgiaOfficial",
+      "instagram": "https://www.instagram.com/leonidas_georgia",
+      "whatsapp": "https://wa.me/995551452266"
+    },
+    "policies": {
+      "terms": "https://www.belgianchocolate.ge/pages/terms-and-conditions",
+      "contact": "https://www.belgianchocolate.ge/pages/contact",
+      "about": "https://www.belgianchocolate.ge/pages/about-us"
+    },
+    "mcp": {
+      "this_shop": "/m/leonidas/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:40.673Z"
+  },
+  {
+    "id": "chocola",
+    "name": "Chocola",
+    "website": "https://chocola.ge",
+    "logo": "https://cdn.chocola.ge/products/b2ff6f07-237c-4821-acd2-c55db7e0c137/8ddc4ab9-753b-40af-a816-3d069b8d07d7.webp",
+    "sells": "Handmade chocolate from Kutaisi: chocolate bars (also build-your-own), bonbons and assortments, made in small batches from real cocoa; custom and holiday orders, chocolate fountains for events.",
+    "city": "Kutaisi (shops for pickup); ships across Georgia",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "custom",
+      "pages_read": "/products/",
+      "sitemaps": [
+        "https://chocola.ge/sitemap.xml"
+      ],
+      "product_pages_found": 37
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 37,
+      "in_stock": 5,
+      "out_of_stock": 32,
+      "stock_unknown": 0,
+      "with_photos": 37,
+      "price": {
+        "min": 2,
+        "median": 14.95,
+        "max": 42,
+        "currency": "GEL"
+      },
+      "categories": {
+        "chocolate": 37
+      },
+      "imported_at": "2026-11-28T14:10:53.195Z",
+      "discovered": 37,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "chocola:CHOCO-D-7",
+        "title": "ჩოკოლა ლუკმა",
+        "price": 2,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/b2ff6f07-237c-4821-acd2-c55db7e0c137/8ddc4ab9-753b-40af-a816-3d069b8d07d7.webp",
+        "url": "https://chocola.ge/products/%E1%83%A9%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90-%E1%83%9A%E1%83%A3%E1%83%99%E1%83%9B%E1%83%90"
+      },
+      {
+        "id": "chocola:CHOCO-DUBAI-BEAR-S",
+        "title": "პატარა დუბაის დათუნია",
+        "price": 10.7,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/fb200fc8-d6e8-4af3-b4d2-44c904292bc5/d86fae8b-e181-4e98-a46b-e217c454cc45.webp",
+        "url": "https://chocola.ge/products/%E1%83%93%E1%83%A3%E1%83%91%E1%83%90%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-%E1%83%9E%E1%83%90%E1%83%A2%E1%83%90%E1%83%A0%E1%83%90-%E1%83%93%E1%83%90%E1%83%97%E1%83%95%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%98%E1%83%97"
+      },
+      {
+        "id": "chocola:ROSE-D-100",
+        "title": "შავი შოკოლადის ბონბონები",
+        "price": 14.95,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/481e53e0-215b-4e9a-ad89-5f16b91a2147/2213d201-41fd-4caa-8df3-a837de924fc3.webp",
+        "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%91%E1%83%9D%E1%83%9C%E1%83%91%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-100-%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%98"
+      },
+      {
+        "id": "chocola:CHOCO-M-100",
+        "title": "რძიანი შოკოლადის ფილა (100გ)",
+        "price": 14.95,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/a9b26a28-c261-42bc-890a-cc25b4ee44e9/24b7c6ca-77e2-4e61-97c0-66d4a4ee8b32.webp",
+        "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92"
+      },
+      {
+        "id": "chocola:CHOCO-DUBAI-200",
+        "title": "დუბაის შოკოლადი 200გ",
+        "price": 36.95,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/ba5cdf3a-ea30-4d00-96e3b-dc49cfcdf087/9126a069-622a-43bc-b0c9-6701527620a4.webp",
+        "url": "https://chocola.ge/products/%E1%83%93%E1%83%A3%E1%83%91%E1%83%90%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-200%E1%83%92"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "All of Georgia",
+        "price_gel": null,
+        "eta": "to confirm",
+        "note": "The FAQ says delivery is across Georgia; price and time aren't stated (to confirm)."
+      },
+      {
+        "area": "Pickup from the shops (Kutaisi)",
+        "price_gel": 0,
+        "eta": "—",
+        "note": "Pickup from the shops is possible."
+      }
+    ],
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://chocola.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 595 65 45 27"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/chocola.ge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 595 65 45 27"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/chocola.ge",
+      "facebook": "https://www.facebook.com/chocola.georgia",
+      "tiktok": "https://www.tiktok.com/@chocola.ge"
+    },
+    "policies": {
+      "faq": "https://chocola.ge/faq",
+      "about": "https://chocola.ge/about",
+      "custom_orders": "https://chocola.ge/custom-orders"
+    },
+    "notes": "Custom bars can be designed in the site's online studio (/create); custom orders also via Facebook, Instagram or WhatsApp.",
+    "mcp": {
+      "this_shop": "/m/chocola/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:40.857Z"
+  },
+  {
+    "id": "sulakauri",
+    "name": "Sulakauri Publishing",
+    "name_ka": "სულაკაურის გამომცემლობა",
+    "website": "https://sulakauri.ge",
+    "logo": "https://sulakauri.ge/uploads/2024/10/phreviu-1.png",
+    "sells": "Georgian publisher and bookshop chain: about 1,900 books in Georgian (translated and Georgian fiction, world classics, non-fiction, children's and teen books, school and English-learning books), plus some stationery.",
+    "city": "Tbilisi (Aghmashenebeli Ave 150); 11 bookshops in Tbilisi, Batumi, Kutaisi, Rustavi and Gori",
+    "hours": "Bookshops in malls (Axis Towers, East Point, Gldani Mall, City Mall Saburtalo, Galleria Tbilisi, Gori, Kutaisi, Rustavi) open daily 10:00–22:00; Tsintsadze, Chavchavadze and Batumi branches Mon–Sat 10:00–20:00, Sun 11:00–19:00.",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "the product pages, read with patterns in the recipe (the site has no product markup)",
+      "platform": "WooCommerce",
+      "pages_read": "/wignebi/[/]+/?$",
+      "sitemaps": [
+        "https://sulakauri.ge/product-sitemap.xml",
+        "https://sulakauri.ge/product-sitemap2.xml"
+      ],
+      "product_pages_found": 1864
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 1786,
+      "in_stock": 1248,
+      "out_of_stock": 538,
+      "stock_unknown": 0,
+      "with_photos": 1786,
+      "price": {
+        "min": 0.4,
+        "median": 11.9,
+        "max": 189.9,
+        "currency": "GEL"
+      },
+      "categories": {
+        "books": 1534,
+        "paperback": 1190,
+        "children": 626,
+        "fiction": 402,
+        "education": 376,
+        "translated": 285,
+        "hardcover": 260,
+        "children's fiction": 250,
+        "stationery": 226,
+        "study aids": 210,
+        "georgian authors": 158,
+        "nonfiction": 100,
+        "illustrated": 87,
+        "baby": 62,
+        "comics": 48,
+        "teen": 38
+      },
+      "imported_at": "2026-11-28T14:55:17.691Z",
+      "discovered": 1864,
+      "skipped": 78,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "sulakauri:110157",
+        "title": "საშლელიანი კალამი Frozen",
+        "price": 5.5,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2026/08/sashleliani-kalami-Frozen-1.webp",
+        "url": "https://sulakauri.ge/wignebi/sashleliani-kalami-frozen/"
+      },
+      {
+        "id": "sulakauri:51299",
+        "title": "პატარა ქვეყანა",
+        "price": 9.5,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2023/11/patara-qveqhana.webp",
+        "url": "https://sulakauri.ge/wignebi/patara-qveqhana/"
+      },
+      {
+        "id": "sulakauri:52127",
+        "title": "მსოფლიოს გარშემო: თავსატეხები (დაწერე და წაშალე)",
+        "price": 10.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2023/11/msophlios-garshemo.webp",
+        "url": "https://sulakauri.ge/wignebi/msophlios-garshemo-thavsatekhebi-datsere-da-tsashale/"
+      },
+      {
+        "id": "sulakauri:74693",
+        "title": "ჩემი პირველი სტიკერებიანი წიგნი – დედამიწა",
+        "price": 12.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2024/09/chemi-pirveli-stikerebiani-tsigni-dedamitsa.webp",
+        "url": "https://sulakauri.ge/wignebi/chemi-pirveli-stikerebiani-tsigni-dedamitsa/"
+      },
+      {
+        "id": "sulakauri:51020",
+        "title": "ჰარი პოტერი და აზკაბანის ტყვე",
+        "price": 15.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2023/11/hari-poteri-da-azkabanis-tqhve.webp",
+        "url": "https://sulakauri.ge/wignebi/hari-poteri-da-azkabanis-tqhve/"
+      },
+      {
+        "id": "sulakauri:111930",
+        "title": "მაგიდის კალენდარი 2027 – მუმინები",
+        "price": 27.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2026/10/CS27003.webp",
+        "url": "https://sulakauri.ge/wignebi/magidis-kalendari-2027-muminebi/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 3,
+        "eta": "1–2 working days",
+        "note": "FAQ: delivery costs 3 GEL; books arrive in Tbilisi on the second working day after the order (the terms page says the next working day)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 3,
+        "eta": "up to 6 working days",
+        "note": "FAQ: 3 GEL delivery (no separate regional price is stated); regions within 6 working days at most."
+      }
+    ],
+    "payment": [
+      "Bank card on the shop's own checkout (Visa, MasterCard or American Express from any bank in Georgia)",
+      "Bank transfer (the account is emailed; the order is accepted once the money arrives)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://sulakauri.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 291 11 65"
+      }
+    ],
+    "contact": {
+      "phone": "+995 32 291 11 65",
+      "address": [
+        "Aghmashenebeli Ave 150, Tbilisi (info@sulakauri.ge)"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/sulakauripublishing",
+      "instagram": "https://www.instagram.com/sulakauri_publishing",
+      "youtube": "https://www.youtube.com/user/Sulakauripublishing"
+    },
+    "policies": {
+      "terms": "https://sulakauri.ge/tsesebi-da-pirobebi/",
+      "faq": "https://sulakauri.ge/kithkhva-pasukhi/",
+      "stores": "https://sulakauri.ge/tsignis-maghazia/",
+      "contact": "https://sulakauri.ge/chven-shesakheb/kontaqti/"
+    },
+    "notes": "Returns within 14 days of delivery. Loyalty points: 1 point per 1 GEL spent, 20 points = 1 GEL off. New Year schedule (FAQ): Tbilisi orders placed by 29 Dec arrive on 30 Dec; regional orders placed by 26 Dec arrive by 31 Dec; deliveries resume after 8 Jan.",
+    "mcp": {
+      "this_shop": "/m/sulakauri/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:41.165Z"
+  },
+  {
+    "id": "parnasi",
+    "name": "Parnasi",
+    "name_ka": "პარნასი",
+    "website": "https://parnasi.ge",
+    "logo": "https://parnasi.ge/wp-content/uploads/2024/12/Coveri.jpg",
+    "sells": "Tbilisi bookstore (since 2002): about 15,000 books from many Georgian publishers, plus Russian- and English-language books; fiction, children's and young adult, history, philosophy, art and albums, science, second-hand books, puzzles and gifts.",
+    "city": "Tbilisi (Ilia Chavchavadze Ave 22)",
+    "hours": "Mon–Sat 11:00–20:00, Sun 11:00–19:00",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian (also Russian and English titles)",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "WooCommerce",
+      "pages_read": "/product/[/]+/?$",
+      "sitemaps": [
+        "https://parnasi.ge/product-sitemap15.xml",
+        "https://parnasi.ge/product-sitemap14.xml",
+        "https://parnasi.ge/product-sitemap13.xml",
+        "https://parnasi.ge/product-sitemap12.xml",
+        "https://parnasi.ge/product-sitemap11.xml",
+        "https://parnasi.ge/product-sitemap10.xml",
+        "https://parnasi.ge/product-sitemap9.xml",
+        "https://parnasi.ge/product-sitemap8.xml",
+        "https://parnasi.ge/product-sitemap7.xml",
+        "https://parnasi.ge/product-sitemap6.xml",
+        "https://parnasi.ge/product-sitemap5.xml",
+        "https://parnasi.ge/product-sitemap4.xml",
+        "https://parnasi.ge/product-sitemap3.xml",
+        "https://parnasi.ge/product-sitemap2.xml",
+        "https://parnasi.ge/product-sitemap.xml"
+      ],
+      "product_pages_found": 3000
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 3000,
+      "in_stock": 2114,
+      "out_of_stock": 886,
+      "stock_unknown": 0,
+      "with_photos": 3000,
+      "price": {
+        "min": 4,
+        "median": 30,
+        "max": 310,
+        "currency": "GEL"
+      },
+      "categories": {
+        "books": 2924,
+        "fiction": 1495,
+        "russian": 1495,
+        "english": 987,
+        "paperback": 914,
+        "georgian": 352,
+        "hardcover": 343,
+        "children": 263,
+        "psychology": 256,
+        "fantasy": 186,
+        "detective": 184,
+        "albums": 169,
+        "philosophy": 140,
+        "children's fiction": 123,
+        "history": 119,
+        "gifts": 77,
+        "other": 70,
+        "nonfiction": 66,
+        "poetry": 64,
+        "art": 62,
+        "painting": 52,
+        "science": 49,
+        "biography": 46,
+        "economics": 46,
+        "humanities": 41,
+        "esoteric": 39,
+        "sports": 34,
+        "about georgia": 33,
+        "natural sciences": 32,
+        "new": 32,
+        "teen": 32,
+        "film": 31,
+        "politics": 29,
+        "architecture": 24,
+        "cooking": 20,
+        "photography": 19,
+        "baby": 19,
+        "comics": 13,
+        "religion": 11,
+        "essays": 11,
+        "social sciences": 10,
+        "hobby": 9,
+        "puzzles": 8,
+        "dictionary": 5,
+        "law": 3,
+        "medicine": 3,
+        "second-hand": 2,
+        "sociology": 1
+      },
+      "imported_at": "2026-11-28T18:28:35.923Z",
+      "discovered": 3000,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "parnasi:9789941386473",
+        "title": "ყვითელსახა",
+        "price": 18.95,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/05/რ.-ფ.-კუანგი-ყვითელსახა.webp",
+        "url": "https://parnasi.ge/product/%e1%83%a7%e1%83%95%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%a1%e1%83%90%e1%83%ae%e1%83%90/"
+      },
+      {
+        "id": "parnasi:9785171726614",
+        "title": "Чемодан",
+        "price": 24,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2025/12/Чемодан-Довлатов-Сергей.jpg",
+        "url": "https://parnasi.ge/product/%d1%87%d0%b5%d0%bc%d0%be%d0%b4%d0%b0%d0%bd/"
+      },
+      {
+        "id": "parnasi:9781789461152",
+        "title": "Talking with Psychopaths: Beyond Evil",
+        "price": 28,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/04/Talking-With-Psychopaths-and-Savages.jpg",
+        "url": "https://parnasi.ge/product/talking-with-psychopaths-beyond-evil/"
+      },
+      {
+        "id": "parnasi:9785171607623",
+        "title": "Айболит. Сказки. Рис. В. Курчевского",
+        "price": 32,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2025/12/Айболит.-Сказки-Чуковский-Корней.jpg",
+        "url": "https://parnasi.ge/product/%d0%b0%d0%b9%d0%b1%d0%be%d0%bb%d0%b8%d1%82-%d1%81%d0%ba%d0%b0%d0%b7%d0%ba%d0%b8-%d1%80%d0%b8%d1%81-%d0%b2-%d0%ba%d1%83%d1%80%d1%87%d0%b5%d0%b2%d1%81%d0%ba%d0%be%d0%b3%d0%be/"
+      },
+      {
+        "id": "parnasi:9785171749224",
+        "title": "Страх и трепет. Токийская невеста",
+        "price": 43,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2025/12/Страх-и-трепет.-Токийская-невеста-А.-Нотомб.webp",
+        "url": "https://parnasi.ge/product/%d1%81%d1%82%d1%80%d0%b0%d1%85-%d0%b8-%d1%82%d1%80%d0%b5%d0%bf%d0%b5%d1%82-%d1%82%d0%be%d0%ba%d0%b8%d0%b9%d1%81%d0%ba%d0%b0%d1%8f-%d0%bd%d0%b5%d0%b2%d0%b5%d1%81%d1%82%d0%b0/"
+      },
+      {
+        "id": "parnasi:9783836562904",
+        "title": "Klimt",
+        "price": 80,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/08/Gustav-Klimt-The-Complete-Paintings-Bibliotheca-Universalis.jpg",
+        "url": "https://parnasi.ge/product/klimt-2/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "1–2 working days",
+        "note": "Delivered by QuickShipper partner couriers; the buyer picks the service at checkout: express (same day or within 24 hours) or next day (1–2 working days). The courier's fee depends on the address, service and parcel weight and is shown at checkout. The site's banner offers free delivery in 3–5 days on orders over 30 GEL and also over 50 GEL (both are shown; to confirm)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "eta": "2–5 working days",
+        "note": "Intercity delivery by QuickShipper partner couriers; fee set by the courier at checkout (address, weight)."
+      }
+    ],
+    "payment": [
+      "Bank card (Visa, MasterCard) on the shop's own checkout"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://parnasi.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 25 02 55"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/parnassusbookstore",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 32 2 25 02 55",
+      "address": [
+        "Ilia Chavchavadze Ave 22, Tbilisi 0179 (info@parnasi.ge)"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Parnassus.books",
+      "instagram": "https://www.instagram.com/parnassusbookstore"
+    },
+    "policies": {
+      "delivery": "https://parnasi.ge/delivery-policy/",
+      "terms": "https://parnasi.ge/terms-and-conditions/",
+      "contact": "https://parnasi.ge/contact-us/",
+      "about": "https://parnasi.ge/about-us/"
+    },
+    "mcp": {
+      "this_shop": "/m/parnasi/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:41.352Z"
+  },
+  {
+    "id": "palitral",
+    "name": "Palitra L",
+    "name_ka": "პალიტრა L",
+    "website": "https://palitral.ge",
+    "logo": "https://i.imgur.com/ljiSrwD.png",
+    "sells": "Georgian publisher's own shop (Palitra L): its books in Georgian (fiction, children's books, business, classics, English-language readers), plus puzzles, diaries and accessories; some titles also as e-books or audiobooks.",
+    "city": "Tbilisi (Iosebidze St. 49)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "the product pages, read with patterns in the recipe (the site has no product markup)",
+      "platform": "Nuxt app",
+      "pages_read": "/product/d+",
+      "sitemaps": [],
+      "product_pages_found": 2600
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 1821,
+      "in_stock": 1126,
+      "out_of_stock": 695,
+      "stock_unknown": 0,
+      "with_photos": 1821,
+      "price": {
+        "min": 0.1,
+        "median": 12,
+        "max": 231,
+        "currency": "GEL"
+      },
+      "categories": {
+        "books": 1706,
+        "georgian": 1643,
+        "hardcover": 735,
+        "paperback": 678,
+        "children": 559,
+        "fiction": 528,
+        "detective": 81,
+        "teen": 70,
+        "business": 65,
+        "history": 59,
+        "accessories": 36,
+        "classics": 35,
+        "poetry": 32,
+        "puzzles": 30,
+        "english": 30,
+        "games": 19,
+        "english language": 19,
+        "fantasy": 16,
+        "stationery": 15,
+        "cooking": 14,
+        "psychology": 4,
+        "comics": 2,
+        "science": 1
+      },
+      "imported_at": "2026-11-28T18:30:27.141Z",
+      "discovered": 2600,
+      "skipped": 779,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "palitral:6353",
+        "title": "Disney - პრინცესები საშობაო აქტივობები მრავალჯერადი სტიკერებით",
+        "price": 6,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-png/2026-03-14/Untitled-1_(3)_655a5e1711697a1ce7a1a5383591d01f.png",
+        "url": "https://palitral.ge/product/6353"
+      },
+      {
+        "id": "palitral:5986",
+        "title": "ჭიამაიას სისხლი",
+        "price": 9,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-png/2024-12-51/ikiTxe_qarTuli_XXI_-_Wiamaias_sisxli_0d9a16159f02c50858e0bbdf5528498a.png",
+        "url": "https://palitral.ge/product/5986"
+      },
+      {
+        "id": "palitral:5773",
+        "title": "ეგებ ოდესმე",
+        "price": 10,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-png/2024-05-20/1_75d6ba74322dfedac72edf7a4c1cfc1c.png",
+        "url": "https://palitral.ge/product/5773"
+      },
+      {
+        "id": "palitral:6336",
+        "title": "სანამ ყავა გაცივდება",
+        "price": 12,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-03-11/sanam-yava-gacivdeba-cover-1_691181160f68ebfadd0fd8ca2ddf5071.jpg",
+        "url": "https://palitral.ge/product/6336"
+      },
+      {
+        "id": "palitral:6395",
+        "title": "მდიდარი მამა, ღარიბი მამა",
+        "price": 14,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-06-23/%E1%83%9B%E1%83%93%E1%83%98%E1%83%93%E1%83%90%E1%83%A0%E1%83%98_4a492c30713f40eba2c33412e4ce9868.jpg",
+        "url": "https://palitral.ge/product/6395"
+      },
+      {
+        "id": "palitral:5130",
+        "title": "ყველაზე საოცარი სათავგადასავლო ამბები",
+        "price": 18,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-png/2022-09-37/%E1%83%A7%E1%83%95%E1%83%94%E1%83%9A%E1%83%90%E1%83%96%E1%83%94_%E1%83%A1%E1%83%90%E1%83%9D%E1%83%AA%E1%83%90%E1%83%A0%E1%83%98_%E1%83%A1%E1%83%90%E1%83%97%E1%83%90%E1%83%95%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%A1%E1%83%90%E1%83%95%E1%83%9A%E1%83%9D_%E1%83%90%E1%83%9B%E1%83%91%E1%83%94%E1%83%91%E1%83%98_-_%E1%83%96%E1%83%A6%E1%83%90%E1%83%9E%E1%83%A0%E1%83%94%E1%83%91%E1%83%98_1dc850696d84da6c1c77bd6f9348f94e.png",
+        "url": "https://palitral.ge/product/5130"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 50,
+        "eta": "3–4 working days",
+        "note": "Terms: 5 GEL, at most 4 working days (the FAQ says 3). Free courier delivery on orders of 50 GEL or more (product pages)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 8,
+        "free_over_gel": 50,
+        "eta": "6–7 working days",
+        "note": "Terms: 8 GEL, at most 7 working days from the order (the FAQ says 6). Free courier delivery on orders of 50 GEL or more (product pages)."
+      }
+    ],
+    "payment": [
+      "Bank card from any Georgian bank on the shop's own checkout",
+      "Site balance (top it up first)",
+      "Online installments, for orders of at least 100 GEL",
+      "Bank loyalty points (Plus, MR)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://palitral.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 38 38 71"
+      }
+    ],
+    "contact": {
+      "phone": "+995 32 2 38 38 71",
+      "address": [
+        "Iosebidze St. 49, 0160 Tbilisi"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Palitra.L.Publishing",
+      "instagram": "https://www.instagram.com/palitral.publishing",
+      "tiktok": "https://www.tiktok.com/@palitralpublishing"
+    },
+    "policies": {
+      "faq": "https://palitral.ge/faq",
+      "terms": "https://palitral.ge/terms",
+      "about": "https://palitral.ge/about"
+    },
+    "notes": "Returns within 14 calendar days through the return form in the buyer's order history. A second phone: +995 32 2 47 00 45.",
+    "mcp": {
+      "this_shop": "/m/palitral/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T18:30:41.399Z"
+  }
+]

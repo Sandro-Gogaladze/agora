@@ -1,0 +1,83 @@
+{
+  "merchant_id": "8000vintages",
+  "website": "https://8000vintages.ge",
+  "discovery": {
+    "sitemaps": [
+      "https://8000vintages.ge/sitemap.xml"
+    ],
+    "include": [
+      "^/(tetri|witeli|qvevri|rose|otherproducts|family-wine-cellars|fortified|alcohol|sale|dafebi|category-60)/"
+    ],
+    "exclude": [
+      "^/(shop-bars|winebar)/"
+    ],
+    "drop_prefix_pages": true,
+    "url_query": "sl=en"
+  },
+  "fields": {
+    "title": [
+      "og:title",
+      "jsonld.name"
+    ]
+  },
+  "attributes": {
+    "Volume": "volume",
+    "Alcohol": "abv_percent",
+    "Color": "colour",
+    "Aroma": "aroma",
+    "Taste": "taste",
+    "Technology": "technology",
+    "Grape": "grape",
+    "Family Wine Cellar": "family_cellar",
+    "Origin": "origin",
+    "Region": "region",
+    "Vintage Year": "vintage"
+  },
+  "category": {
+    "base": [
+      "wine"
+    ],
+    "base_by_first_segment": {
+      "otherproducts": [
+        "other"
+      ],
+      "dafebi": [
+        "other"
+      ],
+      "category-60": [
+        "other",
+        "gift card"
+      ]
+    },
+    "exact": {
+      "tetri": "white",
+      "witeli": "red",
+      "rose": "rosé",
+      "qvevri": "qvevri",
+      "amber-wine": "amber",
+      "family-wine-cellars": "family cellar",
+      "fortified": "fortified",
+      "sale": "on sale",
+      "gift-box": "gift box",
+      "accessories": "accessories"
+    },
+    "prefix": {
+      "tetri": "white",
+      "witeli": "red",
+      "rose": "rosé",
+      "qvevri": "qvevri"
+    },
+    "suffix": {
+      "tetri": "white",
+      "witeli": "red",
+      "mshrali": "dry",
+      "naxevradmshrali": "semi-dry",
+      "tkbili": "sweet",
+      "naxevradtkbili": "semi-sweet",
+      "ckriala": "sparkling",
+      "shemagrebuli": "fortified"
+    }
+  },
+  "currency_default": "GEL",
+  "notes": "CS-Cart shop. About a third of sitemap URLs are 404 (removed wines). Stock comes from JSON-LD, not page text (related-products strip says 'Out of stock' for other wines)."
+}

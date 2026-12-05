@@ -1,0 +1,27 @@
+{
+  "merchant_id": "lilat",
+  "website": "https://lilatflowers.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://lilatflowers.ge/sitemap.xml"
+    ],
+    "include": [
+      "^/product/"
+    ],
+    "exclude": []
+  },
+  "category": {
+    "base": [
+      "flowers"
+    ]
+  },
+  "notes": "WooCommerce (Next.js front) in ka/en/ru; the sitemap lists products under https://lilatflowers.ge (no www). The recipe reads the Georgian pages (/product/), because the /en/ pages show prices in USD only.",
+  "vocab": "flowers"
+}

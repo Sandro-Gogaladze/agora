@@ -1,0 +1,152 @@
+{
+  "merchant_id": "parnasi",
+  "website": "https://parnasi.ge",
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://parnasi.ge/product-sitemap15.xml",
+      "https://parnasi.ge/product-sitemap14.xml",
+      "https://parnasi.ge/product-sitemap13.xml",
+      "https://parnasi.ge/product-sitemap12.xml",
+      "https://parnasi.ge/product-sitemap11.xml",
+      "https://parnasi.ge/product-sitemap10.xml",
+      "https://parnasi.ge/product-sitemap9.xml",
+      "https://parnasi.ge/product-sitemap8.xml",
+      "https://parnasi.ge/product-sitemap7.xml",
+      "https://parnasi.ge/product-sitemap6.xml",
+      "https://parnasi.ge/product-sitemap5.xml",
+      "https://parnasi.ge/product-sitemap4.xml",
+      "https://parnasi.ge/product-sitemap3.xml",
+      "https://parnasi.ge/product-sitemap2.xml",
+      "https://parnasi.ge/product-sitemap.xml"
+    ],
+    "include": [
+      "^/product/[^/]+/?$"
+    ],
+    "exclude": []
+  },
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ],
+    "title_strip": "\\s*\\(замена [^)]*\\)"
+  },
+  "attributes": {
+    "ავტორი": "author",
+    "მთარგმნელი": "translator",
+    "გამომცემლობა": "publisher",
+    "ენა": "language",
+    "გამოცემის წელი": "year",
+    "გარეკანი": "cover",
+    "გვერდების რაოდენობა": "pages",
+    "ISBN": "isbn",
+    "სერია": "series",
+    "ჟანრი": "genre"
+  },
+  "page": {
+    "categories": "<div id=\"product-\\d+\" class=\"([^\"]*)\""
+  },
+  "category": {
+    "exact": {
+      "product_cat-21428": "albums",
+      "product_cat-sabavshvo-literatura": "children",
+      "product_cat-0-3": "baby",
+      "product_cat-aramxatvruli": "nonfiction",
+      "product_cat-mxatvrtuli": "children's fiction",
+      "product_cat-leqsebi": "poetry",
+      "product_cat-puzzle": "puzzles",
+      "product_cat-mxatvruli-literatura": "fiction",
+      "product_cat-deteqtivi": "detective",
+      "product_cat-fantastika-fentezi": "fantasy",
+      "product_cat-sakmatsvilo-literatura": "teen",
+      "product_cat-arqiteqtura": "architecture",
+      "product_cat-new-books": "new",
+      "product_cat-biograpia": "biography",
+      "product_cat-bukinisturi": "second-hand",
+      "product_cat-geograpia": "geography",
+      "product_cat-ezoterika": "esoteric",
+      "product_cat-ekonomika": "economics",
+      "product_cat-zusti-metsnierebebi-teqnologiebi": "science",
+      "product_cat-istoria": "history",
+      "product_cat-iuridiuli": "law",
+      "product_cat-kino": "film",
+      "product_cat-komiqsebi": "comics",
+      "product_cat-kulinaria": "cooking",
+      "product_cat-leqsikoni-da-entsiklopedia": "dictionary",
+      "product_cat-meditsina": "medicine",
+      "product_cat-mxatvroba": "painting",
+      "product_cat-poezia": "poetry",
+      "product_cat-politika": "politics",
+      "product_cat-publicistika": "essays",
+      "product_cat-religia": "religion",
+      "product_cat-sabunebismetkvelo": "natural sciences",
+      "product_cat-sazogadoebrivi-metsnierebebi": "social sciences",
+      "product_cat-sasachukre": "gifts",
+      "product_cat-saqartvelo-da-qartvelebi": "about georgia",
+      "product_cat-sociologia": "sociology",
+      "product_cat-sporti": "sports",
+      "product_cat-pilosopia": "philosophy",
+      "product_cat-fotograpia": "photography",
+      "product_cat-psiqologia": "psychology",
+      "product_cat-xelovneba": "art",
+      "product_cat-hobi": "hobby",
+      "product_cat-humanitaruli-metsnierebebi": "humanities",
+      "product_cat-non-books": "other"
+    },
+    "by_attribute": [
+      {
+        "attribute": "isbn",
+        "match": "^97[89]",
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "attribute": "publisher",
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "attribute": "language",
+        "match": "^ქართული",
+        "add": [
+          "georgian"
+        ]
+      },
+      {
+        "attribute": "language",
+        "match": "^(რუსული|Russian)",
+        "add": [
+          "russian"
+        ]
+      },
+      {
+        "attribute": "language",
+        "match": "^(ინგლისური|English)",
+        "add": [
+          "english"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(მაგარი|[Hh]ardcover|[Hh]ardback)",
+        "add": [
+          "hardcover"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(რბილი|[Ss]oftcover|[Pp]aperback)",
+        "add": [
+          "paperback"
+        ]
+      }
+    ],
+    "fallback": [
+      "other"
+    ]
+  },
+  "notes": "WooCommerce (Woodmart theme) with JSON-LD on product pages (price, stock, ISBN as SKU) and a details table (author, translator, publisher, language, year, cover, pages, ISBN). Product URLs /product/<Georgian slug>/ carry no category, so genres come from the product block's own classes (product_cat-<slug>); Georgian-named categories appear as their term id (product_cat-21428 = albums). 15 product sitemaps, newest last, read last-first. Some titles carry the shop's own edit notes, \"(замена картинки)\" (picture replaced), \"(замена названия)\" or \"(замена рассказа)\"; fields.title_strip removes them. Other brackets are edition details (новый перевод, покет, новая обложка) and stay."
+}

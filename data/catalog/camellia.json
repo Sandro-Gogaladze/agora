@@ -1,0 +1,2082 @@
+{
+  "merchant_id": "camellia",
+  "imported_at": "2026-11-28T13:20:55.730Z",
+  "stats": {
+    "discovered": 69,
+    "imported": 68,
+    "skipped": 1,
+    "errors": 0
+  },
+  "products": [
+    {
+      "id": "camellia:P-1",
+      "merchant_id": "camellia",
+      "source_id": "P-1",
+      "url": "https://camellia.ge/en/product/john-jameson-700ml-eng/",
+      "title": "John Jameson - 700ml eng",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 120,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2020/12/Jameson_Irish_Whiskey_750ml-e1615906215322.webp"
+      ],
+      "attributes": {},
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:20.994Z",
+        "derived": []
+      }
+    },
+    {
+      "id": "camellia:G-2",
+      "merchant_id": "camellia",
+      "source_id": "G-2",
+      "url": "https://camellia.ge/en/product/raffaello/",
+      "title": "Raffaello",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 40,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2020/12/G-2-raffaello-e1615903609300.webp"
+      ],
+      "attributes": {
+        "includes": "chocolate"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:24.456Z",
+        "derived": [
+          "includes"
+        ]
+      }
+    },
+    {
+      "id": "camellia:G-3",
+      "merchant_id": "camellia",
+      "source_id": "G-3",
+      "url": "https://camellia.ge/en/product/bayleys/",
+      "title": "BAYLEYS",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 100,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2021/02/baileys.webp"
+      ],
+      "attributes": {
+        "colours": "cream"
+      },
+      "description": "Beileys Irish Cream 70cl 17%",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:27.682Z",
+        "derived": [
+          "colours"
+        ]
+      }
+    },
+    {
+      "id": "camellia:G-4",
+      "merchant_id": "camellia",
+      "source_id": "G-4",
+      "url": "https://camellia.ge/en/product/ferrero-rocher/",
+      "title": "Ferrero Rocher",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 60,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2021/04/319629-Ferrero-Rocher-t24.webp"
+      ],
+      "attributes": {
+        "includes": "chocolate"
+      },
+      "description": "Ferrero Rocher- Flower shop Camellia",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:30.940Z",
+        "derived": [
+          "includes"
+        ]
+      }
+    },
+    {
+      "id": "camellia:G-5",
+      "merchant_id": "camellia",
+      "source_id": "G-5",
+      "url": "https://camellia.ge/en/product/moet-chandon/",
+      "title": "MOET & CHANDON",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 420,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2022/01/received_1096352357784624.webp"
+      ],
+      "attributes": {
+        "includes": "champagne or wine"
+      },
+      "description": "მახასიათებლები მოცულობა: 0.750 ლ ალკოჰოლი: 12 % ბრენდი: MOET &amp; CHANDON ქვეყანა: საფრანგეთი სახეობა: შამპანიური მახასიათებლები მოცულობა: 0.750 ლ ალკოჰოლი: 12 % ბრენდი: MOET &amp; CHANDON ქვეყანა: საფრანგეთი სახეობა: შამპანიური",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:29.091Z",
+        "derived": [
+          "includes"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-35",
+      "merchant_id": "camellia",
+      "source_id": "T-35",
+      "url": "https://camellia.ge/en/product/bouquet-in-two-colors/",
+      "title": "Bouquet in two colors",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 350,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2020/12/T-57-1-e1615907009698.webp"
+      ],
+      "attributes": {
+        "height": "60 cm",
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "Roses, Sprey roses, Limonium, Decor flowers and leaves Bouquet in two colors",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:37.802Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-6",
+      "merchant_id": "camellia",
+      "source_id": "R-6",
+      "url": "https://camellia.ge/en/product/roses-in-hart-shape-form/",
+      "title": "Roses in hart shape form",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-6-e1779530959418.webp"
+      ],
+      "attributes": {
+        "flowers": "rose"
+      },
+      "description": "Amount: 25 pcs + Exclusive Branded wrapping",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:35.657Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-5",
+      "merchant_id": "camellia",
+      "source_id": "R-5",
+      "url": "https://camellia.ge/en/product/bouquet-with-roses-and-solidagos/",
+      "title": "Bouquet with roses and Solidagos",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-5-e1779528667853.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red, blue",
+        "arrangement": "bouquet",
+        "stems": "20"
+      },
+      "description": "Red roses Amount : 20 pcs + Blue Solidago Wrapping: Craft paper &nbsp;",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:35.768Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-36",
+      "merchant_id": "camellia",
+      "source_id": "T-36",
+      "url": "https://camellia.ge/en/product/mix-of-tulips/",
+      "title": "mix of Tulips",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 204,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2025/02/3-march3.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:36.846Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-37",
+      "merchant_id": "camellia",
+      "source_id": "T-37",
+      "url": "https://camellia.ge/en/product/tulips-in-differents-colors/",
+      "title": "Tulips in differents colors",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 220,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2025/03/3march2.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip, lily",
+        "colours": "yellow"
+      },
+      "description": "Tulips (Latin: Tulipa) are a genus of herbaceous plants belonging to the lily family (Liliaceae). They have an oval or rounded bulb and a cylindrical, upright stem reaching 6–50 cm in height, with 2–6 leaves. One (sometimes several) brightly colored flower develops on the stem. The flower opens in sunny weather and closes at night. The fruit is a triangular capsule, and the seeds are flat and brownish-yellow. Tulips reproduce by seeds in the wild and, in cultivation, by both seeds and bulb offsets. The genus includes about 140 species. In Georgia, two species grow in the Kartli region: Eichler",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:37.880Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-29",
+      "merchant_id": "camellia",
+      "source_id": "T-29",
+      "url": "https://camellia.ge/en/product/dutch-flowers-with-orchids/",
+      "title": "Dutch flowers with Orchids",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 600,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2022/02/T-29-e1645694166268.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip, orchid, eustoma"
+      },
+      "description": "Orchids, Eustomas, Tulips and Leuca",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:39.851Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-28",
+      "merchant_id": "camellia",
+      "source_id": "T-28",
+      "url": "https://camellia.ge/en/product/roses-and-eustomas/",
+      "title": "Roses and eustomas",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 230,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-28.webp"
+      ],
+      "attributes": {
+        "flowers": "rose, eustoma, gypsophila"
+      },
+      "description": "ვარდები, ეუსტომა, გიფსოფილა, ლიმონიუმი, დეკორი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:30.055Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-32",
+      "merchant_id": "camellia",
+      "source_id": "T-32",
+      "url": "https://camellia.ge/en/product/sprey-roses-2/",
+      "title": "Sprey Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 240,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-32-1-600x600-1.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "Bouquet of sprey roses",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:40.899Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-31",
+      "merchant_id": "camellia",
+      "source_id": "T-31",
+      "url": "https://camellia.ge/en/product/sprey-roses/",
+      "title": "Sprey roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 185,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-31-1-600x600-1.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "15"
+      },
+      "description": "Sprey Roses Amount: 15 Pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:41.797Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-7",
+      "merchant_id": "camellia",
+      "source_id": "R-7",
+      "url": "https://camellia.ge/en/product/%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%9d%e1%83%9a%e1%83%98%e1%83%93%e1%83%90%e1%83%92%e1%83%9d/",
+      "title": "Roses with blue Solidagos",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 205,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-7-e1779532518685.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "blue"
+      },
+      "description": "Roses 12pcs Solidago 4pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:42.819Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-8",
+      "merchant_id": "camellia",
+      "source_id": "R-8",
+      "url": "https://camellia.ge/en/product/roses-in-the-branded-wrapping/",
+      "title": "Roses in the branded wrapping",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 178,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-8-e1779533654402.webp"
+      ],
+      "attributes": {
+        "flowers": "rose"
+      },
+      "description": "Amount: 10 pcs. Solidago: 4 pcs wrapping: Branded craft paper",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:46.886Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-19",
+      "merchant_id": "camellia",
+      "source_id": "R-19",
+      "url": "https://camellia.ge/en/product/bouquet-of-colorful-roses/",
+      "title": "Bouquet of colorful roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 154,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-19-e1779537863937.webp"
+      ],
+      "attributes": {
+        "height": "60 cm",
+        "flowers": "rose",
+        "colours": "mixed colours",
+        "arrangement": "bouquet",
+        "stems": "12"
+      },
+      "description": "High Quality Roses (12 pcs.) wrapped in the black paper &nbsp;",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:38.764Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-9",
+      "merchant_id": "camellia",
+      "source_id": "R-9",
+      "url": "https://camellia.ge/en/product/bouquet-with-roses/",
+      "title": "Bouquet with Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-9-e1779538568173.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "25"
+      },
+      "description": "Bouquet of Dutch Roses. Amount: 25 pcs.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:46.995Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-10",
+      "merchant_id": "camellia",
+      "source_id": "R-10",
+      "url": "https://camellia.ge/en/product/round-bouquet-of-roses/",
+      "title": "Round bouquet of roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 730,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-10-e1779539743716.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "amaunt- 60pcs Round bouquet of roses",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:48.032Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-11",
+      "merchant_id": "camellia",
+      "source_id": "R-11",
+      "url": "https://camellia.ge/en/product/roses-for-love/",
+      "title": "Roses for Love",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-11-e1779546238767.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "occasion": "love",
+        "stems": "40"
+      },
+      "description": "Red Roses 40 pcs Wrapping :Craft paper and Red satiny tape Roses for Love",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:52.234Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "occasion",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-12",
+      "merchant_id": "camellia",
+      "source_id": "R-12",
+      "url": "https://camellia.ge/en/product/roses-in-double-wrapping/",
+      "title": "Roses in double wrapping",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 154,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-12-e1779547193448.webp"
+      ],
+      "attributes": {
+        "height": "60 cm",
+        "flowers": "rose",
+        "stems": "12"
+      },
+      "description": "Dutch Roses, 12 pcs Roses in double wrapping",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:31.047Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-13",
+      "merchant_id": "camellia",
+      "source_id": "R-13",
+      "url": "https://camellia.ge/en/product/%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98-%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98-%e1%83%a8%e1%83%94%e1%83%a4%e1%83%a3%e1%83%97%e1%83%95%e1%83%98%e1%83%97/",
+      "title": "Roses with white craft paper wrapping",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 190,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/05/R-13-e1779607723608.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "stems": "15"
+      },
+      "description": "Roses: 15 pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:55.579Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-14",
+      "merchant_id": "camellia",
+      "source_id": "R-14",
+      "url": "https://camellia.ge/en/product/roses-in-4-color/",
+      "title": "Roses in 4 color",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 740,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-14-e1779609599654.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "4"
+      },
+      "description": "4 types of Roses Amount: 60 pcs. wrapping: mix +decor",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:55.690Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-15",
+      "merchant_id": "camellia",
+      "source_id": "R-15",
+      "url": "https://camellia.ge/en/product/giant-bouquet-of-roses/",
+      "title": "Giant Bouquet Of Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 550,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-15-e1779615630276.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "50"
+      },
+      "description": "High quality , beautiful Dutch Roses. Amount: 50 pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:59.921Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-16",
+      "merchant_id": "camellia",
+      "source_id": "R-16",
+      "url": "https://camellia.ge/en/product/roses-in-the-paper-wrapping/",
+      "title": "Roses in the paper wrapping",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 620,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R16.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "50"
+      },
+      "description": "Roses : 50 pcs wrapping: craft paper",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:03.092Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-17",
+      "merchant_id": "camellia",
+      "source_id": "R-17",
+      "url": "https://camellia.ge/en/product/roses-with-dutch-chrysanthemums/",
+      "title": "Roses with Dutch Chrysanthemums",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 214,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-17-e1781303907871.webp"
+      ],
+      "attributes": {
+        "height": "60 cm",
+        "flowers": "rose, chrysanthemum",
+        "stems": "15"
+      },
+      "description": "Roses 15 pcs. Chrysanthemums 2 pcs. Wrapped: Black paper &nbsp;",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:03.203Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-18",
+      "merchant_id": "camellia",
+      "source_id": "R-18",
+      "url": "https://camellia.ge/en/product/roses-in-blue-wrap/",
+      "title": "Roses in Blue Wrap",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 190,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-18-e1781305696718.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "blue",
+        "stems": "15"
+      },
+      "description": "Dutch roses Amount: 15 pcs Wrapping: craft paper",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:07.376Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-20",
+      "merchant_id": "camellia",
+      "source_id": "R-20",
+      "url": "https://camellia.ge/en/product/yello-and-white-roses/",
+      "title": "Yello and white roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 250,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-20-e1781307143811.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "stems": "20"
+      },
+      "description": "Dutch Roses Amount: 20 pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:39.763Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-22",
+      "merchant_id": "camellia",
+      "source_id": "R-22",
+      "url": "https://camellia.ge/en/product/roses-in-a-cascade/",
+      "title": "Roses in a Cascade",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 250,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-22-e1781385570652.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "stems": "20"
+      },
+      "description": "Dutch roses Amount : 20 pcs Wrapping : craft paper/ Red tape",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:10.570Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-23",
+      "merchant_id": "camellia",
+      "source_id": "R-23",
+      "url": "https://camellia.ge/en/product/roses-in-the-color-craft-paper/",
+      "title": "Roses in the color craft paper",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 620,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-23.webp"
+      ],
+      "attributes": {
+        "flowers": "rose"
+      },
+      "description": "Dutch Roses Amount: 50pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:32.076Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-24",
+      "merchant_id": "camellia",
+      "source_id": "R-24",
+      "url": "https://camellia.ge/en/product/roses-20-pcs-2/",
+      "title": "Roses - 20 pcs.",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 250,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/03/R-24-e1781388184823.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "mixed colours",
+        "stems": "20"
+      },
+      "description": "Dutch Roses Amount: 20 pcs. Wrapping in the colorful paper",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:10.674Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-25",
+      "merchant_id": "camellia",
+      "source_id": "R-25",
+      "url": "https://camellia.ge/en/product/roses-in-two-colors-2/",
+      "title": "Roses in Two Colors",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-25-e1781420213390.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "40"
+      },
+      "description": "Dutch roses Amount: 40 pcs Wrapping: Double Craft paper",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:11.731Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-26",
+      "merchant_id": "camellia",
+      "source_id": "R-26",
+      "url": "https://camellia.ge/en/product/%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98-%e1%83%93%e1%83%90-%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98/",
+      "title": "Red and White Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/03/R-26-e1781421861928.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red, white"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:16.025Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-21",
+      "merchant_id": "camellia",
+      "source_id": "R-21",
+      "url": "https://camellia.ge/en/product/roses/",
+      "title": "Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-21.webp"
+      ],
+      "attributes": {
+        "flowers": "rose"
+      },
+      "description": "Packaging: Craft paper",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:19.362Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-27",
+      "merchant_id": "camellia",
+      "source_id": "R-27",
+      "url": "https://camellia.ge/en/product/%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%98%e1%83%a5%e1%83%a1%e1%83%98/",
+      "title": "Mix of Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 380,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-27-e1781426810379.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "30"
+      },
+      "description": "Mix is Roses Amount: 30 pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:22.550Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-28",
+      "merchant_id": "camellia",
+      "source_id": "R-28",
+      "url": "https://camellia.ge/en/product/%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98-25%e1%83%aa%e1%83%90%e1%83%9a%e1%83%98/",
+      "title": "Bouquet with lilac roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-28-e1781637227265.webp"
+      ],
+      "attributes": {
+        "flowers": "rose, lilac",
+        "arrangement": "bouquet"
+      },
+      "description": "Amount: 25 pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:26.004Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-29",
+      "merchant_id": "camellia",
+      "source_id": "R-29",
+      "url": "https://camellia.ge/en/product/white-roses/",
+      "title": "White roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-29.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "stems": "25"
+      },
+      "description": "White roses Amount: 25 pcs Wrapping: Branded craft paper",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:26.159Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-31",
+      "merchant_id": "camellia",
+      "source_id": "R-31",
+      "url": "https://camellia.ge/en/product/%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98/",
+      "title": "White Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 380,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/06/R-31-e1781642558945.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white"
+      },
+      "description": "Amount: 30 pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:33.111Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-4",
+      "merchant_id": "camellia",
+      "source_id": "R-4",
+      "url": "https://camellia.ge/en/product/roses-35-pcs/",
+      "title": "Roses 35 pcs",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 420,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/R-4.1-e1779522990347.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "35"
+      },
+      "description": "Dutch Roses Amount :35ც &nbsp;",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:30.556Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-3",
+      "merchant_id": "camellia",
+      "source_id": "R-3",
+      "url": "https://camellia.ge/en/product/%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%9d%e1%83%9a%e1%83%98%e1%83%93%e1%83%90%e1%83%92%e1%83%9d%e1%83%94%e1%83%91%e1%83%98/",
+      "title": "Roses and Solidago",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 380,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/05/R-3-e1781643947275.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "20"
+      },
+      "description": "Roses 20 pcs Solidago: 5 pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:40.767Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-02",
+      "merchant_id": "camellia",
+      "source_id": "T-02",
+      "url": "https://camellia.ge/en/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%94%e1%83%95%e1%83%a0%e1%83%9d%e1%83%9e%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a7%e1%83%95%e1%83%90%e1%83%95%e1%83%98%e1%83%9a%e1%83%94/",
+      "title": "Bouquet with European Flowers",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 430,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/06/T-02-e1782161855476.webp"
+      ],
+      "attributes": {
+        "arrangement": "bouquet"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:34.376Z",
+        "derived": [
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-03",
+      "merchant_id": "camellia",
+      "source_id": "T-03",
+      "url": "https://camellia.ge/en/product/bouquet-with-two-orchids-raffaello/",
+      "title": "Bouquet Solidagos",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 350,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-03.webp"
+      ],
+      "attributes": {
+        "height": "50 cm",
+        "flowers": "orchid",
+        "colours": "blue",
+        "arrangement": "bouquet"
+      },
+      "description": "Orchid Blue Solidagos",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:34.583Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-04",
+      "merchant_id": "camellia",
+      "source_id": "T-04",
+      "url": "https://camellia.ge/en/product/bouquet-of-tulips/",
+      "title": "Bouquet of Tulips",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 225,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-04-e1782163892454.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet",
+        "stems": "20"
+      },
+      "description": "Dutch Tulips Amount: 20 pcs. &nbsp;",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:35.571Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-05",
+      "merchant_id": "camellia",
+      "source_id": "T-05",
+      "url": "https://camellia.ge/en/product/chrysanthemums-and-roses/",
+      "title": "Pyramid Chrysanthemums",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 300,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-05-e1782165185235.webp"
+      ],
+      "attributes": {
+        "height": "60 cm",
+        "flowers": "rose, chrysanthemum"
+      },
+      "description": "Dutch Chrysanthemums:: Amount Roses",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:36.595Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-06",
+      "merchant_id": "camellia",
+      "source_id": "T-06",
+      "url": "https://camellia.ge/en/product/bouquet-with-eustoma/",
+      "title": "Bouquet with Eustomas",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 260,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-06-e1782166094714.webp"
+      ],
+      "attributes": {
+        "height": "60 cm",
+        "flowers": "eustoma",
+        "arrangement": "bouquet"
+      },
+      "description": "Eustoma",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:37.521Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-07",
+      "merchant_id": "camellia",
+      "source_id": "T-07",
+      "url": "https://camellia.ge/en/product/tulips-in-tree-colors/",
+      "title": "Tulips and Eustomas (Lisianthuses)",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 300,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-07-e1782167154853.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip, eustoma"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:38.570Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-08",
+      "merchant_id": "camellia",
+      "source_id": "T-08",
+      "url": "https://camellia.ge/en/product/bouquet-with-tulips/",
+      "title": "Bouquet with Tulips",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 225,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-08-e1785749780116.webp"
+      ],
+      "attributes": {
+        "height": "30 cm",
+        "flowers": "tulip",
+        "arrangement": "bouquet",
+        "stems": "20"
+      },
+      "description": "Tulips Amount 20 pcs Bouquet with Tulips",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:34.065Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-09",
+      "merchant_id": "camellia",
+      "source_id": "T-09",
+      "url": "https://camellia.ge/en/product/%e1%83%a2%e1%83%98%e1%83%a2%e1%83%90/",
+      "title": "Tulips",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 200,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-09-e1785750366283.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip"
+      },
+      "description": "Amount- 20 Pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:42.672Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-10",
+      "merchant_id": "camellia",
+      "source_id": "T-10",
+      "url": "https://camellia.ge/en/product/bigest-bouquet-in-autumn-colors/",
+      "title": "Bouquet in autumn colors",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 400,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-10-e1785751666121.webp"
+      ],
+      "attributes": {
+        "flowers": "eustoma",
+        "arrangement": "bouquet"
+      },
+      "description": "Chrisanthemums, Alstromeres, Eustomas Diameter 70-80 cm &nbsp;",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:42.860Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-11",
+      "merchant_id": "camellia",
+      "source_id": "T-11",
+      "url": "https://camellia.ge/en/product/mix-of-dutch-flowers/",
+      "title": "Mix of Dutch flowers",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 350,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/08/T-11-e1785753721436.webp"
+      ],
+      "attributes": {},
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:43.814Z",
+        "derived": []
+      }
+    },
+    {
+      "id": "camellia:T-12",
+      "merchant_id": "camellia",
+      "source_id": "T-12",
+      "url": "https://camellia.ge/en/product/bouquet-in-autumn-colors/",
+      "title": "Bouquet in Autumn Colors",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 300,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-12-e1785754349129.webp"
+      ],
+      "attributes": {
+        "flowers": "chrysanthemum",
+        "arrangement": "bouquet"
+      },
+      "description": "Bouquet with Chrysanthemums and Alstromery",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:41.799Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-13",
+      "merchant_id": "camellia",
+      "source_id": "T-13",
+      "url": "https://camellia.ge/en/product/bouquet-of-mixed-colors-raffaello/",
+      "title": "Bouquet of mixed colors",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 300,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/03/T-13-e1785755540128.webp"
+      ],
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:47.910Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-14",
+      "merchant_id": "camellia",
+      "source_id": "T-14",
+      "url": "https://camellia.ge/en/product/%e1%83%a2%e1%83%98%e1%83%a2%e1%83%94%e1%83%91%e1%83%98-2/",
+      "title": "Tulips and Eustoma",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 300,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/03/T-14-e1785756330803.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip, eustoma"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:51.209Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-15",
+      "merchant_id": "camellia",
+      "source_id": "T-15",
+      "url": "https://camellia.ge/en/product/tulips-in-tree-colors-2/",
+      "title": "Tulips in tree colors",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/T-15-e1785758360122.webp"
+      ],
+      "attributes": {
+        "flowers": "tulip"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:51.317Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-02",
+      "merchant_id": "camellia",
+      "source_id": "SP-02",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9e%e1%83%90%e1%83%9c%e1%83%90%e1%83%a8%e1%83%95%e1%83%98%e1%83%93%e1%83%94-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98/",
+      "title": "Funeral Ring",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 750,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/08/SP-18-e1786215341477.webp"
+      ],
+      "attributes": {
+        "arrangement": "wreath",
+        "occasion": "funeral"
+      },
+      "description": "Diameter: 60–70 cm On the wreath – with your preferred text. P.S. Orders must be placed at least 24 hours in advance.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:52.350Z",
+        "derived": [
+          "arrangement",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-01",
+      "merchant_id": "camellia",
+      "source_id": "SP-01",
+      "url": "https://camellia.ge/en/product/funeral-flowers/",
+      "title": "Funeral Flowers",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/SP-01-1-e1786221039773.webp"
+      ],
+      "attributes": {
+        "occasion": "funeral"
+      },
+      "description": "P.S. Orders must be placed at least 24 hours in advance Length 60-70 cm Width 60-70 cm",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:35.069Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-03",
+      "merchant_id": "camellia",
+      "source_id": "SP-03",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%a0%e1%83%98%e1%83%a2%e1%83%a3%e1%83%90%e1%83%9a%e1%83%9d-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98/",
+      "title": "Ringshaped Funeral Composition",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 900,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/SP-03-e1786223246161.webp"
+      ],
+      "attributes": {
+        "arrangement": "wreath",
+        "occasion": "funeral"
+      },
+      "description": "Diameter: 60–70 cm On the wreath – with your preferred text. P.S. Orders must be placed at least 24 hours in advance.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:56.516Z",
+        "derived": [
+          "arrangement",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-04",
+      "merchant_id": "camellia",
+      "source_id": "SP-04",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9e%e1%83%90%e1%83%9c%e1%83%90%e1%83%a8%e1%83%95%e1%83%98%e1%83%93%e1%83%94-%e1%83%a0%e1%83%92%e1%83%9d%e1%83%9a%e1%83%98/",
+      "title": "Funeral Ring",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 400,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/08/S-04-e1786230005635.webp"
+      ],
+      "attributes": {
+        "occasion": "funeral"
+      },
+      "description": "Funeral Flowers Order at least 24 hours in advance",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:34:56.623Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-05",
+      "merchant_id": "camellia",
+      "source_id": "SP-05",
+      "url": "https://camellia.ge/en/product/%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-2/",
+      "title": "White Roses with black ribbon",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 330,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/02/SP-05-e1786230031736.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white"
+      },
+      "description": "White Roses with black ribbon Amount: 30pcs",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:35:00.775Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-06",
+      "merchant_id": "camellia",
+      "source_id": "SP-06",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%a0%e1%83%98%e1%83%a2%e1%83%a3%e1%83%90%e1%83%9a%e1%83%9d-%e1%83%af%e1%83%95%e1%83%90%e1%83%a0%e1%83%98/",
+      "title": "Funeral Flowers",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 240,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/08/SP-06-e1786230060880.webp"
+      ],
+      "attributes": {
+        "occasion": "funeral"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:35:00.874Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-07",
+      "merchant_id": "camellia",
+      "source_id": "SP-07",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9e%e1%83%90%e1%83%9c%e1%83%90%e1%83%a8%e1%83%95%e1%83%98%e1%83%93%e1%83%94-%e1%83%af%e1%83%95%e1%83%90%e1%83%a0%e1%83%98/",
+      "title": "Funeral Cross",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/08/SP-07-e1786231092517.webp"
+      ],
+      "attributes": {
+        "occasion": "funeral"
+      },
+      "description": "Length: 60-65 cm",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:35:01.919Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:R-30",
+      "merchant_id": "camellia",
+      "source_id": "R-30",
+      "url": "https://camellia.ge/en/product/rad-roses/",
+      "title": "Rad Roses",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 440,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/03/R-30-e1781641345175.webp"
+      ],
+      "attributes": {
+        "flowers": "rose"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:35:02.924Z",
+        "derived": [
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-08",
+      "merchant_id": "camellia",
+      "source_id": "SP-08",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9e%e1%83%90%e1%83%9c%e1%83%90%e1%83%a8%e1%83%95%e1%83%98%e1%83%93%e1%83%94-%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98/",
+      "title": "Funeral Bouquet",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 265,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/09/SP-08-e1790793738190.webp"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "arrangement": "bouquet",
+        "occasion": "funeral"
+      },
+      "description": "Funeral Bouquet with white roses and white Chrisanthemums",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:46.240Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-09",
+      "merchant_id": "camellia",
+      "source_id": "SP-09",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%99%e1%83%9d%e1%83%9b%e1%83%9e%e1%83%9d%e1%83%96%e1%83%98%e1%83%aa%e1%83%98%e1%83%90/",
+      "title": "Funeral Composition",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 650,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/09/SP-09-1-e1790795360892.webp"
+      ],
+      "attributes": {
+        "occasion": "funeral"
+      },
+      "description": "Funeral Composition",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:41.613Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:SP-10",
+      "merchant_id": "camellia",
+      "source_id": "SP-10",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98/",
+      "title": "Funeral Ring",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1350,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/10/SP-10--e1791534664620.webp"
+      ],
+      "attributes": {
+        "occasion": "funeral"
+      },
+      "description": "Width- 1 meter",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:35:07.208Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "camellia:T-16",
+      "merchant_id": "camellia",
+      "source_id": "T-16",
+      "url": "https://camellia.ge/en/product/%e1%83%b0%e1%83%9d%e1%83%9a%e1%83%90%e1%83%9c%e1%83%93%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%a7%e1%83%95%e1%83%90%e1%83%95%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%98/",
+      "title": "Mix of Dutch Flowers",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 350,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/10/T-16-e1791702566520.webp"
+      ],
+      "attributes": {},
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:35:10.407Z",
+        "derived": []
+      }
+    },
+    {
+      "id": "camellia:T-17",
+      "merchant_id": "camellia",
+      "source_id": "T-17",
+      "url": "https://camellia.ge/en/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98/",
+      "title": "Bouquet of Dutch Flowers",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 400,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/11/file_000000000f5881f4bbaed65a6067e757-e1793563039544.webp"
+      ],
+      "attributes": {
+        "arrangement": "bouquet"
+      },
+      "description": "Dutch Flowers",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T11:23:24.223Z",
+        "derived": [
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "camellia:26676",
+      "merchant_id": "camellia",
+      "source_id": "26676",
+      "url": "https://camellia.ge/en/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98-2/",
+      "title": "Funeral Ring",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1500,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://camellia.ge/wp-content/uploads/2026/11/SP-11-e1794255412129.webp"
+      ],
+      "attributes": {
+        "occasion": "funeral"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:35:10.557Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    }
+  ]
+}

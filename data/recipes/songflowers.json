@@ -1,0 +1,28 @@
+{
+  "merchant_id": "songflowers",
+  "website": "https://songflowers.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://songflowers.ge/sitemap_index.xml"
+    ],
+    "include": [
+      "^/product/"
+    ],
+    "exclude": []
+  },
+  "category": {
+    "base": [
+      "flowers"
+    ]
+  },
+  "notes": "WooCommerce. Georgian only. Its only label/value pair (რაოდენობა) is the option picker text, so the recipe takes no attributes.",
+  "vocab": "flowers",
+  "attributes": {}
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "sandbox",
+  "about": "Demo payments only: the BOG and TBC visual flows use the same built-in test bank and made-up accounts. No real bank is contacted, no credentials are requested, and no real money moves.",
+  "bank": { "name": "Sandbox Bank", "code": "ZZ" },
+  "banks": [
+    { "id": "bog-demo", "kind": "sandbox", "name": "Bank of Georgia · demo", "test": true },
+    { "id": "tbc-demo", "kind": "sandbox", "name": "TBC Bank · demo", "test": true }
+  ],
+  "expiry_minutes": 15,
+  "test_buyers": [
+    { "name": "Test buyer Nino", "account": "1000000000000001", "balance_gel": 2500, "note": "enough money for any order" },
+    { "name": "Test buyer Giorgi", "account": "1000000000000002", "balance_gel": 30, "note": "low balance: try a payment that fails" }
+  ],
+  "merchants": {}
+}

@@ -1,0 +1,28 @@
+{
+  "merchant_id": "chocola",
+  "website": "https://chocola.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://chocola.ge/sitemap.xml"
+    ],
+    "include": [
+      "^/products/"
+    ],
+    "exclude": []
+  },
+  "attributes": {},
+  "vocab": "sweets",
+  "category": {
+    "base": [
+      "chocolate"
+    ]
+  },
+  "notes": "Product URLs /products/<Georgian slug>; JSON-LD on every product page. Many items show 'out of stock' in JSON-LD (made in small batches)."
+}

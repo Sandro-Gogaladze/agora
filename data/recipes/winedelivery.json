@@ -1,0 +1,110 @@
+{
+  "merchant_id": "winedelivery",
+  "website": "https://www.winedelivery.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://www.winedelivery.ge/sitemap.xml"
+    ],
+    "include": [
+      "^/product-page/"
+    ],
+    "exclude": []
+  },
+  "attributes": {},
+  "category": {
+    "base": [],
+    "by_title": [
+      {
+        "match": "^(?![\\s\\S]*([Cc]hacha|[Bb]randy|[Gg]rappa|[Gg]ift [Ss]et))",
+        "add": [
+          "wine"
+        ]
+      },
+      {
+        "match": "(?<![Ss]emi[- ]?)\\b[Dd]ry\\b",
+        "add": [
+          "dry"
+        ]
+      },
+      {
+        "match": "[Ss]emi[- ]?[Dd]ry",
+        "add": [
+          "semi-dry"
+        ]
+      },
+      {
+        "match": "[Ss]emi[- ]?[Ss]weet",
+        "add": [
+          "semi-sweet"
+        ]
+      },
+      {
+        "match": "(?<![Ss]emi[- ]?)\\b[Ss]weet\\b",
+        "add": [
+          "sweet"
+        ]
+      },
+      {
+        "match": "\\b[Rr]ed\\b",
+        "add": [
+          "red"
+        ]
+      },
+      {
+        "match": "\\b[Ww]hite\\b",
+        "add": [
+          "white"
+        ]
+      },
+      {
+        "match": "\\b[Aa]mber\\b",
+        "add": [
+          "amber"
+        ]
+      },
+      {
+        "match": "\\b[Rr]os[eé]\\b",
+        "add": [
+          "rosé"
+        ]
+      },
+      {
+        "match": "[Ss]parkling|[Pp][eé]t[- ]?[Nn]at|\\b[Bb]rut\\b",
+        "add": [
+          "sparkling"
+        ]
+      },
+      {
+        "match": "[QqKk]vevri",
+        "add": [
+          "qvevri"
+        ]
+      },
+      {
+        "match": "[Cc]hacha",
+        "add": [
+          "spirits",
+          "chacha"
+        ]
+      },
+      {
+        "match": "[Bb]randy",
+        "add": [
+          "spirits",
+          "brandy"
+        ]
+      }
+    ],
+    "fallback": [
+      "wine"
+    ]
+  },
+  "notes": "Wix store (store-products-sitemap.xml). Product URLs /product-page/<slug>; titles are 'Producer - Wine'. No spec table."
+}

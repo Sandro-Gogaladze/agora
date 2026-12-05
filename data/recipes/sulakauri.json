@@ -1,0 +1,98 @@
+{
+  "merchant_id": "sulakauri",
+  "website": "https://sulakauri.ge",
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://sulakauri.ge/product-sitemap.xml",
+      "https://sulakauri.ge/product-sitemap2.xml"
+    ],
+    "include": [
+      "^/wignebi/[^/]+/?$"
+    ],
+    "exclude": []
+  },
+  "page": {
+    "title": "<h1 class=\"product_title entry-title\">([\\s\\S]*?)</h1>",
+    "price": "<p class=\"price\">(?:(?:(?!</p>)[\\s\\S])*?<ins>)?(?:(?!</p>)[\\s\\S])*?<bdi>([\\d.,\\s]+)",
+    "regular_price": "<p class=\"price\">(?:(?!</p>)[\\s\\S])*?<del>(?:(?!</p>)[\\s\\S])*?<bdi>([\\d.,\\s]+)",
+    "out_of_stock": "<div id=\"product-\\d+\" class=\"[^\"]*\\boutofstock\\b",
+    "in_stock": "<div id=\"product-\\d+\" class=\"[^\"]*\\binstock\\b",
+    "sku": "<div id=\"product-(\\d+)\"",
+    "description": "<div class=\"woocommerce-product-details__short-description\">([\\s\\S]*?)</div>",
+    "categories": "<div id=\"product-\\d+\" class=\"([^\"]*)\"",
+    "attributes": {
+      "author": "<div class=\"product-author\">([\\s\\S]*?)</div>",
+      "translator": "<strong>მთარგმნელი:</strong>([\\s\\S]*?)</li>",
+      "series": "<strong>სერია:</strong>([\\s\\S]*?)</li>",
+      "year": "<label>გამოცემის თარიღი:</label>\\s*<span>([^<]+)</span>",
+      "pages": "<label>გვერდების რაოდენობა:</label>\\s*<span>(\\d+)</span>",
+      "format": "<label>ფორმატი:</label>\\s*<span>([^<]+)</span>",
+      "isbn": "<label>ISBN:</label>\\s*<span>([\\dXx-]+)</span>",
+      "cover": "<label>ყდის ტიპი:</label>\\s*<span>([^<]+)</span>",
+      "age": "product-layout-summary\">\\s*<ul class=\"product-labels\">(?:(?!</ul>)[\\s\\S])*?<span class=\"shade-label\">\\s*(\\d+\\+)\\s*</span>"
+    }
+  },
+  "category": {
+    "exact": {
+      "product_cat-tsignebi": "books",
+      "product_cat-mkhatvruli-literatura": "fiction",
+      "product_cat-aramkhatvruli-literatura": "nonfiction",
+      "product_cat-thargmnili-proza": "translated",
+      "product_cat-qarthuli-proza-mkhatvruli": "georgian authors",
+      "product_cat-sabavshvo-tsignebi": "children",
+      "product_cat-sabavshvo-mxatvruli-tsignebi": "children's fiction",
+      "product_cat-ilustrirebuli-mkhatvruli-tsignebi": "illustrated",
+      "product_cat-tsignebi-qhvelaze-patarebisthvis": "baby",
+      "product_cat-sabavshvo-komiqsebi": "comics",
+      "product_cat-tsignebi-thineijerebisthvis": "teen",
+      "product_cat-saganmanathleblo": "education",
+      "product_cat-damkhmare-resursebi": "study aids",
+      "product_cat-sakantselario": "stationery",
+      "product_cat-genre-romani": "novel",
+      "product_cat-genre-poema": "poetry",
+      "product_cat-genre-mothkhrobebi": "short stories",
+      "product_cat-genre-istoriuli": "historical",
+      "product_cat-genre-biographiuli": "biography",
+      "product_cat-genre-sametsniero-popularuli": "popular science",
+      "product_cat-genre-albomebi": "albums",
+      "product_cat-genre-eseistika-dokumenturi-proza": "essays",
+      "product_cat-genre-kulinaria": "cooking",
+      "product_cat-subject-qarthuli-ena": "georgian language",
+      "product_cat-subject-mathematika": "math",
+      "product_cat-subject-inglisuri-ena": "english language",
+      "product_cat-subject-buneba": "nature",
+      "product_cat-subject-khelovneba": "art"
+    },
+    "prefix": {
+      "product_cat-class-": "school"
+    },
+    "by_attribute": [
+      {
+        "attribute": "isbn",
+        "match": "^97[89]",
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(მაგარი|[Hh]ardcover|[Hh]ardback)",
+        "add": [
+          "hardcover"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(რბილი|[Ss]oftcover|[Pp]aperback)",
+        "add": [
+          "paperback"
+        ]
+      }
+    ],
+    "fallback": [
+      "other"
+    ]
+  },
+  "notes": "WooCommerce site without product markup (no JSON-LD): read with the page patterns. Books live under /wignebi/<slug>/ in product-sitemap.xml and product-sitemap2.xml. Categories come from the product block's own classes (product_cat-<slug>), not from related items. On a sale the current price is in <ins> (shown first), the old one in <del>. Prices use a decimal comma (\"8,90\")."
+}

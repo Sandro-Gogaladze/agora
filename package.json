@@ -1,0 +1,18 @@
+{
+  "name": "agora-agentic-commerce",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "admin": "node src/admin/server.ts",
+    "shop": "node src/shop/local.ts",
+    "serve": "node src/shop/http.ts",
+    "import": "node src/importer/run.ts",
+    "smoke": "node scripts/smoke.ts",
+    "inspect:admin": "npx @modelcontextprotocol/inspector node src/admin/server.ts",
+    "inspect:shop": "npx @modelcontextprotocol/inspector node src/shop/local.ts"
+  },
+  "description": "Turns Georgian shops' own websites into agent-ready MCP servers."
+}

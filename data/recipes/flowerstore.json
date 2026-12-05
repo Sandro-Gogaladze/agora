@@ -1,0 +1,36 @@
+{
+  "merchant_id": "flowerstore",
+  "website": "https://flowerstore.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://flowerstore.ge/sitemap.xml"
+    ],
+    "include": [
+      "^/en/(bukety|vitrina)/"
+    ],
+    "exclude": [],
+    "drop_prefix_pages": true
+  },
+  "category": {
+    "base": [
+      "flowers"
+    ],
+    "exact": {
+      "cvety": "bouquet",
+      "klubnika-v-shokolade": "chocolate strawberries",
+      "kombo": "combo set",
+      "vip": "premium",
+      "podarki": "gifts",
+      "vitrina": "ready now"
+    }
+  },
+  "notes": "Site in ru/ka/en with the same products; the recipe reads /en/. /en/vitrina/ is the live showcase of ready bouquets. /dostavka/, /povod/ and /blog/ are not products.",
+  "vocab": "flowers"
+}

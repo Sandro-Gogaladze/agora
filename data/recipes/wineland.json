@@ -1,0 +1,114 @@
+{
+  "merchant_id": "wineland",
+  "website": "https://wineland.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://wineland.ge/sitemap.xml"
+    ],
+    "include": [
+      "^/products/"
+    ],
+    "exclude": [
+      "^/products/shipping-bag/"
+    ]
+  },
+  "attributes": {
+    "Region": "region",
+    "Grape Variety": "grape",
+    "Grape variety": "grape",
+    "Method": "technology",
+    "Volume": "volume",
+    "Alcohol": "abv_percent",
+    "Harvest year": "vintage",
+    "Vintage": "vintage",
+    "Style": "style",
+    "PDO": "appellation",
+    "GTIN": "gtin"
+  },
+  "category": {
+    "base": [],
+    "by_attribute": [
+      {
+        "attribute": "grape",
+        "add": [
+          "wine"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Rr]ed",
+        "add": [
+          "red"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Ww]hite",
+        "add": [
+          "white"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Aa]mber",
+        "add": [
+          "amber"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Rr]os[eé]",
+        "add": [
+          "rosé"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Ss]parkling",
+        "add": [
+          "wine",
+          "sparkling"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Ss]emi[- ]?[Dd]ry",
+        "add": [
+          "semi-dry"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Ss]emi[- ]?[Ss]weet",
+        "add": [
+          "semi-sweet"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "(^|[^-])[Dd]ry",
+        "add": [
+          "dry"
+        ]
+      },
+      {
+        "attribute": "style",
+        "match": "[Bb]randy|[Cc]hacha",
+        "add": [
+          "spirits"
+        ]
+      }
+    ],
+    "fallback": [
+      "other"
+    ]
+  },
+  "notes": "Product URLs /products/<slug>/<id>; the spec table gives Style, Grape variety, Region, PDO, Vintage, Volume, GTIN. /products/shipping-bag is packaging, not a product."
+}

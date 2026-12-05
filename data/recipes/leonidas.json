@@ -1,0 +1,23 @@
+{
+  "merchant_id": "leonidas",
+  "website": "https://www.belgianchocolate.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "feed": {
+      "kind": "shopify"
+    }
+  },
+  "vocab": "sweets",
+  "category": {
+    "base": [
+      "chocolate"
+    ]
+  },
+  "notes": "Shopify store: imported from its public feed (/products.json). The feed has no product types or tags, so English tags come from the sweets vocabulary (titles are Georgian)."
+}

@@ -1,0 +1,27 @@
+{
+  "merchant_id": "amelie",
+  "website": "https://amelie.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://amelie.ge/sitemap.xml"
+    ],
+    "include": [
+      "^/en/product/"
+    ],
+    "exclude": []
+  },
+  "category": {
+    "base": [
+      "flowers"
+    ]
+  },
+  "notes": "Product pages at /product/<slug> (Georgian) and /en/product/<slug> (English); the recipe reads English. /catalog/, /guide/ and /school/ are not products.",
+  "vocab": "flowers"
+}

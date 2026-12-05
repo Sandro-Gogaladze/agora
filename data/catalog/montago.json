@@ -1,0 +1,1518 @@
+{
+  "merchant_id": "montago",
+  "imported_at": "2026-11-28T12:33:45.092Z",
+  "stats": {
+    "discovered": 48,
+    "imported": 48,
+    "skipped": 0,
+    "errors": 0
+  },
+  "products": [
+    {
+      "id": "montago:6de8335c066a",
+      "merchant_id": "montago",
+      "source_id": "6de8335c066a",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-11/",
+      "title": "თაიგული #11",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 210,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2021/02/image20.jpeg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი - ვარდი, რაოდენობა - 20",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T11:35:12.179Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:c1240f870d8f",
+      "merchant_id": "montago",
+      "source_id": "c1240f870d8f",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-44/",
+      "title": "თაიგული # 44",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/04/89a5d6a5-22a4-496e-8998-5b3e9590b6b5-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ვარდი, სფრეი ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:18.166Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:73ccfa48c060",
+      "merchant_id": "montago",
+      "source_id": "73ccfa48c060",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-42-2/",
+      "title": "თაიგული #43",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 180,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/04/IMG_1479.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ვარდი, სფრეი ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:19.021Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:fc68da63e2ec",
+      "merchant_id": "montago",
+      "source_id": "fc68da63e2ec",
+      "url": "https://montago.ge/product/%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98%e1%83%97-%e1%83%a1%e1%83%90%e1%83%95%e1%83%a1%e1%83%94-%e1%83%9d%e1%83%97%e1%83%90%e1%83%ae%e1%83%98/",
+      "title": "ვარდებით სავსე ოთახი",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 7000,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/b2e9f490-dea3-4cae-a835-d45bd7b4de19-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "includes": "balloon",
+        "stems": "800"
+      },
+      "description": "800 წითელი ვარდი და 100 ფოლგირებული ჰელიუმის გულის ფორმის ბუშტი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:29.681Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "includes",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:33556391e6d4",
+      "merchant_id": "montago",
+      "source_id": "33556391e6d4",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-42/",
+      "title": "თაიგული #42",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 280,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/04/IMG_9637-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ტიტა 35",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:38.576Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:f77114a9f3b8",
+      "merchant_id": "montago",
+      "source_id": "f77114a9f3b8",
+      "url": "https://montago.ge/product/1514/",
+      "title": "თაიგული #41",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 170,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/04/IMG_0243.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, tulip, hydrangea, lily",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილები: ჰორტენზია, ლილია, სფრეი ვარდი, ვარდი, შოპაი, ტიტა, დეკორი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:20.072Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:6b0fe6018481",
+      "merchant_id": "montago",
+      "source_id": "6b0fe6018481",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-40/",
+      "title": "თაიგული #40",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 100,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/04/IMG_0242.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, tulip, gerbera",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: გერბერა, ტიტა, ვარდი, ევკალიპტი, დელფინიუმი, დეკორი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:06.293Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:299a1f3fef77",
+      "merchant_id": "montago",
+      "source_id": "299a1f3fef77",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-39/",
+      "title": "თაიგული #39",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 90,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/04/IMG_0241.jpg"
+      ],
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ტიტა შოპაი დეკორი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:21.143Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:37ce93e3dab2",
+      "merchant_id": "montago",
+      "source_id": "37ce93e3dab2",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-25/",
+      "title": "თაიგული #25",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 50,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/6eef8b36-2fa5-410f-95e9-a7d806caba1c.jpg"
+      ],
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
+      "description": "ტიტა",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:22.023Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:99b74011654d",
+      "merchant_id": "montago",
+      "source_id": "99b74011654d",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-38/",
+      "title": "თაიგული #38",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_0240.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, hydrangea",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ჰორტენზია, ვარდი, დელფინიუმი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:30.500Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:d6ec81b60f0d",
+      "merchant_id": "montago",
+      "source_id": "d6ec81b60f0d",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-24/",
+      "title": "თაიგული #24",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 180,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/15cbfc09-ba8d-41af-813a-73448aeb7c00.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "pink",
+        "arrangement": "bouquet"
+      },
+      "description": "ვარდი ვარდისფერი და სფრეი ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:23.071Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:97f71beda745",
+      "merchant_id": "montago",
+      "source_id": "97f71beda745",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-26/",
+      "title": "თაიგული #26",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 180,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/1884e716-a5d3-4db3-b1c4-14de95ca69e3.jpg"
+      ],
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
+      "description": "ფერადი ჰოლანდიური ყვავილები.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:24.192Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:33738bcd0637",
+      "merchant_id": "montago",
+      "source_id": "33738bcd0637",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-37/",
+      "title": "თაიგული #37",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 90,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_0239.jpg"
+      ],
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ტიტა, დეკორი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:39.164Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:c9b94e2f9c0b",
+      "merchant_id": "montago",
+      "source_id": "c9b94e2f9c0b",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-36/",
+      "title": "თაიგული #36",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 110,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_0238.jpg"
+      ],
+      "attributes": {
+        "arrangement": "bouquet, box"
+      },
+      "description": "პატარა ყუთი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:25.041Z",
+        "derived": [
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:cbc3bd29e4ce",
+      "merchant_id": "montago",
+      "source_id": "cbc3bd29e4ce",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-35/",
+      "title": "თაიგული #35",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 150,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_0237.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, tulip, lily",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ლილია, ტიტა, შოპაი, ვაქსი, სფრეი ვარდი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:26.098Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:2dea9d0a75ba",
+      "merchant_id": "montago",
+      "source_id": "2dea9d0a75ba",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-34/",
+      "title": "თაიგული #34",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 100,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_0235.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, tulip, eustoma",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ტიტა, შოპაი, ვარდი, ეუსტომა, დეკორი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:31.548Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:383548ae0a67",
+      "merchant_id": "montago",
+      "source_id": "383548ae0a67",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-33/",
+      "title": "თაიგული #33",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 550,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_0102-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, hydrangea, lily",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ჰორტენზია, ლილია, ვარდი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:27.013Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:db2391c1e0f9",
+      "merchant_id": "montago",
+      "source_id": "db2391c1e0f9",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-31/",
+      "title": "თაიგული #31",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_1554-scaled.jpg"
+      ],
+      "attributes": {
+        "arrangement": "bouquet"
+      },
+      "description": "ნებისმიერი ინიციალის დაწერა არის შესაძლებელი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:28.115Z",
+        "derived": [
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:749ed2f5f196",
+      "merchant_id": "montago",
+      "source_id": "749ed2f5f196",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-32/",
+      "title": "თაიგული #32",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 350,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_1544-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, hydrangea, lily, orchid, eustoma",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: ჰორტენზია, ლილია, ვარდი, სფრეი ვარდი, ეუსტომა, ორქიდეა.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:07.123Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:13da2e67c94e",
+      "merchant_id": "montago",
+      "source_id": "13da2e67c94e",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-30/",
+      "title": "თაიგული #30",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 160,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_1561-scaled.jpg"
+      ],
+      "attributes": {
+        "arrangement": "bouquet"
+      },
+      "description": "საშუალო ზომა.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:28.986Z",
+        "derived": [
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:98b925ccb64e",
+      "merchant_id": "montago",
+      "source_id": "98b925ccb64e",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-29/",
+      "title": "თაიგული #29",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 400,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_1731-1-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, hydrangea, gerbera, eustoma",
+        "arrangement": "bouquet"
+      },
+      "description": "დიდი ზომის თაიგული. ყვავილი: ჰორტენზია, რანინკულუსი, გერბერა, სფრეი ვარდი, ვარდი, ეუსტომა, ვაქსი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:40.337Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:447dc3ad2330",
+      "merchant_id": "montago",
+      "source_id": "447dc3ad2330",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-28/",
+      "title": "თაიგული #28",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 170,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/IMG_1737-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, lily, gerbera, anthurium",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილები: რანინკულუსი, გერბერა, ლილია, ვარდი, ანთურიუმი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:32.663Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:17eb392859a2",
+      "merchant_id": "montago",
+      "source_id": "17eb392859a2",
+      "url": "https://montago.ge/product/1475/",
+      "title": "თაიგული #27",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 700,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/03/Unknown-5-scaled.jpg"
+      ],
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილის სახეობა: ტიტა, ეუსტონა.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:30.035Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:845737e9e0fb",
+      "merchant_id": "montago",
+      "source_id": "845737e9e0fb",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-23/",
+      "title": "თაიგული #23",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/0f5e161f-04b4-4417-8933-07757747a37e.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "50"
+      },
+      "description": "50 წითელი ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:31.154Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:ef705b9fdeaa",
+      "merchant_id": "montago",
+      "source_id": "ef705b9fdeaa",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-6/",
+      "title": "თაიგული #6",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 30,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/7e8585cf-5124-4d54-af49-e16f0da53d2f.jpg"
+      ],
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet",
+        "stems": "3"
+      },
+      "description": "ყვავილი: ტიტა- 3 ცალი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:32.128Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:e55b871b4f4a",
+      "merchant_id": "montago",
+      "source_id": "e55b871b4f4a",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-22/",
+      "title": "თაიგული #22",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 170,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/917aad35-1db4-48ff-b926-5fbac80d21bb.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "15"
+      },
+      "description": "15 ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T11:35:16.054Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:d58c860f1bff",
+      "merchant_id": "montago",
+      "source_id": "d58c860f1bff",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-21/",
+      "title": "თაიგული #21",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 550,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/7d4d2a02-f6db-47c7-8924-f078ac918592.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "50"
+      },
+      "description": "50 ტოტი სფრეი ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:33.032Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:d821448a710f",
+      "merchant_id": "montago",
+      "source_id": "d821448a710f",
+      "url": "https://montago.ge/product/1388/",
+      "title": "თაიგული #9",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 550,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/480632871_1334083774455171_4513253133233907813_n.jpg",
+        "https://montago.ge/wp-content/uploads/2025/02/480632871_1334083774455171_4513253133233907813_n.jpg"
+      ],
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
+      "description": "ფერადი ყვავილებისგან დამზადებული დიდი ზომის საავტორო თაიგული. კომპოზიცია შესაძლოა იდენტური არ იყოს და შეიცვალოს ყვავილების ტიპი, თუმცა სტილი და ფერები იქნება დაცული და მაქსიმალურად შენარჩუნებული.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:33.721Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:017cd7bbd528",
+      "merchant_id": "montago",
+      "source_id": "017cd7bbd528",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-20/",
+      "title": "თაიგული #20",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1200,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/32329068-9c77-48cf-9d08-ba0daa1e5662-scaled.jpg"
+      ],
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
+      "description": "ძალიან დიდი თაიგული ფერადი ყვავილების მიქსით. კომპოზიცია შესაძლოა იდენტური არ იყოს და შეიცვალოს ყვავილების ტიპი, თუმცა სტილი და ფერები იქნება დაცული და მაქსიმალურად შენარჩუნებული.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:41.297Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:cf5f545f5cce",
+      "merchant_id": "montago",
+      "source_id": "cf5f545f5cce",
+      "url": "https://montago.ge/product/%e1%83%91%e1%83%a3%e1%83%a8%e1%83%a2%e1%83%98-%e1%83%b0%e1%83%94%e1%83%9a%e1%83%98%e1%83%a3%e1%83%9b%e1%83%98%e1%83%97/",
+      "title": "ბუშტი ჰელიუმით",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 20,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/IMG_5456-scaled.jpg"
+      ],
+      "attributes": {
+        "includes": "balloon"
+      },
+      "description": "1 ბუშტის ღირებულება",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:34.083Z",
+        "derived": [
+          "includes"
+        ]
+      }
+    },
+    {
+      "id": "montago:d29e831c9eb7",
+      "merchant_id": "montago",
+      "source_id": "d29e831c9eb7",
+      "url": "https://montago.ge/product/%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%91%e1%83%98%e1%83%97/",
+      "title": "გული ვარდებით",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1900,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/4b391b2f-e201-45e8-a95d-cbd3aff84958.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "stems": "200"
+      },
+      "description": "200 ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:08.125Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:27061aa0f575",
+      "merchant_id": "montago",
+      "source_id": "27061aa0f575",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-18/",
+      "title": "თაიგული #18",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1700,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/IMG_9684-2.jpg"
+      ],
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "sweets"
+      },
+      "description": "ყვავილების დიდი ბოქსი ტკბილეულით",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:34.985Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
+      }
+    },
+    {
+      "id": "montago:93ae70bb69c5",
+      "merchant_id": "montago",
+      "source_id": "93ae70bb69c5",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-2/",
+      "title": "თაიგული #2",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 270,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/02/273461705_1081844355991686_5083037181838492984_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet, box",
+        "stems": "25"
+      },
+      "description": "ყუთში მოთავსებულია 25 ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:36.016Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:d70a005b7f52",
+      "merchant_id": "montago",
+      "source_id": "d70a005b7f52",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-3/",
+      "title": "თაიგული #3",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 320,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/02/273488971_4945892762123706_5227600705721464833_n.jpg"
+      ],
+      "attributes": {
+        "arrangement": "bouquet"
+      },
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:34.627Z",
+        "derived": [
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:108663164d42",
+      "merchant_id": "montago",
+      "source_id": "108663164d42",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-10/",
+      "title": "თაიგული #10",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 110,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2021/02/image5.jpeg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "10"
+      },
+      "description": "კონუსში განთავსებულია 10 ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:37.227Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:2869854e80cb",
+      "merchant_id": "montago",
+      "source_id": "2869854e80cb",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-13/",
+      "title": "თაიგული #13",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 500,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2020/10/8.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose, orchid",
+        "colours": "red",
+        "arrangement": "bouquet"
+      },
+      "description": "წითელი ვარდი და ორქიდეა. შესაძლებელია კონკრეტულ მომენტში ფოტოზე არსებული ორქიდეა შეიცვალოს სხვა ფერის ორქიდეით,თაიგულის დიზაინი და შეფუთვა არ შეიცვლება",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:37.922Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:e63efd697d74",
+      "merchant_id": "montago",
+      "source_id": "e63efd697d74",
+      "url": "https://montago.ge/product/1336/",
+      "title": "თაიგული #5",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 260,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/03/275066970_2997476400469217_885985702968388897_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: სფრეი ვარდი - 20 სპრეი, ევკალიპტი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:42.249Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:b32734160239",
+      "merchant_id": "montago",
+      "source_id": "b32734160239",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-1/",
+      "title": "თაიგული #1",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 180,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2025/02/30cc014e-f9b2-40ec-a037-528a3abb0877.jpeg"
+      ],
+      "attributes": {
+        "flowers": "rose, chrysanthemum, lily, eustoma",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი: წორტენზია, ვარდი, ეუსტომა, ლილია, ქრიზანთემა",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:39.193Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:fad85f82e2b5",
+      "merchant_id": "montago",
+      "source_id": "fad85f82e2b5",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-112-%e1%83%99%e1%83%9d%e1%83%9e%e1%83%98%e1%83%a0%e1%83%94%e1%83%91%e1%83%90/",
+      "title": "თაიგული #112",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1500,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/03/273604022_447516243737316_4786938246891206478_n.jpg"
+      ],
+      "attributes": {
+        "arrangement": "bouquet"
+      },
+      "description": "თაიგულიში არსებული ყვავილები შესაძლოა სეზონურობიდან გამომდინარე შეიცვალოს,ძირითადი ვიზუალი და ფერები დარჩება უცვლელი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:40.041Z",
+        "derived": [
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:1bd869a41cdd",
+      "merchant_id": "montago",
+      "source_id": "1bd869a41cdd",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-107/",
+      "title": "თაიგული #107",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 240,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/03/274676355_2991521477731376_4065972855067081827_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი - ვარდის სფრეი, რაოდენობა - 20",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:35.592Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:c29f757908e7",
+      "merchant_id": "montago",
+      "source_id": "c29f757908e7",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-14/",
+      "title": "თაიგული #14",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 900,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2021/02/272849938_2975217236028467_5180685702509194393_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "ყვავილი - ვარდი, რაოდენობა - 100",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:41.114Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:ff608240392e",
+      "merchant_id": "montago",
+      "source_id": "ff608240392e",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-12/",
+      "title": "თაიგული #12",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 200,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2020/10/4.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "თაიგული: ყვავილი - ვარდი, რაოდენობა - 20",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:42.090Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:54b5d5181e9e",
+      "merchant_id": "montago",
+      "source_id": "54b5d5181e9e",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-7/",
+      "title": "თაიგული #7",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 260,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/02/273457661_1375128042932071_6398180783438970430_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet, box"
+      },
+      "description": "თაიგული ყუთში წითელი სფრეი ვარდით",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:09.162Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:949e88558b8b",
+      "merchant_id": "montago",
+      "source_id": "949e88558b8b",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-17/",
+      "title": "თაიგული #17",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1400,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/03/274114361_3147203542204631_8550682169014920770_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "150"
+      },
+      "description": "თაიგული შედგება 150 ვარდისგან",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:43.222Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:6d95321c9019",
+      "merchant_id": "montago",
+      "source_id": "6d95321c9019",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-8/",
+      "title": "თაიგული #8",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 200,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/02/273561054_308444194641218_1947639711867087714_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet, box"
+      },
+      "description": "ყუთში მოთავსებულია 12-15 ვარდამდე",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:32:43.386Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:e73f3b2ae1f7",
+      "merchant_id": "montago",
+      "source_id": "e73f3b2ae1f7",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-15/",
+      "title": "თაიგული #15",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1000,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2020/10/3.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "100"
+      },
+      "description": "100 წითელი ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:31:36.510Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
+      }
+    },
+    {
+      "id": "montago:aa41deba31f2",
+      "merchant_id": "montago",
+      "source_id": "aa41deba31f2",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-4/",
+      "title": "თაიგული #4",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 1800,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2022/02/273494353_690988295646285_1653643792354623930_n.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "ვარდების რაოდენობა 150",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:44.114Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    },
+    {
+      "id": "montago:ab5926df6794",
+      "merchant_id": "montago",
+      "source_id": "ab5926df6794",
+      "url": "https://montago.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-16/",
+      "title": "თაიგული #16",
+      "category": [
+        "flowers"
+      ],
+      "price": {
+        "amount": 900,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://montago.ge/wp-content/uploads/2020/09/70433886_2305338093016388_4933512522121609216_o.jpg"
+      ],
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
+      "description": "რაოდენობა-100 ვარდი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:33:45.090Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "about": "Chocolate and sweets vocabulary in English and Georgian. Tags products at import from the shop's own title and description (kind, chocolate, flavours, occasion), and lets search match a word in either language on tagged products. Georgian patterns are word stems, so every ending matches.",
+  "groups": {
+    "kind": [
+      { "key": "gift box", "patterns": ["\\b(?:gift box|gift set|box|assortment)\\b", "ნაკრებ", "ბოქს", "ყუთ", "ასორტ"] },
+      { "key": "pralines", "patterns": ["\\b(?:pralines?|bonbons?)\\b", "პრალინ", "ბონბონ"] },
+      { "key": "bar", "patterns": ["\\b(?:bars?|tablets?)\\b", "ფილა", "ფილის"] },
+      { "key": "truffles", "patterns": ["\\btruffles?\\b", "ტრიუფელ", "ტრუფელ"] },
+      { "key": "figure", "patterns": ["\\b(?:figures?|figurines?|reindeer|santa)\\b", "ფიგურ", "ირემ", "სანტა", "ბაბუა თოვლია"] },
+      { "key": "advent calendar", "patterns": ["\\b(?:advent )?calendar\\b", "კალენდარ"] },
+      { "key": "dragées", "patterns": ["\\bdrag[eé]es?\\b", "დრაჟე"] },
+      { "key": "chocolate-covered fruit", "patterns": ["\\bchocolate[- ]covered\\b", "შოკოლადში ამოვლებულ", "შოკოლადიან (?:მარწყვ|ფინიკ|ხილ)"] },
+      { "key": "cookies", "patterns": ["\\b(?:cookies?|biscuits?)\\b", "ორცხობილ", "ნამცხვარ"] },
+      { "key": "candy", "patterns": ["\\b(?:cand(?:y|ies)|sweets)\\b", "კანფეტ"] },
+      { "key": "marzipan", "patterns": ["\\bmarzipan\\b", "მარციპან"] },
+      { "key": "hot chocolate", "patterns": ["\\bhot chocolate\\b", "ცხელი შოკოლად"] }
+    ],
+    "chocolate": [
+      { "key": "milk", "patterns": ["\\bmilk chocolate\\b", "რძიან"] },
+      { "key": "dark", "patterns": ["\\b(?:dark|bitter) chocolate\\b", "შავი შოკოლად", "მუქი შოკოლად", "მწარე შოკოლად"] },
+      { "key": "white", "patterns": ["\\bwhite chocolate\\b", "თეთრი შოკოლად"] },
+      { "key": "ruby", "patterns": ["\\bruby chocolate\\b", "რუბი"] }
+    ],
+    "flavours": [
+      { "key": "hazelnut", "patterns": ["\\b(?:hazelnuts?|gianduja|praliné)\\b", "თხილ"] },
+      { "key": "almond", "patterns": ["\\balmonds?\\b", "ნუშ"] },
+      { "key": "pistachio", "patterns": ["\\bpistachios?\\b", "ფისტ"] },
+      { "key": "walnut", "patterns": ["\\bwalnuts?\\b", "კაკალ", "ნიგოზ"] },
+      { "key": "caramel", "patterns": ["\\b(?:caramel|toffee)\\b", "კარამელ"] },
+      { "key": "coffee", "patterns": ["\\b(?:coffee|espresso|mocha)\\b", "ყავ"] },
+      { "key": "orange", "patterns": ["\\borange\\b", "ფორთოხალ"] },
+      { "key": "raspberry", "patterns": ["\\braspberr(?:y|ies)\\b", "ჟოლო"] },
+      { "key": "strawberry", "patterns": ["\\bstrawberr(?:y|ies)\\b", "მარწყვ"] },
+      { "key": "coconut", "patterns": ["\\bcoconut\\b", "ქოქოს"] },
+      { "key": "honey", "patterns": ["\\bhoney\\b", "თაფლ"] },
+      { "key": "fruit", "patterns": ["\\b(?:fruits?|berr(?:y|ies))\\b", "ხილ", "კენკრ"] },
+      { "key": "liqueur", "patterns": ["\\b(?:liqueur|cognac|rum|alcohol)\\b", "ლიქიორ", "კონიაკ"] }
+    ],
+    "occasion": [
+      { "key": "new year", "patterns": ["\\b(?:new year|christmas|xmas|no[eë]l)\\b", "საახალწლ", "ახალი წლ", "საშობაო", "შობ"] },
+      { "key": "love", "patterns": ["\\b(?:love|valentine|heart)\\b", "სიყვარულ", "ვალენტინ", "გულის", "გული "] },
+      { "key": "birthday", "patterns": ["\\bbirthday\\b", "დაბადების დღ"] },
+      { "key": "thank you", "patterns": ["\\bthank(?:s| you)\\b", "მადლობ"] },
+      { "key": "wedding", "patterns": ["\\bwedding\\b", "ქორწილ", "საქორწილ"] },
+      { "key": "women's day", "patterns": ["\\b(?:women'?s day|8 march|march 8)\\b", "8 მარტ"] },
+      { "key": "easter", "patterns": ["\\beaster\\b", "აღდგომ"] }
+    ]
+  }
+}

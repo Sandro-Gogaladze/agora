@@ -1,0 +1,99 @@
+{
+  "merchant_id": "biblusi",
+  "website": "https://biblusi.ge",
+  "discovery": {
+    "listing": {
+      "url_template": "https://biblusi.ge/products?page={page}",
+      "link_pattern": "href=\"(/products/\\d+)[^\"]*\"",
+      "max_pages": 240
+    },
+    "include": [
+      "^/products/\\d+$"
+    ],
+    "exclude": []
+  },
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "attributes": {
+    "ISBN": "isbn",
+    "გამომცემლობა": "publisher",
+    "გამოცემის წელი": "year",
+    "ყდა": "cover",
+    "ყდის ტიპი": "cover",
+    "გვერდების რაოდენობა": "pages",
+    "ფორმატი": "format",
+    "წიგნის ენა": "language",
+    "მთარგმნელი": "translator",
+    "ასაკი": "age",
+    "ბრენდი": "brand",
+    "მწარმოებელი ქვეყანა": "made_in",
+    "ქვეყანა": "country",
+    "ზომა": "size",
+    "ფერი": "colour",
+    "მასალა": "material",
+    "ფურცლის ტიპი": "paper_type",
+    "ნაწილი": "pieces",
+    "ფიგურა": "figures"
+  },
+  "category": {
+    "base": [],
+    "by_attribute": [
+      {
+        "attribute": "isbn",
+        "match": "^97[89]",
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "attribute": "publisher",
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "attribute": "language",
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "attribute": "language",
+        "match": "^(ქართული|Georgian)$",
+        "add": [
+          "georgian"
+        ]
+      },
+      {
+        "attribute": "language",
+        "match": "^(English|ინგლისური)$",
+        "add": [
+          "english"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(მაგარი|[Hh]ardcover|[Hh]ardback)",
+        "add": [
+          "hardcover"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(რბილი|[Ss]oftcover|[Pp]aperback)",
+        "add": [
+          "paperback"
+        ]
+      }
+    ],
+    "fallback": [
+      "other"
+    ]
+  },
+  "currency_default": "GEL",
+  "notes": "Nuxt app, server-rendered. /sitemap.xml exists (~22k URLs) but every product <loc> is malformed (https://biblusi.ge/biblusi.ge/products/N, 404), so discovery walks /products?page=N (25 items per page, newest first, ~857 pages in Nov 2026). max_pages is 240 (newest ~6,000 items, about 2 hours to import at 1 page/s); raise to 900 for everything (~6 hours, ~45 MB catalog). Sells books AND toys, stationery and decorations under the same /products/<id> URLs, so category comes from by_attribute: a 978/979 ISBN, a publisher or a book language means 'books'; everything else is 'other'. Details table is <span class=\"ques\">label</span> <span>value</span>, read as consecutive text lines. No author in JSON-LD (only a link to /author/<id>). Some items show odd values on the shop's own page (28848: age='Paperback', cover='660'; 28026: pages='14.5X20.5'); kept as shown."
+}
