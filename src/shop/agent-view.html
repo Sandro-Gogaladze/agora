@@ -68,8 +68,10 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; padding: 12px; }
   .pk { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); cursor: pointer; transition: transform .15s, box-shadow .15s; }
   .pk:hover { transform: translateY(-1px); box-shadow: 0 4px 14px color-mix(in srgb, CanvasText 10%, transparent); }
-  .ph { aspect-ratio: 1; background: #fff; display: grid; place-items: center; overflow: hidden; }
-  .ph img { width: 100%; height: 100%; object-fit: contain; }
+  /* The photo always fits whole in its square: a tall bottle shot is shown entire, never cropped to its neck.
+     Pinned to the box, since a percentage height inside a grid cell isn't reliable in every host. */
+  .ph { position: relative; aspect-ratio: 1; background: #fff; overflow: hidden; }
+  .ph img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
   .pk .tx { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
   .nm { font-size: 12.5px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .sh { font-size: 11.5px; color: var(--muted); }
@@ -121,9 +123,30 @@
   .result .sub { font-size: 12px; opacity: .9; margin-top: 2px; }
   .result.ok .tick { background: #fff; color: var(--ok-strong); }
   .meta { padding: 0 14px 12px; font-size: 11.5px; color: var(--muted); display: grid; gap: 2px; }
+  /* The payment's progress: a loading bar while the payment runs, then it fills check by check to "Paid". */
+  .prog { padding: 12px 14px 11px; border-bottom: 1px solid var(--line); }
+  .ptop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 7px; }
+  .ptop .pl { font-size: 13px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ptop .pp { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+  .pbar { position: relative; height: 10px; border-radius: 99px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .pbar > span { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background-color: var(--ok-strong);
+    background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.28) 0 7px, transparent 7px 14px); background-size: 20px 20px;
+    transition: width .35s ease-out, background-color .3s; animation: stripes .7s linear infinite; }
+  .pbar.indet > span { width: 38%; animation: stripes .7s linear infinite, slide 1.3s ease-in-out infinite; }
+  .pbar.ok > span { background-image: none; animation: none; }
+  .pbar.no > span { background-color: var(--no); background-image: none; animation: none; }
+  @keyframes stripes { to { background-position: 20px 0; } }
+  @keyframes slide { from { left: -38%; } to { left: 100%; } }
+  .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 8px 0 0; padding: 0; font-size: 11.5px; color: var(--muted); }
+  .stages li { display: flex; align-items: center; gap: 5px; justify-content: center; white-space: nowrap; }
+  .stages li:first-child { justify-content: flex-start; } .stages li:last-child { justify-content: flex-end; }
+  .stages li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line); flex: none; }
+  .stages li.on { color: var(--fg); font-weight: 600; } .stages li.on::before { background: var(--wait); }
+  .stages li.done { color: var(--ok); font-weight: 600; } .stages li.done::before { background: var(--ok-strong); }
+  .stages li.fail { color: var(--no); font-weight: 600; } .stages li.fail::before { background: var(--no); }
   .meta.hide { visibility: hidden; }
   @media (max-width: 480px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .best .ph { width: 86px; } .hd .s { display: none; } .item .amt small { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .spin, .ck.pending .dot { animation: none; } .pk, .ck .dot, .result { transition: none; animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .spin, .ck.pending .dot { animation: none; } .pk, .ck .dot, .result { transition: none; animation: none; } .pbar > span, .pbar.indet > span { animation: none; transition: none; } }
 </style></head>
 <body><div id="root"><div class="empty"><span class="spin"></span>Loading…</div></div>
 <script type="module">
@@ -312,12 +335,43 @@
   // ---------- 4. The payment, checked against the mandate ----------
   const PENDING = ["Mandate approved and active", "Shop is on the mandate", "Category is allowed", "Within the limit per payment", "Within the budget left", "Payments left", "Bank pays the shop"];
 
+  // Four stages over the bank's checks: the mandate itself, its limits, the bank paying, paid.
+  const STAGES = ["Mandate", "Limits", "Bank pays", "Paid"];
+  const stageOf = (key) => ["per_payment", "budget", "count"].includes(key) ? 1 : key === "bank" ? 2 : 0;
+
+  function progress() {
+    const label = el("span", { className: "pl", textContent: "Processing your payment…" });
+    const pct = el("span", { className: "pp" });
+    const fill = el("span");
+    const bar = el("div", { className: "pbar indet", role: "progressbar", ariaLabel: "Payment progress", ariaValueMin: "0", ariaValueMax: "100" }, fill);
+    const steps = STAGES.map((t, i) => el("li", { className: i === 0 ? "on" : "", textContent: t }));
+    const node = el("div", { className: "prog" }, el("div", { className: "ptop" }, label, pct), bar, el("ol", { className: "stages" }, ...steps));
+    // state: "run" (filling), "ok" (paid), "no" (stopped); at: the stage being worked on (or that failed).
+    const set = (p, text, state, at) => {
+      bar.className = "pbar" + (state === "ok" ? " ok" : state === "no" ? " no" : "");
+      fill.style.width = p + "%"; bar.setAttribute("aria-valuenow", String(p));
+      pct.textContent = p + "%"; label.textContent = text;
+      steps.forEach((li, i) => { li.className = state === "ok" || i < at ? "done" : i === at ? (state === "no" ? "fail" : "on") : ""; });
+    };
+    return { node, set };
+  }
+
   function payCard(d, animate) {
     const p = d && d.product;
     const checks = d ? d.checks : PENDING.map((label) => ({ label, detail: "", state: "pending" }));
     const paid = d && d.status === "paid";
-    const pill = !d ? el("span", { className: "pill wait" }, el("span", { className: "spin" }), "Checking")
-      : paid ? el("span", { className: "pill ok", textContent: "✓ Paid" }) : el("span", { className: "pill no", textContent: "Not paid" });
+    // The header says "Processing" until the bar has finished, then "paid" (or not).
+    const pillOf = (k) => k === "wait" ? el("span", { className: "pill wait" }, el("span", { className: "spin" }), "Checking")
+      : k === "ok" ? el("span", { className: "pill ok", textContent: "✓ Paid" }) : el("span", { className: "pill no", textContent: "Not paid" });
+    let pill = pillOf(!d || animate ? "wait" : paid ? "ok" : "no");
+    const tEl = el("div", { className: "t" }), sEl = el("div", { className: "s" });
+    const final = () => {
+      tEl.textContent = paid ? "Order placed and paid" : "Order not paid";
+      sEl.textContent = paid ? "Paid from your account straight to the shop" : "Nothing left your account";
+      const np = pillOf(paid ? "ok" : "no"); pill.replaceWith(np); pill = np;
+    };
+    if (!d) { tEl.textContent = "Starting your order and payment"; sEl.textContent = "Checking price, delivery and your mandate…"; }
+    else if (animate) { tEl.textContent = "Processing your payment"; sEl.textContent = "Your bank is checking it against your mandate…"; }
     const rows = checks.map((c) => el("li", { className: "ck " + (animate ? "pending" : c.state) },
       el("span", { className: "dot", textContent: c.state === "failed" ? "×" : "✓" }),
       el("div", {}, el("div", { className: "lb", textContent: c.label }), c.detail ? el("div", { className: "dt", textContent: c.detail }) : null)));
@@ -325,31 +379,47 @@
       ? el("div", { className: "result ok" + (animate ? " hide" : "") }, el("span", { className: "tick", textContent: "✓" }),
           el("div", {}, el("b", { textContent: (d.already_paid ? "Already paid " : "Paid ") + gel(d.amounts.total) + " to " + p.merchant }), el("div", { className: "sub", textContent: "The order went to the shop" + (d.arrives ? " · arrives " + d.arrives : "") })))
       : el("div", { className: "result no" + (animate ? " hide" : "") }, el("div", {}, el("b", { textContent: "Not paid: " + ((d.checks.find((c) => c.state === "failed") || {}).label || "the bank refused") }), el("div", { className: "sub", textContent: d.reason || "" })));
+    const prog = progress();
     const meta = !d ? null : el("div", { className: "meta" + (animate ? " hide" : "") },
       el("div", { textContent: "Delivery to " + d.deliver_to.name + ", " + d.deliver_to.address + (d.deliver_to.from_profile ? " (your profile" + (d.sandbox ? ", demo" : "") + ")" : "") }),
       paid ? el("div", { textContent: "Bank reference " + d.bank_reference + " · order " + d.order_id + " · budget left " + gel(d.mandate.budget_left) }) : null,
       d.sandbox ? el("div", { textContent: "Demo bank · no real money" }) : null);
     const card = el("div", { className: "card" },
       el("div", { className: "hd" }, el("span", { className: "ico" }, svg(ICON.card)),
-        el("div", {}, el("div", { className: "t", textContent: paid ? "Order placed and paid" : d ? "Order and payment" : "Starting your order and payment" }),
-          el("div", { className: "s", textContent: d ? "Paid from your account straight to the shop" : "Checking price, delivery and your mandate…" })), pill),
+        el("div", {}, tEl, sEl), pill),
       el("div", { className: "item" }, photo(p && p.image, p && p.title, 120),
         el("div", { className: "info" }, el("div", { className: "nm", textContent: p ? (p.quantity > 1 ? p.quantity + " × " : "") + p.title : "Your choice" }), el("div", { className: "sh", textContent: p ? p.merchant : "…" , onclick: () => p && open(p.url) })),
         d ? el("div", { className: "amt" }, gel(d.amounts.total), el("small", { textContent: gel(d.amounts.items) + " + " + gel(d.amounts.delivery) + " delivery" })) : null),
+      prog.node,
       el("div", { className: "sec" }, "Checked by your bank against mandate ", el("b", { textContent: d ? (d.mandate.bank_mandate_id || d.mandate.id) : "…" })),
       el("ul", { className: "checks" }, ...rows),
       result, meta);
-    return { card, rows, result, meta, checks };
+    if (d && !animate) final();
+    return { card, rows, result, meta, checks, prog, final };
   }
 
   // The bank checked everything before answering; the card shows those checks one after another.
+  // The bar fills one step per check, says which check is running, and ends green at "Paid" or red where it stopped.
   function showPayment(d) {
-    const animate = !reduced && d.checks && d.checks.length;
+    const checks = d.checks || [], n = checks.length, paid = d.status === "paid";
+    const animate = !reduced && n;
     const v = payCard(d, animate);
+    const shop = (d.product && d.product.merchant) || "the shop";
+    const failedAt = checks.findIndex((c) => c.state === "failed");
+    const doing = (c) => c ? (c.key === "bank" ? "Bank paying " + shop + "…" : "Checking: " + c.label) : "Finishing…";
+    const finish = () => (v.final(), paid)
+      ? v.prog.set(100, (d.already_paid ? "Already paid · " : "Paid · ") + "order sent to " + shop, "ok", STAGES.length - 1)
+      : v.prog.set(Math.round((Math.max(0, failedAt) + 1) / (n + 1) * 100), "Stopped: " + ((checks[failedAt] || {}).label || "the bank refused"), "no", failedAt >= 0 ? stageOf(checks[failedAt].key) : 2);
     show(v.card);
-    if (!animate) return;
-    v.checks.forEach((c, i) => setTimeout(() => { v.rows[i].className = "ck " + c.state; size(); }, 260 * (i + 1)));
-    setTimeout(() => { v.result && v.result.classList.remove("hide"); v.meta && v.meta.classList.remove("hide"); size(); }, 260 * (v.checks.length + 1));
+    if (!animate) { finish(); return; }
+    const STEP = 380;
+    v.prog.set(4, doing(checks[0]), "run", stageOf(checks[0].key));
+    checks.forEach((c, i) => setTimeout(() => {
+      v.rows[i].className = "ck " + c.state;
+      if (c.state === "ok") { const next = checks[i + 1]; v.prog.set(Math.round((i + 1) / (n + 1) * 100), doing(next && next.state !== "not_reached" ? next : null), "run", next ? stageOf(next.key) : STAGES.length - 1); }
+      size();
+    }, STEP * (i + 1)));
+    setTimeout(() => { finish(); v.result && v.result.classList.remove("hide"); v.meta && v.meta.classList.remove("hide"); size(); }, STEP * (n + 1));
   }
 
   // ---------- routing ----------

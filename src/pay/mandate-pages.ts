@@ -207,7 +207,6 @@ function limitOptions(limit: number) {
 }
 
 const maskIban = (iban: string) => formatIban(iban).slice(0, 9) + " •• " + iban.slice(-4);
-const tbilisiStamp = (iso: string) => new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Tbilisi", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 function webPage(bankId: string, title: string, body: string, head = "") {
   const bog = isBog(bankId), accent = bog ? "#ff6d00" : "#00adee", accentDark = bog ? "#e65f00" : "#0098d4";
@@ -224,19 +223,12 @@ header{height:64px;background:#fff;border-bottom:1px solid #e6eaed;display:flex;
 .hint{grid-column:2;color:#8a949c;font-size:12px;margin-top:-2px}
 .edit{color:${accent};font-size:11px;font-weight:600;margin-left:6px}
 .f.top{align-items:start}.f.top>span{padding-top:11px}
-.card.doc{max-width:700px;padding:34px 44px 28px}.doc .head{margin-bottom:20px}.doc .head .kind{display:inline-block;margin-top:8px;font-size:12px;color:#3d4750;background:#f1f4f6;border-radius:99px;padding:3px 11px}
-.doc code{display:block;margin-top:2px;font:10.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9aa3ab;font-weight:400;letter-spacing:0;text-transform:none}
-.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px;border:1px solid #e6eaed;border-radius:8px;overflow:hidden}.meta>div{padding:10px 14px;border-right:1px solid #e6eaed;min-width:0}.meta>div:last-child{border-right:0}.meta dt{font-size:12px;color:#8a949c}.meta dd{margin:4px 0 0;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:#fff4d6;color:#7a5200}
-.legend{font-size:12.5px;color:#5f6a73;margin:0 0 12px}.legend i{font-style:normal;display:inline-block;padding:0 6px;border:1px solid #cfd6db;border-radius:4px;background:#fff;font-size:11px;color:#3d4750}
-.ms{border:1px solid #e6eaed;border-radius:8px;margin:0 0 14px;overflow:hidden}.ms h2{margin:0;padding:9px 14px;background:#f7f9fa;border-bottom:1px solid #e6eaed;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#3d4750;display:flex;align-items:baseline;gap:10px}.ms h2 code{display:inline;margin:0}
-.mr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;padding:11px 14px;border-bottom:1px solid #eef1f3;align-items:start}.mr:last-child{border-bottom:0}.mk{display:block;font-size:13px;color:#5f6a73;padding-top:1px}.mr.ed .mk{padding-top:11px}.mv{font-size:13.5px;min-width:0;overflow-wrap:anywhere}.mv>small{display:block;color:#8a949c;font-size:12px;margin-top:5px}.mv b{font-weight:600}
-.sel{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235f6a73' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 13px center;border:1px solid #cfd6db;padding-right:36px;font-weight:600;cursor:pointer;text-overflow:ellipsis}.sel:hover{border-color:${accent}}.sel:focus{background-color:#fff}
-.dt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
-.payees{list-style:none;margin:0;padding:0;display:grid;gap:5px}.payees li{display:flex;justify-content:space-between;gap:12px}.payees li span{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#8a949c;white-space:nowrap}
-.ref{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
-.warn{color:#b26a00;font-weight:600}.as{color:#2e7d32;font-weight:600}
-.summary{background:#f3f5f6;border-radius:8px;padding:13px 15px;font-size:13.5px;line-height:1.55;color:#3d4750;margin:16px 0}.summary b{color:#191d22}.summary p{margin:6px 0 0;font-size:12.5px;color:#5f6a73}
+.card.doc{max-width:720px;padding:34px 40px 28px}.doc .head{margin-bottom:18px}
+.mt{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}.mt th{text-align:left;font-size:11.5px;font-weight:600;color:#8a949c;text-transform:uppercase;letter-spacing:.05em;padding:0 10px 8px;border-bottom:1px solid #dfe4e8}.mt th:first-child{width:19%}.mt th.c{width:30%}
+.mt td{height:48px;padding:6px 10px;border-bottom:1px solid #eef1f3;vertical-align:middle;overflow-wrap:anywhere}.mt td.k{color:#5f6a73}.mt td.c{font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9aa3ab;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt td.v{color:#191d22}
+.sel{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;height:36px;padding:0 30px 0 10px;font-size:14px;font-weight:400;border:1px solid #cfd6db;border-radius:6px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235f6a73' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}.sel:hover,.sel:focus{border-color:${accent};background-color:#fff}
+.pair{display:flex;gap:6px;flex-wrap:wrap}.pair .sel{flex:none}
+.fine{font-size:12.5px;color:#5f6a73;margin:14px 0 16px;line-height:1.5}
 .note{display:flex;gap:10px;background:#f3f5f6;border-radius:6px;padding:12px 14px;margin:18px 0 16px;font-size:12.5px;color:#3d4750}.note .i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #f2a71b;color:#f2a71b;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
 .terms{display:flex;gap:9px;align-items:center;font-size:13px;color:#3d4750;cursor:pointer;user-select:none}.terms input{width:17px;height:17px;accent-color:${accent};margin:0}
 .accept{display:block;width:100%;height:48px;margin-top:18px;border:0;border-radius:6px;background:${accent};color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s,opacity .15s}.accept:hover{background:${accentDark}}.accept:disabled{opacity:.45;cursor:default;background:${accent}}
@@ -247,7 +239,7 @@ header{height:64px;background:#fff;border-bottom:1px solid #e6eaed;display:flex;
 .ok-mark{opacity:0;animation:pop .3s ease-out 2s forwards}@keyframes pop{to{opacity:1}}.face-line{animation:fade .25s ease-out 2s forwards}@keyframes fade{to{opacity:0}}
 .done{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%;background:#83c63f;color:#fff;font-size:40px;font-weight:700;animation:pop2 .3s ease-out}@keyframes pop2{from{transform:scale(.6);opacity:0}}
 #ok{display:none}body.approved #form,body.approved .x{display:none}body.approved #ok{display:block}
-@media (max-width:640px){header{padding:0 16px}header .sub,header .right{display:none}.card,.card.doc{margin:0;border-radius:0;box-shadow:none;min-height:calc(100dvh - 90px);padding:44px 14px 24px}.f{grid-template-columns:minmax(0,1fr);gap:5px}.hint{grid-column:1}.mr{grid-template-columns:minmax(0,1fr)}.mr.ed .mk{padding-top:1px}.meta{grid-template-columns:minmax(0,1fr)}.meta>div{border-right:0;border-bottom:1px solid #e6eaed;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px}.meta>div:last-child{border-bottom:0}.meta dd{margin:0;text-align:right}.dt{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+@media (max-width:640px){header{padding:0 16px}header .sub,header .right{display:none}.card,.card.doc{margin:0;border-radius:0;box-shadow:none;min-height:calc(100dvh - 90px);padding:44px 14px 24px}.f{grid-template-columns:minmax(0,1fr);gap:5px}.hint{grid-column:1}.mt thead,.mt .c{display:none}.mt,.mt tbody,.mt tr,.mt td{display:block}.mt{border-top:1px solid #dfe4e8}.mt tr{padding:10px 4px;border-bottom:1px solid #eef1f3}.mt td,.mt td.k,.mt td.v{height:auto;padding:0;border:0}.mt td.k{font-size:12.5px;margin-bottom:5px}}
 @media (prefers-reduced-motion:reduce){.beam{animation:none}.ok-mark{animation:none;opacity:1}.face-line{display:none}.done{animation:none}}
 </style></head><body><div class="notice">DEMO · sandbox bank · made-up accounts</div><header>${bankLogo(bankId, 28)}<b>${bankName(bankId)}</b><span class="sub">Internet Banking</span><span class="right">Agent payments</span></header>${body}</body></html>`;
 }
@@ -306,95 +298,59 @@ ${error ? `<p class="error">${esc(error)}</p>` : ""}
   return webPage(m.bank_id, "Payment", body);
 }
 
-// The mandate as the bank shows it for authorisation: a commercial VRP consent, field by field, each
-// with its plain-words label and its name in the open banking VRP standard. The account holder may
-// change the account, the limit and the end (date and time) from drop-downs; the rest is fixed by the
-// request. Unchanged fields are sent as they are, so Authorise alone keeps the request.
+// The mandate as the bank shows it for authorisation: a commercial VRP consent as one plain table of
+// fields and values, each with its name in the open banking VRP standard. The account holder may change
+// three values from drop-downs (the account, the total limit, the end date and time); the rest is fixed by
+// the request. Unchanged fields are sent as they are, so Authorise alone keeps the request.
 function mandateDocument(m: Mandate, error?: string, account?: string) {
   const bog = isBog(m.bank_id), bank = bankName(m.bank_id), task = m.kind === "task";
   const limit = Number((task ? m.max_total_gel ?? 0 : m.period!.max_gel).toFixed(2));
   const accounts = accountsNow(load(), account);
   const chosen = accounts.find(a => a.iban === account) ?? accounts.find(a => a.balance >= limit) ?? accounts[0];
   const picker = task ? untilPicker(m) : null;
-  const cfg = mandatesConfig().initiator;
   const alcohol = m.categories.some(c => c === "wine" || c === "spirits");
   const cats = m.categories.filter(c => c !== "other");
   const perFollows = m.max_per_payment_gel >= limit;
-  const reference = m.agora_mandate_id ?? m.id;
 
-  const code = (c: string) => c ? `<code>${esc(c)}</code>` : "";
-  const row = (label: string, c: string, val: string, forId = "") => forId
-    ? `<div class="mr ed"><label class="mk" for="${forId}">${esc(label)}${code(c)}</label><div class="mv">${val}</div></div>`
-    : `<div class="mr"><div class="mk">${esc(label)}${code(c)}</div><div class="mv">${val}</div></div>`;
-  const section = (title: string, c: string, rows: string[]) => `<section class="ms"><h2>${esc(title)}${code(c)}</h2>${rows.join("")}</section>`;
   const opt = (v: string, text: string, on: boolean) => `<option value="${esc(v)}"${on ? " selected" : ""}>${esc(text)}</option>`;
   const select = (id: string, label: string, opts: string) => `<select class="ctl sel" id="${id}" name="${id}" aria-label="${esc(label)}">${opts}</select>`;
+  const row = (field: string, code: string, value: string) => `<tr><td class="k">${esc(field)}</td><td class="c">${esc(code)}</td><td class="v">${value}</td></tr>`;
   const dayText = (d: { label: string; sub: string }) => d.label === "Today" || d.label === "Tomorrow" ? `${d.label}, ${d.sub.replace(/^\S+ /, "")}` : d.sub;
   const askedDay = picker ? picker.days.find(d => d.day === picker.askedDay) ?? picker.days[0] : null;
-  const untilText = askedDay ? `${dayText(askedDay).replace(/^(Today|Tomorrow)/, w => w.toLowerCase())} at ${picker!.askedHm}` : tbilisiTime(m.valid_until);
-  const acctSub = (a: typeof chosen) => a ? `${esc(a.holder)} · ${esc(formatIban(a.iban))}${a.balance < limit ? ` · <span class="warn">balance below the limit</span>` : ""}` : "";
-  const shown = m.payees.slice(0, 6);
+  const shops = m.payees.slice(0, 3).map(p => `<span title="${esc(`${p.legal_name ?? p.name} · ${maskIban(p.iban)}`)}">${esc(p.name)}</span>`).join(", ") + (m.payees.length > 3 ? ` +${m.payees.length - 3} more` : "");
 
-  const parties = section("Accounts", "Data.Initiation", [
-    row("Pay from", "DebtorAccount", `${select("account", "Pay from account", accounts.map(a => opt(a.iban, `${a.name} ••${a.iban.slice(-4)} · ${gel(a.balance)}`, a.iban === chosen?.iban)).join(""))}<small id="acct_sub">${acctSub(chosen)}</small>`, "account"),
-    row(m.payees.length === 1 ? "Pay to" : "Pay to (any of)", "CreditorAccount", `<ul class="payees">${shown.map(p => `<li><b>${esc(p.name)}</b><span title="${esc(p.legal_name ?? p.name)}">${esc(maskIban(p.iban))}</span></li>`).join("")}</ul>${m.payees.length > shown.length ? `<small>+ ${m.payees.length - shown.length} more verified shops</small>` : ""}<small>Straight to each shop's own account</small>`),
-    row("Requested by", "", `<b>${esc(m.initiator.name)}</b><small>Payment initiation provider${cfg.registration ? ` · reg. ${esc(cfg.registration)}` : ""}</small>`),
-    row("Reference", "RemittanceInformation.Reference", `<span class="ref">${esc(reference)}</span>`),
-  ]);
+  const rows = [
+    row("Consent ID", "ConsentId", esc(m.id)),
+    row("Pay from", "DebtorAccount", select("account", "Pay from account", accounts.map(a => opt(a.iban, `${a.name} ••${a.iban.slice(-4)} · ${gel(a.balance)}`, a.iban === chosen?.iban)).join(""))),
+    row("Pay to", "CreditorAccount", shops),
+    row("Type", "VRPType", task ? "Commercial VRP, one purchase" : `Commercial VRP, every ${m.period!.unit}`),
+    row(task ? "Total limit" : `Limit a ${m.period!.unit}`, "PeriodicLimits.Amount", select("limit", task ? "Total limit" : "Limit", limitOptions(limit).map(v => opt(String(v), `${gel(v)}${v === limit ? " (asked)" : ""}`, v === limit)).join(""))),
+    row("Per payment", "MaximumIndividualAmount", `<span id="per">${gel(perFollows ? limit : Math.min(m.max_per_payment_gel, limit))}</span>`),
+    row("Valid until", "ValidToDateTime", picker
+      ? `<span class="pair">${select("until_day", "End date", picker.days.map(d => opt(d.day, dayText(d), d.day === picker.askedDay)).join(""))}${select("until_time", "End time, Tbilisi", (askedDay?.slots ?? []).map(s => opt(s.hm, s.hm + (s.asked ? " (asked)" : ""), s.asked)).join(""))}</span>`
+      : select("valid_until", "Valid until", untilOptions(m).map(o => opt(o.iso, o.label.replace(" · as asked", " (asked)"), Date.parse(o.iso) === Math.round(Date.parse(m.valid_until) / 60_000) * 60_000)).join(""))),
+    row("Payments", "SupplementaryData", `At most ${m.max_payments}`),
+    ...(cats.length ? [row("Categories", "SupplementaryData", esc(cats.map(catWord).join(", ").replace(/^./, c => c.toUpperCase())))] : []),
+    ...(alcohol ? [row("Age check", "SupplementaryData", `18+, checked by ${esc(bank)}`)] : []),
+    row("Fee", "Charges", "0.00 ₾"),
+  ].join("");
 
-  const limits = section("Limits", "Data.ControlParameters", [
-    row("Type", "VRPType", `Commercial VRP (cVRP)<small>${task ? "One purchase task, then it ends" : `Standing: repeats every ${m.period!.unit}`}</small>`),
-    row(task ? "Total limit" : `Limit a ${m.period!.unit}`, "PeriodicLimits · Amount", `${select("limit", task ? "Total limit" : "Limit", limitOptions(limit).map(v => opt(String(v), `${gel(v)}${v === limit ? " · as asked" : ""}`, v === limit)).join(""))}<small>${task ? "For the whole mandate, delivery included" : `Per calendar ${m.period!.unit}`} · Currency GEL</small>`, "limit"),
-    row("Per payment, at most", "MaximumIndividualAmount", `<b id="per">${gel(perFollows ? limit : Math.min(m.max_per_payment_gel, limit))}</b>`),
-    row("Valid from", "ValidFromDateTime", "When you authorise"),
-    picker
-      ? row("Valid until", "ValidToDateTime", `<div class="dt">${select("until_day", "End date", picker.days.map(d => opt(d.day, dayText(d), d.day === picker.askedDay)).join(""))}${select("until_time", "End time (Tbilisi)", (askedDay?.slots ?? []).map(s => opt(s.hm, s.hm, s.asked)).join(""))}</div><small id="until_note">Tbilisi time (GMT+4) · <span class="as">as asked</span></small>`, "until_day")
-      : row("Valid until", "ValidToDateTime", `${select("valid_until", "Valid until", untilOptions(m).map(o => opt(o.iso, o.label, Date.parse(o.iso) === Math.round(Date.parse(m.valid_until) / 60_000) * 60_000)).join(""))}`, "valid_until"),
-    row("You confirm", "PSUAuthenticationMethods", "Once, now, with Face ID<small>Strong customer authentication</small>"),
-    row("Each payment", "PSUInteractionTypes", `Off-session<small>${esc(m.initiator.name)} pays without asking you again, within these limits</small>`),
-  ]);
-
-  const checks = section("Bank checks", "SupplementaryData · Risk", [
-    ...(cats.length ? [row("Only for", "", esc(cats.map(catWord).join(", ").replace(/^./, c => c.toUpperCase())))] : []),
-    row("Number of payments", "", `At most ${m.max_payments}`),
-    ...(alcohol ? [row("Age check", "", `18+ for ${m.categories.includes("wine") ? "wine" : "spirits"}<small>${esc(bank)} checks your age itself; nothing is shared</small>`)] : []),
-    ...(m.user_request ? [row("Your request", "", `“${esc(m.user_request)}”`)] : []),
-    row("Payment context", "Risk.PaymentContextCode", "Online shopping<small>EcommerceGoods</small>"),
-    row("Fee", "", "0.00 ₾"),
-  ]);
-
-  const planned = m.planned_items.length ? section("Planned purchase", "shown, not enforced", [`<div class="mr" style="display:block">${plannedTable(m)}</div>`]) : "";
-  const shopsText = m.payees.length <= 3 ? m.payees.map(p => p.name).join(", ") : `${m.payees.length} verified shops`;
-  const summary = `<div class="summary" aria-live="polite">${esc(m.initiator.name)} may pay <b id="s_lim">up to ${gel(limit)}</b> from <b id="s_acct">${esc(chosen ? `${chosen.name} ••${chosen.iban.slice(-4)}` : "")}</b> to ${esc(shopsText)}, in at most ${m.max_payments} payment${m.max_payments === 1 ? "" : "s"}, until <b id="s_until">${esc(untilText)}</b> (Tbilisi).
-<p>Each payment goes from your account straight to the shop. ${esc(bank)} checks every one against these limits${alcohol ? " and your age" : ""}. You can pause or stop the mandate any time in the ${esc(bog ? "Bank of Georgia" : "TBC")} app.</p></div>`;
-
-  const data = { days: picker?.days ?? [], accounts: accounts.map(a => ({ iban: a.iban, full: formatIban(a.iban), name: a.name, holder: a.holder, balance: a.balance })), per: m.max_per_payment_gel, perFollows };
+  const data = { days: picker?.days ?? [], per: m.max_per_payment_gel, perFollows };
   const script = `<script>
 (()=>{const D=${JSON.stringify(data).replace(/</g, "\\u003c")},$=id=>document.getElementById(id);
-const lim=$("limit"),acct=$("account"),day=$("until_day"),time=$("until_time"),vu=$("valid_until");
-const gel=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₾";
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const dayText=d=>d.label==="Today"||d.label==="Tomorrow"?d.label.toLowerCase()+", "+d.sub.replace(/^\S+ /,""):d.sub;
-function times(){const d=D.days.find(x=>x.day===day.value)||D.days[0],keep=time.value;time.innerHTML="";
-for(const s of d.slots){const o=document.createElement("option");o.value=s.hm;o.textContent=s.hm;time.append(o)}
-const has=d.slots.find(s=>s.hm===keep),asked=d.slots.find(s=>s.asked);time.value=has?keep:asked?asked.hm:(d.slots.find(s=>s.hm>=keep)||d.slots[d.slots.length-1]).hm}
-function say(){const v=Number(lim.value),a=D.accounts.find(x=>x.iban===acct.value)||D.accounts[0];
-$("per").textContent=gel(D.perFollows?v:Math.min(D.per,v));$("s_lim").textContent="up to "+gel(v);
-if(a){$("s_acct").textContent=a.name+" ••"+a.iban.slice(-4);$("acct_sub").innerHTML=esc(a.holder)+" · "+esc(a.full)+(a.balance<v?' · <span class="warn">balance below the limit</span>':"")}
-if(day){const d=D.days.find(x=>x.day===day.value);if(d){$("s_until").textContent=dayText(d)+" at "+time.value;
-const asked=D.days.flatMap(x=>x.slots.map(s=>({x,s}))).find(o=>o.s.asked),same=asked&&asked.x.day===d.day&&asked.s.hm===time.value;
-$("until_note").innerHTML="Tbilisi time (GMT+4) · "+(same?'<span class="as">as asked</span>':asked?"you asked for "+esc(dayText(asked.x)+" at "+asked.s.hm):"")}}
-else if(vu)$("s_until").textContent=vu.options[vu.selectedIndex].text.replace(/ \\(Tbilisi\\).*/,"")}
-if(day){day.addEventListener("change",()=>{times();say()});time.addEventListener("change",say)}
-[lim,acct,vu].forEach(x=>x&&x.addEventListener("change",say));say()})();
+const lim=$("limit"),day=$("until_day"),time=$("until_time");
+const gel=n=>n.toFixed(2)+" ₾";
+lim.addEventListener("change",()=>{const v=Number(lim.value);$("per").textContent=gel(D.perFollows?v:Math.min(D.per,v))});
+if(day)day.addEventListener("change",()=>{const d=D.days.find(x=>x.day===day.value)||D.days[0],keep=time.value;time.innerHTML="";
+for(const s of d.slots){const o=document.createElement("option");o.value=s.hm;o.textContent=s.hm+(s.asked?" (asked)":"");time.append(o)}
+const has=d.slots.find(s=>s.hm===keep),asked=d.slots.find(s=>s.asked);time.value=has?keep:asked?asked.hm:(d.slots.find(s=>s.hm>=keep)||d.slots[d.slots.length-1]).hm});})();
 </script>`;
 
   return `<main class="card doc"><form method="post" class="decline"><button class="x" name="action" value="decline" aria-label="Decline">×</button></form>
-<div id="form"><div class="head">${bankLogo(m.bank_id, 40)}<h1>Payment mandate</h1><p>${esc(m.initiator.name)} asks for your permission to pay shops for you from your ${esc(bank)} account, within the limits below.</p><span class="kind">Commercial variable recurring payment · cVRP consent</span></div>
-<dl class="meta"><div><dt>Consent ID<code>ConsentId</code></dt><dd>${esc(m.id)}</dd></div><div><dt>Status</dt><dd><span class="pill">Awaiting authorisation</span></dd></div><div><dt>Created<code>CreationDateTime</code></dt><dd>${esc(tbilisiStamp(m.created_at))}</dd></div></dl>
+<div id="form"><div class="head">${bankLogo(m.bank_id, 40)}<h1>Payment mandate</h1><p>${esc(m.initiator.name)} asks to pay shops for you from your ${esc(bank)} account, within these limits. Commercial VRP (cVRP) consent.</p></div>
 <form method="post" id="consent"><input type="hidden" name="action" value="approve">
-<p class="legend">You can change the fields with <i>▾</i>. The rest is fixed by ${esc(m.initiator.name)}'s request.</p>
-${parties}${limits}${checks}${planned}${summary}
+<table class="mt"><thead><tr><th>Field</th><th class="c">cVRP</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="fine">You can change the values with ▾. Times are Tbilisi time. Each payment goes straight to the shop, and ${esc(bank)} checks it against these limits. You can stop the mandate any time in the ${esc(bog ? "Bank of Georgia" : "TBC")} app.</p>
 <label class="terms"><input type="checkbox" name="terms" id="terms" required aria-label="I have read and agree to the terms and policy"><span>I have read and agree to the <a href="#" onclick="return false">terms and policy</a></span></label>
 ${error ? `<p class="error">${esc(error)}</p>` : ""}
 <button class="accept" id="accept" disabled>Authorise mandate</button></form>

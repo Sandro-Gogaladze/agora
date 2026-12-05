@@ -29,9 +29,9 @@ Card 1, the mandate: its fields as in a commercial VRP consent (total limit, max
    │ meanwhile, in the same reply: wait_for_approval(mandate_id), again while it says waiting
    │ (each call waits up to 30 s for the bank): the assistant stays in the chat, in the buyer's own turn
    ▼
-/sandbox-bank/mandates/TBC-AG-…   the bank: Face ID (logging in), then the mandate as a cVRP consent, field by
-   │                               field with its standard name (ConsentId, DebtorAccount, CreditorAccount,
-   │                               PeriodicLimits, MaximumIndividualAmount, ValidToDateTime, …). Drop-downs:
+/sandbox-bank/mandates/TBC-AG-…   the bank: Face ID (logging in), then the mandate as a cVRP consent: one table,
+   │                               each row a field, its standard name (ConsentId, DebtorAccount, CreditorAccount,
+   │                               PeriodicLimits, MaximumIndividualAmount, ValidToDateTime, …) and its value. Drop-downs:
    │                               the account (the customer's own accounts), the total limit, the end date
    │                               and time (defaults: what the buyer asked); terms → "Authorise mandate"
    ▼

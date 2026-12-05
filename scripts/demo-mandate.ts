@@ -68,9 +68,9 @@ async function approve(v: any, bankId: string, iban: string, edits: Record<strin
   const done = await (await get(r.headers.get("location") ?? "")).text();
   return { bankMandate, ok: chooser.status === 200 && faceid.includes("Face ID") && faceid.includes("step=review") && isMandateForm(review) && done.includes("Approved at"), review };
 }
-// The bank's mandate: a cVRP consent field by field, with the account, the limit and the end date and time as drop-downs.
-const isMandateForm = (html: string) => ["Payment mandate", "cVRP", "ConsentId", "DebtorAccount", "CreditorAccount", "PeriodicLimits", "MaximumIndividualAmount", "ValidToDateTime", "PSUAuthenticationMethods",
-  '<select class="ctl sel" id="account" name="account"', '<select class="ctl sel" id="limit" name="limit"', '<select class="ctl sel" id="until_day" name="until_day"', '<select class="ctl sel" id="until_time" name="until_time"', "as asked", "Authorise mandate", "terms and policy"].every(k => html.includes(k));
+// The bank's mandate: a cVRP consent as one table of fields and values, with the account, the limit and the end date and time as drop-downs.
+const isMandateForm = (html: string) => ["Payment mandate", "cVRP", '<table class="mt">', "ConsentId", "DebtorAccount", "CreditorAccount", "PeriodicLimits.Amount", "MaximumIndividualAmount", "ValidToDateTime",
+  '<select class="ctl sel" id="account" name="account"', '<select class="ctl sel" id="limit" name="limit"', '<select class="ctl sel" id="until_day" name="until_day"', '<select class="ctl sel" id="until_time" name="until_time"', "(asked)", "Authorise mandate", "terms and policy"].every(k => html.includes(k));
 
 async function checkout(id: string, area: string, deliver_at: string) {
   const r = await call("create_checkout", { items: [{ id, quantity: 1 }], delivery_area: area, deliver_at, recipient: DEMO_PAYER, verify: false });
