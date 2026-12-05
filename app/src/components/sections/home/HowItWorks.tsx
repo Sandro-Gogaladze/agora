@@ -2,13 +2,13 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { fmt, t } from "@/i18n";
-import { AskVisual, BuyVisual, SearchVisual } from "./HowItWorksVisuals";
+import { OrderVisual, PayVisual, SearchVisual } from "./HowItWorksVisuals";
 
-const visuals = [AskVisual, SearchVisual, BuyVisual];
+const visuals = [SearchVisual, OrderVisual, PayVisual];
 const LINE = "linear-gradient(var(--dir), var(--accent), var(--accent-line))";
 
 /**
- * Three steps in order: a numbered marker per step, joined to the next by an arrow
+ * Discover, order, pay: a numbered marker per step, joined to the next by an arrow
  * (left to right on wide screens, top to bottom on phones), then what happens and a picture of it.
  */
 export function HowItWorks() {

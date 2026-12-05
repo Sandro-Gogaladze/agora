@@ -1,27 +1,24 @@
 /**
- * Merchant pricing: one monthly range, not fixed plans. Each merchant's price is agreed on a call,
- * within the range, from the factors below. Shoppers are always free.
+ * Merchant pricing: three tiers set by catalog size (the same ranges as the sign-up form).
+ * Shoppers are always free. Draft prices within the earlier $49–$149 range: confirm before launch.
  */
 import type { Currency } from "./types";
 
 export const PRICING_CURRENCY: Currency = { code: "USD", symbol: "$", position: "before" };
 
-/** Monthly price range for merchants. */
-export const priceRange = { min: 49, max: 149 };
-
-/** What decides where a merchant's price falls in the range. */
-export const priceFactors = [
-  { title: "Catalog size", body: "How many products we import and keep up to date." },
-  { title: "Business size", body: "How many shops, brands or storefronts you run." },
-  { title: "What you need", body: "How often we refresh your catalog, the reports you want and how much onboarding help." },
+/** One tier per catalog size. `featured` gets the highlighted card. */
+export const priceTiers = [
+  { id: "small", name: "Small shop", products: "Up to 1,000 products", price: 49, body: "A single shop with one catalog." },
+  { id: "growing", name: "Growing shop", products: "1,000 to 10,000 products", price: 99, body: "A bigger catalog, refreshed more often.", featured: true },
+  { id: "large", name: "Large shop", products: "Over 10,000 products", price: 149, body: "Several storefronts or brands, with onboarding help." },
 ];
 
-/** Included for every merchant, whatever the price. */
+/** Included for every merchant, whatever the tier. */
 export const pricingIncludes = [
   "Every product searchable from every connected assistant",
   "Product cards with your photos, prices and stock",
   "Price and stock checked live on your site before each order",
-  "Buyers check out with you: no commission on sales",
-  "Onboarding done for you",
-  "Visibility reports",
+  "Paid straight to your account: no commission on sales",
+  "Pay with Agora on your own checkout: plugin or API key",
+  "Onboarding done for you, and visibility reports",
 ];

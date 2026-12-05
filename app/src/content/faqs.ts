@@ -16,6 +16,11 @@ export const shopperFaqs: FAQItem[] = [
     a: "Agora reads prices and stock from each shop's own website, and checks them again live on the shop's site when you go to order. The shop's checkout always shows the final price.",
   },
   {
+    id: "pay",
+    q: "How does paying work?",
+    a: "You approve once at your own bank, with limits: how much in total, which kinds of goods, which shops and until when. Your assistant then pays each shop under that approval, straight from your account to the shop's. Your bank checks every payment against your limits, and you can pause or stop it in your bank app at any time. Agora never holds your money. Today this runs in a bank sandbox, with no real money; the rest of Agora is live.",
+  },
+  {
     id: "privacy",
     q: "What does Agora see from my chats?",
     a: "Only what your assistant sends to search or order, such as “dry red wine under 50”, plus the delivery details you choose to give for an order. Agora doesn't receive your conversation history or your assistant account.",
@@ -27,12 +32,22 @@ export const merchantFaqs: FAQItem[] = [
   {
     id: "price",
     q: "How much does Agora cost?",
-    a: "Between $49 and $149 a month. Where you fall depends on your catalog size, the size of your business and what you need, such as how often your catalog is refreshed and which reports you want. We agree your price with you on a short call before you start. Shoppers never pay.",
+    a: "$49, $99 or $149 a month, by the size of your catalog: up to 1,000 products, up to 10,000, or more. Shoppers never pay.",
   },
   {
     id: "commission",
     q: "Do you take a commission on sales?",
-    a: "No. You pay a monthly fee and nothing per order. Sales happen on your own site, and Agora never touches payments.",
+    a: "No. You pay a monthly fee and nothing per order. The buyer pays from their bank account straight to yours; Agora starts the payment at the buyer's bank but never holds the money.",
+  },
+  {
+    id: "ranking",
+    q: "Can I pay to rank higher?",
+    a: "No. We never sell ranking. Assistants see every shop on the same terms, and what they pick depends on what the buyer asked for.",
+  },
+  {
+    id: "connect",
+    q: "How do I connect my checkout?",
+    a: "With the Agora plugin for your shop platform, or with an API key if you run your own system. If you'd rather change nothing, send us your link: we read your site, and buyers order on your own product pages.",
   },
   {
     id: "contract",

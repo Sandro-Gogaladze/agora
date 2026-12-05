@@ -857,7 +857,42 @@ export const products: Product[] = [
     imageSrc: "/products/sulakauri-110189.jpg",
     imageFit: "contain",
   },
-  /* Used in the hero chat only */
+  /* Used in the hero chat only: the dinner story (the same picks as the demo in docs/DEMO.md) */
+  {
+    id: "songflowers-31062",
+    shopId: "songflowers",
+    name: "თაიგული წითელი ვარდით",
+    detail: "Rose · red · Bouquet",
+    price: 65,
+    stock: { status: "in_stock" },
+    url: "https://songflowers.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%97/",
+    art: { shape: "vase" },
+    imageSrc: "/products/songflowers-31062.jpg",
+  },
+  {
+    id: "lilat-sas-001",
+    shopId: "lilat",
+    name: "რაფაელოს სასაჩუქრე ყუთი",
+    detail: "Gift box · with chocolate",
+    price: 55,
+    stock: { status: "in_stock" },
+    url: "https://lilatflowers.ge/product/raffaellos-sasachuqre-yuti/",
+    art: { shape: "vase" },
+    imageSrc: "/products/lilat-sas-001.jpg",
+  },
+  {
+    id: "8000vintages-3003404",
+    shopId: "8000vintages",
+    name: "Malasi Saperavi 2022",
+    detail: "Saperavi · Dry red · Kakheti · 2022",
+    price: 30.75,
+    stock: { status: "in_stock" },
+    url: "https://8000vintages.ge/witeli/witelimshrali/malasi-saperavi-2022/",
+    art: { shape: "bottle" },
+    imageSrc: "/products/8000vintages-3003404.jpg",
+    imageFit: "contain",
+  },
+  /* Used in the hero chat only (earlier stories) */
   {
     id: "lilat-wp-18823",
     shopId: "lilat",
