@@ -236,9 +236,21 @@ export async function refreshAgora(am: AgoraMandate): Promise<{ am: AgoraMandate
   }
   if (!am.bank_mandate_id) return { am, bank: null };
   const bank = await mandateBankById(am.bank_id)?.get(am.bank_mandate_id).catch(() => null) ?? null;
-  if (!bank || bank.status === am.status) return { am, bank };
-  const next = update(s => { const x = s.agora_mandates[am.id]; if (x) { x.status = bank.status; x.updated_at = nowIso(); } return x ?? am; });
-  audit("bank", "mandate_status", `Bank reports mandate ${bank.id}: ${STATUS_TEXT[bank.status] ?? bank.status}`, { mandate_id: am.id }, { status: bank.status });
+  if (!bank) return { am, bank };
+  // The buyer may change the limit and the end time on the bank's consent screen: the bank's copy wins.
+  const changed = !!bank.authorised_at && (bank.max_total_gel !== am.max_total_gel || bank.max_per_payment_gel !== am.max_per_payment_gel || Date.parse(bank.valid_until) !== Date.parse(am.valid_until) || bank.period?.max_gel !== am.period?.max_gel);
+  if (bank.status === am.status && !changed) return { am, bank };
+  const statusChanged = bank.status !== am.status;
+  const next = update(s => {
+    const x = s.agora_mandates[am.id];
+    if (!x) return am;
+    x.status = bank.status;
+    if (changed) { x.max_per_payment_gel = bank.max_per_payment_gel; x.valid_until = bank.valid_until; if (bank.max_total_gel != null) x.max_total_gel = bank.max_total_gel; if (bank.period) x.period = { ...bank.period }; }
+    x.updated_at = nowIso();
+    return x;
+  });
+  if (statusChanged) audit("bank", "mandate_status", `Bank reports mandate ${bank.id}: ${STATUS_TEXT[bank.status] ?? bank.status}`, { mandate_id: am.id }, { status: bank.status });
+  if (changed) audit("user", "mandate_changed", `Buyer set the mandate at the bank to ${gel(bank.max_total_gel ?? bank.period?.max_gel ?? 0)}${bank.period ? " a " + bank.period.unit : ""}, until ${tbilisiTime(bank.valid_until)}`, { mandate_id: am.id }, { max_total_gel: bank.max_total_gel, max_per_payment_gel: bank.max_per_payment_gel, valid_until: bank.valid_until });
   return { am: next, bank };
 }
 

@@ -15,7 +15,7 @@ import { buyerAccounts } from "../src/pay/config.ts";
 import { load, update } from "../src/pay/store.ts";
 import { resetSandbox } from "../src/pay/bank.ts";
 import { readAudit, resetAudit, verifyChain } from "../src/pay/audit.ts";
-import { signCallback } from "../src/pay/mandates.ts";
+import { getMandate as getBankMandate, signCallback } from "../src/pay/mandates.ts";
 import { INJECTED_TEXT } from "../src/shop/redteam.ts";
 import { DEMO_PAYER, DINNER, TOMORROW } from "../src/pay/demo-scenario.ts";
 import { loadMerchants } from "../src/catalog/store.ts";
@@ -55,21 +55,20 @@ const balance = (iban: string) => load().accounts[iban]?.balance ?? buyerAccount
 const form = (url: string, f: Record<string, string>) => fetch(url.startsWith("http") ? url : BASE + url, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(f).toString() });
 const get = (url: string) => fetch(url.startsWith("http") ? url : BASE + url, { redirect: "manual" });
 
-/** Chooser → the bank's consent → Face ID → back to Agora. Returns the bank's mandate id. */
-async function approve(v: any, bankId: string, iban: string) {
+/** Chooser → the bank: Face ID, then the mandate form → Accept → back to Agora. Returns the bank's mandate id. */
+async function approve(v: any, bankId: string, iban: string, edits: Record<string, string> = {}) {
   BASE = new URL(v.approve_url).origin;
   const chooser = await get(v.approve_url);
   let r = await form(v.approve_url, { bank: bankId });
   const consent = r.headers.get("location") ?? "";
   const bankMandate = consent.match(/((?:BOG|TBC)-AG-\d{4})/)?.[1] ?? "";
+  const faceid = await (await get(consent)).text();
   const review = await (await get(consent + "?step=review")).text();
-  r = await form(consent, { action: "confirm", account: iban });
-  const faceid = r.headers.get("location") ?? "";
-  const faceidPage = await get(faceid);
-  r = await form(consent, { action: "approve", account: iban });
+  r = await form(consent, { action: "approve", account: iban, ...edits });
   const done = await (await get(r.headers.get("location") ?? "")).text();
-  return { bankMandate, ok: chooser.status === 200 && review.includes("Approve a payment mandate") && review.includes("MaximumIndividualAmount") && faceid.includes("step=faceid") && faceidPage.status === 200 && done.includes("Approved at"), review };
+  return { bankMandate, ok: chooser.status === 200 && faceid.includes("Face ID") && faceid.includes("step=review") && isMandateForm(review) && done.includes("Approved at"), review };
 }
+const isMandateForm = (html: string) => ["Payment mandate", "From Account", 'name="limit"', 'name="valid_until"', "Accept", "terms and policy"].every(k => html.includes(k));
 
 async function checkout(id: string, area: string, deliver_at: string) {
   const r = await call("create_checkout", { items: [{ id, quantity: 1 }], delivery_area: area, deliver_at, recipient: DEMO_PAYER, verify: false });
@@ -97,7 +96,7 @@ try {
   check("create_mandate: the task card, waiting for the bank", A.data.status === "awaiting_bank" && A.data.approve_url, A.text.slice(0, 300));
   check("rules: 200 ₾, 3 payments, flowers/sweets/wine", A.data.rules?.[0]?.includes("200.00 ₾") && A.data.payments?.max === 3 && A.data.categories?.join() === "flowers,sweets,wine", JSON.stringify(A.data.rules));
   const a1 = await approve(A.data, "tbc-demo", nino.iban);
-  check("chooser → TBC consent (the buyer's words shown) → Face ID → back to Agora", a1.ok && a1.review.includes(DINNER.user_request.slice(0, 20)));
+  check("chooser → TBC: Face ID, then the mandate form → Accept → back to Agora", a1.ok);
   const A1 = await call("get_mandate", { mandate_id: A.data.mandate_id });
   check("the mandate is active", A1.data.status === "active", A1.data.status);
 
@@ -279,7 +278,7 @@ try {
   const consentG = direct.headers.get("location") ?? "";
   check("the card's bank button goes straight to the bank's consent", direct.status >= 300 && direct.status < 400 && /\/sandbox-bank\/mandates\/TBC-AG-\d{4}$/.test(consentG), consentG);
   const reviewG = await (await get(consentG + "?step=review")).text();
-  check("the consent shows the cVRP fields", ["ValidToDateTime", "MaximumIndividualAmount", "PeriodicLimits", "CreditorAccount", "DebtorAccount", "PSUAuthenticationMethods"].every(k => reviewG.includes(k)));
+  check("the bank's form: account, limit and end time to change, terms, Accept", isMandateForm(reviewG) && reviewG.includes('value="80"'));
   const approvedG = await form(consentG, { action: "approve", account: nino.iban });
   const doneG = await (await get(approvedG.headers.get("location") ?? "")).text();
   check("after Face ID the done page closes its own tab", doneG.includes("Approved at") && doneG.includes("window.close()"));
@@ -306,6 +305,17 @@ try {
   const poor = await call("buy", { mandate_id: H.data.mandate_id, product_id: pickG.id, verify: false });
   const last = poor.data.checks?.at(-1);
   check(`not enough money (${giorgi.name}): every mandate rule passed, the bank's last step failed`, poor.data.status === "refused" && poor.data.code === "INSUFFICIENT_FUNDS" && last?.state === "failed" && poor.data.checks.slice(0, -1).every((c: any) => c.state === "ok"), poor.text);
+
+  scene("Scene 8 · the buyer changes the limit and the end time at the bank");
+  const K = await call("create_mandate", { user_request: "Flowers for my mother, up to 100 lari", categories: ["flowers"], max_total_gel: 100 });
+  BASE = new URL(K.data.approve_url).origin;
+  const consentK = (await get(K.data.approve_url + "?bank=tbc-demo")).headers.get("location") ?? "";
+  const overLimit = await form(consentK, { action: "approve", account: nino.iban, limit: "5000" });
+  check("a limit above the bank's maximum is refused, nothing approved", overLimit.status === 400 && (await overLimit.text()).includes("Choose a limit") && getBankMandate(consentK.split("/").pop()!)?.status === "awaiting_authorisation");
+  const until = new Date(Date.now() + 2 * 3_600_000).toISOString();
+  const okK = await form(consentK, { action: "approve", account: nino.iban, limit: "60", valid_until: until });
+  const K1 = await call("get_mandate", { mandate_id: K.data.mandate_id });
+  check("approved at 60 ₾ until two hours from now: Agora's mandate follows the bank", okK.status === 303 && K1.data.status === "active" && K1.data.budget?.limit === 60 && K1.data.max_per_payment_gel === 60 && Math.abs(Date.parse(K1.data.valid_until) - Date.parse(until)) < 60_000, K1.text);
 
   const chain = verifyChain();
   check(`audit log hash chain intact (${chain.entries} entries)`, chain.ok, JSON.stringify(chain));

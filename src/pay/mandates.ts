@@ -138,8 +138,33 @@ export function getMandate(id: string): Mandate | null {
   return m;
 }
 
-/** The buyer's decision on the bank's consent screen (after Face ID, in the demo). */
-export function authoriseMandate(id: string, action: "approve" | "decline", debtorIban: string): Mandate {
+/** What the account holder may change on the consent screen: the limit and the end time. */
+export interface HolderEdits { limit_gel?: number; valid_until?: string }
+
+/** The highest limit the account holder may set on the consent screen (the bank's own ceiling). */
+export const HOLDER_MAX_GEL = 2000;
+
+/** The latest end the account holder may choose: two days for one purchase, a year for a standing mandate. */
+export const holderMaxUntil = (m: Pick<Mandate, "kind" | "created_at">) => Date.parse(m.created_at) + (m.kind === "task" ? 48 * 3_600_000 : 366 * 86_400_000);
+
+function applyHolderEdits(m: Mandate, e: HolderEdits) {
+  const old = m.kind === "task" ? m.max_total_gel ?? 0 : m.period!.max_gel;
+  const v = e.limit_gel == null ? old : round(Number(e.limit_gel));
+  const t = e.valid_until ? Date.parse(e.valid_until) : Date.parse(m.valid_until);
+  const newTime = Math.abs(t - Date.parse(m.valid_until)) >= 60_000;   // the end asked for, unchanged otherwise
+  // Check both before changing either.
+  if (!(v >= 1 && v <= HOLDER_MAX_GEL)) throw new MandateError(400, "FORMAT_ERROR", `Choose a limit between 1 ₾ and ${gel(HOLDER_MAX_GEL)}.`);
+  if (newTime && !(t > Date.now() + 15 * 60_000 && t <= holderMaxUntil(m) + 60_000)) throw new MandateError(400, "FORMAT_ERROR", "Choose another end time.");
+  if (v !== old) {
+    // One limit on screen: a per-payment limit that was the whole limit follows it; a lower one stays (capped).
+    m.max_per_payment_gel = m.max_per_payment_gel >= old ? v : Math.min(m.max_per_payment_gel, v);
+    if (m.kind === "task") m.max_total_gel = v; else m.period = { ...m.period!, max_gel: v };
+  }
+  if (newTime) m.valid_until = new Date(t).toISOString();
+}
+
+/** The buyer's decision on the bank's consent screen (after Face ID, in the demo), with any limits they changed there. */
+export function authoriseMandate(id: string, action: "approve" | "decline", debtorIban: string, edits: HolderEdits = {}): Mandate {
   return update(s => {
     seed(s);
     const m = s.mandates[id];
@@ -156,6 +181,7 @@ export function authoriseMandate(id: string, action: "approve" | "decline", debt
     if (!acct || acct.kind !== "buyer") throw new MandateError(400, "FORMAT_ERROR", "Choose one of your accounts.");
     const buyer = buyerAccounts().find(b => b.iban === iban);
     const age = ageOf(buyer?.birth_year);
+    applyHolderEdits(m, edits);
     m.debtor = { iban, name: acct.holder };
     m.age_verified_by_bank = age != null && age >= 18;
     m.status = "active"; m.authorised_at = now();
