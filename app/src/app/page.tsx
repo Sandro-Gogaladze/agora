@@ -3,7 +3,6 @@ import { FAQ } from "@/components/faq/FAQ";
 import { Comparison } from "@/components/sections/home/Comparison";
 import { ConnectAssistant } from "@/components/sections/home/ConnectAssistant";
 import { Hero } from "@/components/sections/home/Hero";
-import { HowItWorks } from "@/components/sections/home/HowItWorks";
 import { ShopMarquee } from "@/components/sections/home/ShopMarquee";
 import { WhyAgora } from "@/components/sections/home/WhyAgora";
 import { MerchantZone } from "@/components/sections/merchants/MerchantZone";
@@ -29,7 +28,6 @@ export default function HomePage() {
       <Hero />
       <ShopMarquee />
       <WhyAgora />
-      <HowItWorks />
       <Comparison />
       <ConnectAssistant />
       <Section id="faq" labelledBy="faq-title" className="border-t border-line">

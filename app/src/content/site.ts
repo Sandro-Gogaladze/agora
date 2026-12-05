@@ -48,7 +48,7 @@ export const SITE = {
  * from the legal pages). Links are grouped by audience; the header draws a divider between groups.
  */
 export const NAV_LINKS = [
-  { id: "how", href: "/#how-it-works", group: "shoppers" },
+  { id: "why", href: "/#why", group: "shoppers" },
   { id: "compare", href: "/#compare", group: "shoppers" },
   { id: "connect", href: "/#connect", group: "shoppers" },
   { id: "merchants", href: "/#merchants", group: "merchants" },
@@ -57,7 +57,7 @@ export const NAV_LINKS = [
 
 export const FOOTER_LINKS = {
   shoppers: [
-    { id: "how", href: "/#how-it-works" },
+    { id: "why", href: "/#why" },
     { id: "compare", href: "/#compare" },
     { id: "connect", href: "/#connect" },
     { id: "faq", href: "/#faq" },

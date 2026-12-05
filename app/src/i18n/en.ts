@@ -11,12 +11,12 @@ export const en = {
     home: {
       title: "Agora · Agent-ready commerce",
       description:
-        "Agora makes shops discoverable and orderable by AI assistants. Ask for what you want, get real products with exact prices, stock and delivery times, and order straight from the shop.",
+        "Agora gives Georgian shops visibility in AI assistants and handles payment end to end. Ask for what you want, get real products with exact prices, stock and delivery times, and let your assistant pay after one approval at your bank.",
     },
     merchants: {
       title: "For merchants · Agora",
       description:
-        "Make your shop agent-ready. Agora reads the website you already have and makes every product searchable and orderable from AI assistants, with no changes to your site.",
+        "Make your shop agent-ready. Agora makes every product on the website you already have discoverable in AI assistants, and buyers' agents pay you end to end, straight to your account, with nothing for you to approve.",
     },
     pricing: {
       title: "Pricing · Agora",
@@ -52,7 +52,7 @@ export const en = {
   nav: {
     label: "Main",
     home: "Agora home",
-    how: "How it works",
+    why: "Why Agora",
     compare: "Compare",
     connect: "Connect",
     merchants: "Merchants",
@@ -69,10 +69,10 @@ export const en = {
   },
 
   footer: {
-    tagline: "Agora is the layer between merchants and AI agents. It makes any shop discoverable and orderable by assistants, without changing how the shop sells.",
+    tagline: "Agora connects Georgian shops to AI assistants. It gives them visibility where people now ask, and handles payment end to end, with the shopper's approval at their bank.",
     columns: { shoppers: "Shoppers", merchants: "Merchants", legal: "Legal" },
     links: {
-      how: "How it works",
+      why: "Why Agora",
       compare: "With vs without Agora",
       connect: "Connect",
       faq: "FAQ",
@@ -101,7 +101,6 @@ export const en = {
     heroFlow: "The assistant plans three items from three shops. The buyer approves one mandate at their bank with Face ID: up to 200 ₾, only these kinds of goods, until 19:00. The assistant then pays each shop straight to its own account, and all three orders show as paid.",
     agoraConnected: "Agora connected",
     yourAssistant: "Your assistant",
-    screenshotOf: "Screenshot: {label}",
     real: {
       reply: "Reply…",
       panelSource: "Agora · show_products",
@@ -194,84 +193,56 @@ export const en = {
 
   home: {
     hero: {
-      title: "Ask your assistant.",
-      titleMuted: "Buy from real shops.",
-      lead: "Agora connects your shopping assistant to real shops. Ask for what you want and get real products with exact prices, stock and delivery times. Approve once at your bank, and your assistant pays each shop. Free for shoppers.",
+      title: "Agent-ready commerce.",
+      titleMuted: "Found by agents. Paid end to end.",
+      /** `**…**` marks the words shown highlighted. */
+      lead: "Agora makes Georgian shops **visible to AI assistants**, with real products, exact prices, stock and delivery. When you're ready to buy, it handles **payment end to end**: you approve once at your bank, within limits you set, and your assistant pays each shop. Free for shoppers.",
       primary: "Connect your assistant",
       secondary: "See how it works",
       worksWith: "Works with",
-      demoLabel: "Animated example: an assistant uses Agora to find products",
+      demoLabel: "Animated example: an assistant uses Agora to find products and pay three shops",
     },
     marquee: { label: "Shops on Agora" },
     why: {
       eyebrow: "Why Agora",
-      title: "Most shops are invisible to AI agents.",
-      lead: "Agents are starting to find and buy products for people through new open protocols, but most merchants don't support any of them. Their catalogs live on their own websites, shop platforms, Instagram posts and WhatsApp chats, and their payments aren't connected to agent checkout. So when someone asks an assistant to buy something, these shops simply don't come up.",
-      answer:
-        "Agora is the layer between merchants and AI agents. It makes any shop discoverable, orderable and payable by agents, without the shop changing how it sells.",
-      pillars: [
+      title: "Most Georgian shops are invisible to AI assistants.",
+      lead: "More and more people ask an AI assistant to find and buy things for them. But most Georgian shops sell through their own websites, Instagram and WhatsApp, which assistants can't properly read, and there's no safe way for an assistant to pay them. So when you ask, these shops don't come up.",
+      answer: "Agora fixes both, in two parts: it makes every shop easy to find, and it handles the payment end to end. Shoppers get more choice; shops get found by people ready to buy.",
+      forShoppers: "For shoppers",
+      forShops: "For shops",
+      /** The two parts of Agora, each with what it does and who gains from it. */
+      parts: [
         {
-          title: "Discoverable",
-          body: "Shops' catalogs become searchable by any assistant, through the open MCP standard.",
+          label: "Discovery",
+          title: "Every shop, easy to find.",
+          body: "Agora reads each shop's own website and turns its catalog into product data any AI assistant can search: real prices, stock, photos and delivery times. One question reaches every shop on Agora at once, small shops included.",
+          shoppers: ["More choice than a web search: every shop, not just the top results", "Exact prices and stock, checked live before you order"],
+          shops: ["Seen in assistants' answers, with no changes to your website", "Shown on equal terms: no shop can pay to rank first"],
         },
         {
-          title: "Orderable",
-          body: "Assistants can fill a basket and hand the buyer to the shop's own checkout.",
-        },
-        {
-          title: "Payable",
-          body: "The buyer approves once at their own bank, with limits; the assistant pays each shop straight to its account.",
-        },
-      ],
-    },
-    how: {
-      eyebrow: "How it works",
-      title: "Discover, order, pay. No new app.",
-      lead: "Agora works inside the assistant you already use, from the first question to the paid order.",
-      step: "Step {n}",
-      then: "then",
-      steps: [
-        {
-          title: "Discover",
-          body: "Ask the way you'd tell a friend. Agora searches every shop at once and answers from each shop's own data, not guesses.",
-        },
-        {
-          title: "Order",
-          body: "Pick what you like, from one shop or several. Agora checks price and stock on each shop's site and works out delivery to your address.",
-        },
-        {
-          title: "Pay",
-          body: "Approve once at your bank, with limits you set. Your assistant pays each shop straight to its account; Agora never holds the money.",
+          label: "Payments",
+          title: "Paid end to end, in the chat.",
+          body: "When you're ready to buy, you approve once at your own bank, with limits you set: how much, for what and until when. Your assistant then pays each shop for you, straight from your account to theirs.",
+          shoppers: ["One approval for the whole order, even across several shops", "Your bank checks every payment; pause or stop it any time"],
+          shops: ["Paid straight to your own account, with the order attached", "Agora never holds the money; refunds go back the same way"],
         },
       ],
-      visual: {
-        searching: "Searching shops",
-        shopsFound: "{count} shops",
-        checked: "✓ Price and stock checked",
-        delivery: "Delivery",
-        pickup: "Pickup",
-        approve: "Approve up to {max} · {n} shops",
-        faceId: "Face ID",
-        paid: "Paid",
-        allPaid: "✓ {n} shops paid, one approval",
-      },
     },
     compare: {
       eyebrow: "Without vs with Agora",
-      title: "From a few search results to every shop.",
-      lead: "Same question, same assistant. On its own it reads the top search results and writes you a long answer. With Agora it comes back in seconds, ready to order.",
-      tabsLabel: "Example questions",
+      title: "From a web search to a paid order.",
+      lead: "Same question, same assistant. On its own, it reads a few search results, can't confirm stock and leaves the buying to you. With Agora, it searches every shop, checks price and delivery, and pays the shop for you, end to end, right in the chat.",
       without: "Without Agora",
       with: "With Agora",
       withoutSub: "Searches the web, reads the top results",
       withSub: "Searches every shop on Agora at once",
       withoutVerdict: "Partial answer",
-      withVerdict: "Ready to buy",
+      withVerdict: "Ready to pay",
       resultTitle: "What you get",
       shopsChecked: "Shops it reached",
       shopsOf: "{n} of {total}",
-      textOnly: "Just text. No product cards, no basket, no checkout.",
-      withExtras: "Product cards, a basket and checkout, right in the chat.",
+      textOnly: "Just text. No product cards, and you still have to go and buy it yourself.",
+      withExtras: "Product cards, then one approval at your bank, and the shop is paid.",
       benefitsLabel: "What you get",
       metricsTitle: "Measured in our test",
       metricsNote: "Metric values are placeholders until the before/after test is run.",
@@ -311,10 +282,11 @@ export const en = {
   merchants: {
     hero: {
       title: "Make your shop agent-ready.",
-      lead: "People have started asking AI assistants to find and buy things for them, but most shops are invisible to those agents. Agora reads the website you already have and makes every product searchable and orderable from any assistant.",
+      /** `**…**` marks the words shown highlighted. */
+      lead: "People now ask AI assistants to find and buy things for them. Agora makes your products **discoverable in every assistant**, straight from the website you already have. When a buyer's agent orders, it **pays you end to end**: straight to your account, with nothing for you to approve or handle.",
       primary: "Book a call",
       secondary: "See pricing",
-      points: ["No changes to your site", "Paid straight to your account", "We never hold the money"],
+      points: ["Built from your existing site", "Nothing to approve per order", "Paid straight to your account"],
       visual: {
         site: "Your website",
         catalog: "Agora catalog",
@@ -326,50 +298,96 @@ export const en = {
     },
     onboarding: {
       eyebrow: "Onboarding",
-      title: "From a link to live.",
-      lead: "No integration project. You send a link; we do the rest.",
+      title: "From your website to agent-ready.",
+      lead: "Agora sets your shop up in two parts. An MCP server, built from your website, lets AI agents find your products. Pay with Agora, a payment method on your checkout, lets them pay you. Tell us about your shop, and the Agora pipeline does the rest.",
+      /** One per scene of the animation, in order. */
       steps: [
-        { title: "Connect your shop", body: "Add the Agora plugin to your shop platform, or connect your own system with an API key. Or simply send us your link." },
         {
-          title: "We import your catalog",
-          body: "Agora studies your site, tests how to read it against your live pages, then imports every product: name, price, stock, photos and details such as grape, vintage or ISBN. If your page doesn't show it, we leave it out.",
+          title: "Join Agora",
+          body: "Share your website and a few business details. There's nothing to install and nothing to build.",
         },
-        { title: "You're live", body: "Your products can be found from every assistant connected to Agora, and you get your own connector link to share." },
-        { title: "Always checked", body: "Before every order, Agora checks price and stock live on your site, so buyers never order what you can't sell." },
+        {
+          title: "Verified and read",
+          body: "The Agora pipeline checks your business against the registry and your IBAN, then reads your whole site and learns where your products are.",
+        },
+        {
+          title: "Imported and payable",
+          body: "It tests itself on a sample of your own pages and imports every product into your MCP server. Then Pay with Agora is added to your checkout as a payment method.",
+        },
+        {
+          title: "Agent-ready",
+          body: "Your MCP server is live, so any AI agent can find your products. Pay with Agora lets it pay you through the buyer's bank mandate, straight to your account.",
+        },
       ],
+      /** The two parts every shop gets, spelled out under the animation. */
+      parts: [
+        {
+          label: "Part 1 · MCP server",
+          title: "Agents can find you.",
+          body: "The Agora pipeline turns your website into an MCP server, the open protocol AI agents use to shop. Claude, ChatGPT, Gemini and any other agent can search your products, compare them and check stock.",
+          points: ["Built from your website", "Your own connector link", "Live price and stock"],
+        },
+        {
+          label: "Part 2 · Pay with Agora",
+          title: "Agents can pay you.",
+          body: "You add Pay with Agora to your checkout, next to the payment options you already have. The buyer approves a mandate once at their bank, and their agent pays you through it, straight to your account.",
+          points: ["Plugin or API key", "Bank to bank, no card", "No commission"],
+        },
+      ],
+      worksWith: "Works with every kind of shop",
+      platforms: ["Your own website", "Shopify", "WooCommerce", "Wix", "Instagram", "Facebook", "WhatsApp", "Telegram"],
+      animationLabel:
+        "Animated example: {name} joins Agora with its website and business details. The Agora pipeline verifies the business, reads the site, tests itself, imports {total} products and adds Pay with Agora to the checkout. The shop is then findable and payable by any AI agent.",
       mock: {
-        urlLabel: "Your shop's URL",
-        go: "Import",
-        importing: "Importing",
-        products: "products",
-        liveIn: "Live in assistants",
-        yourLink: "Your own connector link",
-        nextRefresh: "Next refresh in {hours} h",
-        lastRefresh: "Last refresh: today",
+        website: "Website",
+        legalName: "Legal name",
+        iban: "IBAN",
+        test: "Test",
+        agora: "Agora",
+        starting: "Running the pipeline…",
+        pipeline: "Agora pipeline",
+        onboarding: "Onboarding {name}…",
+        tasks: [
+          { title: "Verify the business", sub: "Registry ✓ · IBAN holder ✓ · website ✓" },
+          { title: "Read the shop", sub: "Pages, categories, delivery terms" },
+          { title: "Write its recipe", sub: "Where products are, what each label means" },
+          { title: "Test on a sample", sub: "{n} of {n} match the shop's own pages" },
+          { title: "Import every product", sub: "{done} of {total} products" },
+          { title: "Add Pay with Agora", sub: "The checkout plugin" },
+        ],
+        catalog: "Agent-ready catalog",
+        catalogCount: "+{count} products",
+        checkout: "Added to the shop's checkout",
+        payWithAgora: "Pay with Agora",
+        plugin: "Checkout plugin · {domain}",
+        findable: "Findable",
+        cantFind: "Can't find",
+        payable: "Payable",
+        cantPay: "Can't pay",
+        readyTitle: "{name} is agent-ready.",
+        readySub: "It speaks the protocol AI agents use to shop, and takes their payments at its own checkout.",
+        server: "{name} · protocol server",
+        serverChecks: ["Search", "Compare", "Check stock", "Buy"],
+        checkoutPlugin: "{name} · checkout plugin",
+        withAgora: "with Agora",
+        payChecks: ["Bank to bank", "One approval", "No card"],
+        live: "Live",
+        agentsNote: "Works in the AI people already use, and any other agent",
+        agents: ["Claude", "ChatGPT", "Gemini", "Any AI agent"],
       },
-    },
-    inside: {
-      eyebrow: "Inside the assistant",
-      title: "Your shop, the way buyers see it.",
-      lead: "When someone asks, your products appear with your prices, your stock and a link to your product page.",
-      callouts: [
-        { title: "Exact prices", body: "Read from your site, never estimated." },
-        { title: "Your delivery terms", body: "Cost and arrival time, worked out for the buyer's address." },
-        { title: "Paid orders", body: "The buyer approves at their bank; the money comes straight to your account, with the order." },
-      ],
     },
     benefits: {
       eyebrow: "What you get",
-      title: "Visibility you can measure.",
-      lead: "Be found where buying decisions now start, and see exactly what it's doing for you.",
+      title: "Found by more buyers. Paid end to end.",
+      lead: "Agora puts your shop where buying decisions now start, takes care of the payment, and shows you exactly what it's doing for you.",
       items: [
         {
-          title: "Be found where people ask",
-          body: "Your products show up in assistants' answers, wherever people ask.",
+          title: "Discoverable and visible",
+          body: "Your products show up in assistants' answers wherever people ask, with your prices, stock and photos. Small shops on the same terms as big ones.",
         },
         {
-          title: "Orders the way you take them",
-          body: "Buyers land on your own checkout, or send you a WhatsApp message with the order, address and card text already written.",
+          title: "Payable by agents",
+          body: "Buyers' agents pay you end to end, straight to your account, with the order attached. Nothing for you to approve or chase.",
         },
       ],
       report: {
@@ -421,26 +439,36 @@ export const en = {
     },
     faq: { eyebrow: "Merchant FAQ", title: "Merchant questions, pricing included." },
     checkoutPay: {
-      eyebrow: "On your own checkout",
-      title: "Pay with Agora, on your site too.",
-      lead: "The same one-tap bank approval works on your own checkout, as a plugin for your platform or through an API key. The buyer confirms at their bank and you're paid straight to your account.",
-      button: "Pay with Agora",
-      buttonSub: "(bank mandate)",
-      approve: "Approve once at your bank; the shop is paid straight from your account.",
-      total: "Total",
-      payment: "Payment method",
-      card: "Card",
-      transfer: "Bank transfer",
-      sites: {
-        pilot: "With the shop's permission",
-        concept: "Concept only: not affiliated with extra.ge",
-      },
+      eyebrow: "Pay with Agora",
+      title: "Add Pay with Agora, and agents can check out.",
+      lead: "An agent can only buy from a shop it can pay. Add Pay with Agora to your website, next to the payment options you already have, and any AI agent can complete a purchase with the buyer's bank mandate. The money goes straight from the buyer's bank to your account.",
       points: [
-        "A plugin for your shop platform, or an API key for your own system",
-        "Paid orders come with a signed notice from the bank",
+        "Added once, and it works with every agent",
+        "Orders arrive paid, with nothing for you to approve",
+        "Bank to bank: no card and no commission",
         "Refunds go back the same way, to the account that paid",
       ],
       note: "Shown in a bank sandbox: no real money moves yet.",
+      /** Read out in place of the animation. */
+      animationLabel: "Pay with Agora is added to {name}'s checkout, next to the payment options it already has, and the shop becomes payable by AI agents.",
+      mock: {
+        concept: "Concept",
+        conceptNote: "an example on a shop's own checkout",
+        path: "/checkout",
+        paymentMethod: "Payment method",
+        methods: ["Card", "Installments", "Bank transfer"],
+        payWithAgora: "Pay with Agora",
+        adding: "Adding…",
+        added: "Added",
+        yourOrder: "Your order",
+        total: "Total",
+        placeOrder: "Place order",
+        /** One line under the picture for each half of the loop. `**…**` is highlighted. */
+        captions: [
+          "Right on **your own checkout**, next to the options you already have.",
+          "Now agents pay you, straight from **the buyer's bank**.",
+        ],
+      },
     },
   },
 

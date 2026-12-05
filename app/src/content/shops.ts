@@ -917,9 +917,6 @@ export const products: Product[] = [
   },
 ];
 
-/** Shops shown around Agora in the "How it works" diagram (six, from all three fields). */
-export const diagramShopIds = ["8000vintages", "flowerstore", "biblusi", "orbeliani", "amelie", "sulakauri"];
-
 /* ---------------------------------------------------------------- helpers */
 
 const shopById = new Map(shops.map((s) => [s.id, s]));

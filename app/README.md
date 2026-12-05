@@ -47,7 +47,6 @@ Interface text (headings, buttons, labels, form messages, legal page placeholder
 - **Connector URL:** change `CONNECTOR_URL` in `site.ts`. Every setup step, copy button and config snippet updates.
 - **Prices and currency:** prices are plain numbers. The symbol comes from each shop's `currency` (`{ code, symbol, position }`), so any currency works.
 - **Real product photos:** add `imageSrc` and `imageAlt` to a product. Without them, cards show generated artwork in the brand colours.
-- **Real chat screenshots:** put images in `public/screens/`, then add `screenshot: { src: "/screens/book-with.png", alt: "…", width, height }` to the `without` or `with` side of a scenario. That side then shows the image instead of the mock-up.
 - **Measured metrics:** edit the values in `scenarios.ts` and set `placeholder: false` to remove the badge.
 - **An assistant you can't confirm:** set its `status: "coming-soon"`. The tile stays and the steps are replaced by "Coming soon".
 - **Assistant logos:** tiles use two-letter monograms. To use official logos (following each brand's guidelines), put files in `public/assistants/` and set `logoSrc`.
@@ -83,7 +82,7 @@ src/
     brand/        Logo
     ui/           Button, Badge, CopyButton, Tabs, Section, Reveal, RelativeTime, AudienceSwitch
     product/      ProductImage, ProductArt, ShopLogo
-    chat/         AgoraWidget (Agora's cards and checkout as the assistant shows them today), AnimatedChat, ChatScreen, RealChat, ChatParts
+    chat/         AgoraWidget (Agora's cards and checkout as the assistant shows them today), AnimatedChat, RealChat, ChatParts
     assistants/   AgentTile, StepGuide, StepMockup, SupportTable
     faq/          FAQ
     layout/       Header, Footer, ThemeToggle, Providers, SectionScroll (animated jumps to sections), Redirect

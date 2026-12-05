@@ -92,21 +92,6 @@ export type Shop = {
 
 /* ------------------------------------------------------------ chat & demos */
 
-export type ChatMessage =
-  | { kind: "user"; text: string }
-  | { kind: "assistant"; text: string; hedge?: boolean }
-  | { kind: "tool"; label: string; detail?: string; state?: "done" | "failed" | "running" }
-  | { kind: "products"; productIds: string[]; reasons?: string[]; title?: string };
-
-/** A real screenshot that replaces a mocked chat screen. Put files in /public/screens/. */
-export type Screenshot = { src: string; alt: string; width: number; height: number };
-
-export type ChatSide = {
-  messages: ChatMessage[];
-  /** When set, the chat screen shows this image instead of the mock. */
-  screenshot?: Screenshot;
-};
-
 /**
  * One line in an assistant's activity list ("Searched the web  <query>").
  * `thought` lines are the assistant's own words, shown without a label.
@@ -147,7 +132,6 @@ export type Outcome = { id: string; label: string; without: string; with: string
 
 export type Scenario = {
   id: string;
-  tabLabel: string;
   /** What the person asked (shown once, above both sides). */
   prompt: string;
   /** Title of the chat, shown in the window's top bar. */

@@ -1,26 +1,25 @@
-import { ArrowRight, Check, Radar, Store } from "lucide-react";
-import { ChatScreen } from "@/components/chat/ChatScreen";
-import { AgoraGlyph } from "@/components/chat/ChatParts";
+import { ArrowRight, Check, Landmark, Radar, Server, Store } from "lucide-react";
 import { FAQ } from "@/components/faq/FAQ";
 import { CheckoutPay } from "@/components/sections/merchants/CheckoutPay";
 import { MerchantForm } from "@/components/sections/merchants/MerchantForm";
 import { MerchantHeroVisual } from "@/components/sections/merchants/MerchantHeroVisual";
-import { OnboardingSteps } from "@/components/sections/merchants/OnboardingSteps";
+import { OnboardingFlow } from "@/components/sections/merchants/OnboardingFlow";
 import { PricingSection } from "@/components/sections/merchants/PricingSection";
 import { ReportMock } from "@/components/sections/merchants/ReportMock";
 import { AudienceSwitch } from "@/components/ui/AudienceSwitch";
 import { ButtonLink } from "@/components/ui/Button";
+import { Highlight } from "@/components/ui/Highlight";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { merchantFaqs } from "@/content/faqs";
-import { merchantChat } from "@/content/merchants";
 import { t } from "@/i18n";
 
 const benefitIcons = [Radar, Store];
+const partIcons = [Server, Landmark];
 
 /**
  * The merchants' half of the page, set on its own warmer background so it reads as a separate part:
- * the pitch, onboarding, how buyers see the shop, paying on the shop's own checkout, reports, pricing,
+ * the pitch, onboarding, paying on the shop's own checkout, reports, pricing,
  * the sign-up form and FAQ.
  * "Book a call" and "See pricing" appear once, at the top; the form is the call to action.
  */
@@ -47,7 +46,9 @@ export function MerchantZone() {
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="type-lead-lg mt-6 max-w-[31rem] text-fg-muted">{m.hero.lead}</p>
+              <p className="type-lead-lg mt-6 max-w-[31rem] text-fg-muted">
+                <Highlight text={m.hero.lead} />
+              </p>
             </Reveal>
             <Reveal delay={0.18} className="mt-8 flex flex-wrap gap-2.5">
               <ButtonLink href="#book" size="lg">
@@ -75,43 +76,40 @@ export function MerchantZone() {
 
       {/* Onboarding */}
       <Section id="onboarding" labelledBy="onboarding-title" className="border-t border-line">
-        <SectionHeader id="onboarding-title" eyebrow={m.onboarding.eyebrow} title={m.onboarding.title} lead={m.onboarding.lead} />
-        <OnboardingSteps />
-      </Section>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <SectionHeader id="onboarding-title" eyebrow={m.onboarding.eyebrow} title={m.onboarding.title} lead={m.onboarding.lead} />
 
-      {/* Inside the assistant */}
-      <Section id="inside" labelledBy="inside-title" className="border-t border-line">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <div>
-            <SectionHeader id="inside-title" eyebrow={m.inside.eyebrow} title={m.inside.title} lead={m.inside.lead} />
-            <ul className="mt-10 flex flex-col gap-2.5">
-              {m.inside.callouts.map((c, i) => (
-                <Reveal as="li" key={c.title} delay={i * 0.08} className="flex gap-4 rounded-[16px] border border-line bg-surface/60 p-4">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[12px] text-on-accent tabular-nums">
-                    {i + 1}
-                  </span>
-                  <span>
-                    <span className="type-title block text-fg">{c.title}</span>
-                    <span className="type-body mt-0.5 block text-fg-muted">{c.body}</span>
-                  </span>
-                </Reveal>
-              ))}
+          {/* The two parts every shop gets: the MCP server and Pay with Agora */}
+          <Reveal delay={0.08} className="lg:pt-2">
+            <ul className="divide-y divide-line rounded-[24px] border border-line bg-surface">
+              {m.onboarding.parts.map((part, i) => {
+                const Icon = partIcons[i];
+                return (
+                  <li key={part.label} className="flex flex-col gap-4 p-5 sm:flex-row sm:p-6">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-accent-line bg-accent-soft text-accent-text">
+                      <Icon aria-hidden className="size-[18px]" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-semibold tracking-wide text-accent-text uppercase">{part.label}</p>
+                      <h3 className="type-title mt-1 text-fg">{part.title}</h3>
+                      <p className="type-body mt-1.5 text-fg-muted">{part.body}</p>
+                      <ul className="mt-3 flex flex-wrap gap-1.5">
+                        {part.points.map((x) => (
+                          <li key={x} className="flex items-center gap-1.5 rounded-full border border-line bg-bg/50 px-2.5 py-1 text-[12px] text-fg-muted">
+                            <Check aria-hidden className="size-3 text-accent" strokeWidth={2.5} />
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
-          </div>
-          <Reveal delay={0.1}>
-            <ChatScreen
-              title={t.chat.yourAssistant}
-              badge={
-                <span className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-1 text-[11px] text-fg-muted">
-                  <AgoraGlyph />
-                  {t.chat.agoraConnected}
-                </span>
-              }
-              prompt={merchantChat.prompt}
-              messages={merchantChat.messages}
-            />
           </Reveal>
         </div>
+
+        <OnboardingFlow />
       </Section>
 
       {/* Pay with Agora on the shop's own checkout */}

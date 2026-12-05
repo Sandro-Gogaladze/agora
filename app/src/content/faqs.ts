@@ -6,9 +6,14 @@ import type { FAQItem } from "./types";
 
 export const shopperFaqs: FAQItem[] = [
   {
+    id: "what",
+    q: "What does Agora do?",
+    a: "It helps in two steps. First, it makes Georgian shops visible to your assistant, so it finds real products with exact prices, stock and delivery in one search. Then it handles payment end to end: you approve once at your own bank, with limits you set, and your assistant pays each shop.",
+  },
+  {
     id: "free",
     q: "Is Agora free?",
-    a: "Yes, for shoppers it's free. You connect Agora to your assistant at no cost. Shops pay to have their products listed.",
+    a: "Yes, for shoppers it's free. You connect Agora to your assistant at no cost. Shops pay to be on Agora.",
   },
   {
     id: "fresh",
@@ -30,6 +35,11 @@ export const shopperFaqs: FAQItem[] = [
 /** Merchant questions, pricing included (one FAQ at the end of the "For merchants" part). */
 export const merchantFaqs: FAQItem[] = [
   {
+    id: "what",
+    q: "What does Agora do for my shop?",
+    a: "Two things. It makes your products discoverable and visible in every AI assistant connected to Agora, read from the website you already have. And it lets buyers' agents pay you end to end, straight to your account, so a paid order reaches you without you doing anything.",
+  },
+  {
     id: "price",
     q: "How much does Agora cost?",
     a: "$49, $99 or $149 a month, by the size of your catalog: up to 1,000 products, up to 10,000, or more. Shoppers never pay.",
@@ -40,6 +50,11 @@ export const merchantFaqs: FAQItem[] = [
     a: "No. You pay a monthly fee and nothing per order. The buyer pays from their bank account straight to yours; Agora starts the payment at the buyer's bank but never holds the money.",
   },
   {
+    id: "approve",
+    q: "Do I need to approve each order or payment?",
+    a: "No. The buyer approves the payment once at their own bank, and their agent pays you straight to your account. The paid order then comes to you; there's nothing for you to confirm or chase.",
+  },
+  {
     id: "ranking",
     q: "Can I pay to rank higher?",
     a: "No. We never sell ranking. Assistants see every shop on the same terms, and what they pick depends on what the buyer asked for.",
@@ -47,7 +62,7 @@ export const merchantFaqs: FAQItem[] = [
   {
     id: "connect",
     q: "How do I connect my checkout?",
-    a: "With the Agora plugin for your shop platform, or with an API key if you run your own system. If you'd rather change nothing, send us your link: we read your site, and buyers order on your own product pages.",
+    a: "Pay with Agora is added to your checkout as a payment method: with the Agora plugin for your shop platform, or with an API key if you run your own system. That's what lets agents pay you, through the buyer's bank mandate. Your MCP server needs nothing from you: send us your link and we build it from your site.",
   },
   {
     id: "contract",

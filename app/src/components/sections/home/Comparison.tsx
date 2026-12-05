@@ -8,26 +8,24 @@ import { Activity, Answer, ChatWindow, Panel, transcriptTimeline, UserMessage } 
 import { ShopLogo } from "@/components/product/ShopLogo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { panelId, tabId, Tabs } from "@/components/ui/Tabs";
-import { scenarios } from "@/content/scenarios";
+import { compareScenario } from "@/content/scenarios";
 import { shops } from "@/content/shops";
 import type { Scenario } from "@/content/types";
 import { fmt, t } from "@/i18n";
 import { cn } from "@/lib/cn";
 
-const PREFIX = "compare";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEW = { once: true, margin: "0px 0px -80px 0px" } as const;
 
 type Side = "without" | "with";
 
 /**
- * "Without Agora vs with Agora": one question, two answers side by side, in chat windows of the
- * same size. Below them, what the buyer gets, as one table with a "without" and a "with" column.
+ * "Without Agora vs with Agora": one question (a bottle of wine), two answers side by side, in chat
+ * windows of the same size. Below them, what the buyer gets, as one table with a "without" and a
+ * "with" column.
  */
 export function Comparison() {
-  const [active, setActive] = useState(scenarios[0].id);
-  const s = scenarios.find((x) => x.id === active) ?? scenarios[0];
+  const s = compareScenario;
   const measured = s.metrics.filter((m) => !m.placeholder);
   const c = t.home.compare;
 
@@ -35,24 +33,7 @@ export function Comparison() {
     <Section id="compare" labelledBy="compare-title" className="border-t border-line">
       <SectionHeader id="compare-title" eyebrow={c.eyebrow} title={c.title} lead={c.lead} align="center" className="mx-auto" />
 
-      <Reveal className="mt-10 flex justify-center">
-        <Tabs
-          idPrefix={PREFIX}
-          label={c.tabsLabel}
-          value={active}
-          onChange={setActive}
-          items={scenarios.map((x) => ({ id: x.id, label: x.tabLabel }))}
-        />
-      </Reveal>
-
-      <div
-        key={s.id}
-        role="tabpanel"
-        id={panelId(PREFIX, s.id)}
-        aria-labelledby={tabId(PREFIX, s.id)}
-        tabIndex={0}
-        className="mt-8 rounded-[24px] outline-offset-4"
-      >
+      <div className="mt-12">
         <div className="grid gap-3 md:grid-cols-2">
           <SideCard side="without" scenario={s} />
           <SideCard side="with" scenario={s} />

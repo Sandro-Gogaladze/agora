@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { AnimatedChat } from "@/components/chat/AnimatedChat";
 import { AudienceSwitch } from "@/components/ui/AudienceSwitch";
 import { ButtonLink } from "@/components/ui/Button";
+import { Highlight } from "@/components/ui/Highlight";
 import { Reveal } from "@/components/ui/Reveal";
 import { t } from "@/i18n";
 
@@ -29,14 +30,16 @@ export function Hero() {
             <p className="type-subtitle mt-3 text-fg-muted">{t.home.hero.titleMuted}</p>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="type-lead-lg mt-6 max-w-[31rem] text-fg-muted">{t.home.hero.lead}</p>
+            <p className="type-lead-lg mt-6 max-w-[31rem] text-fg-muted">
+              <Highlight text={t.home.hero.lead} />
+            </p>
           </Reveal>
           <Reveal delay={0.18} className="mt-8 flex flex-wrap gap-2.5">
             <ButtonLink href="#connect" size="lg">
               {t.home.hero.primary}
               <ArrowRight aria-hidden className="size-4" />
             </ButtonLink>
-            <ButtonLink href="#how-it-works" size="lg" variant="secondary">
+            <ButtonLink href="#why" size="lg" variant="secondary">
               {t.home.hero.secondary}
             </ButtonLink>
           </Reveal>

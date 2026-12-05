@@ -1,41 +1,37 @@
 /**
- * The merchant page: onboarding demo, "inside the assistant" chat and the visibility
- * report mock-up.
+ * The merchant page: hero, onboarding animation and the visibility report mock-up.
  *
- * The onboarding demo and the chat use 8000 Vintages, the first shop Agora onboarded:
- * one pasted link, 1,442 wines imported. The report numbers are SAMPLE DATA (the report
- * itself isn't built yet).
+ * The hero uses 8000 Vintages, the first shop Agora onboarded (1,442 wines imported).
+ * The onboarding animation follows Biblusi, as in the demo video. The report numbers are
+ * SAMPLE DATA (the report itself isn't built yet).
  */
-import type { ChatMessage } from "./types";
 
-/** Shop used for the onboarding animation and the in-assistant example. */
+/** Shop used for the merchant hero. */
 export const merchantDemo = {
   shopId: "8000vintages",
-  url: "8000vintages.ge",
   importedProducts: 1442,
-  nextRefreshHours: 6,
   /** The two products shown in the merchant hero's chat window. */
   heroPickIds: ["8000vintages-4860115440018", "8000vintages-4860112290234"],
   /** Why each one is a pick, on its card. */
   heroPickReasons: ["Qvevri Saperavi, 2018", "Everyday red under 20 ₾"],
 };
 
-/** The conversation shown in "Your shop, the way buyers see it". */
-export const merchantChat: { prompt: string; messages: ChatMessage[] } = {
-  prompt: "Two bottles for dinner tonight, one red and one amber, under 100 ₾ together.",
-  messages: [
-    { kind: "tool", label: "Used Agora" },
-    {
-      kind: "assistant",
-      text: "8000 Vintages has both in stock: Binekhi Mtsvane Qvevri 2014 (63 ₾), an aged amber wine that's ready to drink, and Kvareli Winery Saperavi 2018 (26.35 ₾), a dry red. Together 89.35 ₾, delivered in Tbilisi in 1–2 hours for 4.90 ₾.",
-    },
-    {
-      kind: "products",
-      title: "Red and amber for tonight, under 100 ₾",
-      productIds: ["8000vintages-4868403010028", "8000vintages-3001037"],
-      reasons: ["Aged amber, ready to drink", "Dry red, best value"],
-    },
-  ],
+/**
+ * The shop that joins Agora in the onboarding animation, as in the demo video: Biblusi.
+ * Its legal name and registration number are its published details (data/merchant-registry.json
+ * in the main repo); the IBAN is the sandbox test IBAN, labelled TEST. Product count is from shops.ts.
+ */
+export const onboardingDemo = {
+  shopId: "biblusi",
+  tagline: "Books, toys and stationery",
+  city: "Tbilisi",
+  legalName: "შპს „ბიბლუსი“",
+  registrationNumber: "205254892",
+  iban: "GE60 ZZ29 8694 0142 1384 06",
+  /** Pages the pipeline checks its recipe against before importing. */
+  sampleSize: 20,
+  /** Products shown filling the agent-ready catalog. */
+  catalogIds: ["biblusi-28129", "biblusi-27432", "biblusi-20585", "biblusi-25731"],
 };
 
 /** Visibility report mock-up. SAMPLE numbers: the report isn't built yet. */

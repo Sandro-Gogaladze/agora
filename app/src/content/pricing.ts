@@ -15,10 +15,10 @@ export const priceTiers = [
 
 /** Included for every merchant, whatever the tier. */
 export const pricingIncludes = [
-  "Every product searchable from every connected assistant",
+  "Every product discoverable in every connected assistant",
   "Product cards with your photos, prices and stock",
   "Price and stock checked live on your site before each order",
-  "Paid straight to your account: no commission on sales",
+  "Paid end to end, straight to your account: no commission",
   "Pay with Agora on your own checkout: plugin or API key",
   "Onboarding done for you, and visibility reports",
 ];
