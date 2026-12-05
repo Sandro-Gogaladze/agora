@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" width="1060" height="620" role="img" aria-labelledby="t d">
+  <title id="t">How it works</title>
+  <desc id="d">The operator asks the private admin MCP to make a shop agent-ready. The admin MCP writes a recipe; the importer follows it (product markup, a Shopify feed or page patterns) to build the catalog; the public shop MCP serves that catalog to buyers' assistants as text and product cards, and the order is finished by a bank payment (demo), on the shop's own page, or with a WhatsApp order.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" />
+    </pattern>
+    <radialGradient id="glow" cx="880" cy="330" r="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2A93B" stop-opacity="0.13" />
+      <stop offset="1" stop-color="#F2A93B" stop-opacity="0" />
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#F2A93B" />
+    </marker>
+    <style>
+      .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "Geist Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .eyebrow { font-size: 11.5px; letter-spacing: 1.8px; font-weight: 600; fill: #F2A93B; }
+      .title { font-size: 16px; font-weight: 600; fill: #ECE6DA; }
+      .body { font-size: 12.5px; fill: #A39E94; }
+      .quote { font-size: 14.5px; fill: #ECE6DA; }
+      .tool { font-size: 13.5px; fill: #D9D3C7; }
+      .chip { font-size: 11px; fill: #A39E94; }
+      .box { fill: #161618; stroke: #2E2E32; stroke-width: 1.2; }
+      .flow { stroke: #F2A93B; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Card -->
+  <rect width="1060" height="620" rx="20" fill="#0B0B0C" />
+  <rect width="1060" height="620" rx="20" fill="url(#grid)" />
+  <rect width="1060" height="620" rx="20" fill="url(#glow)" />
+  <rect x="0.6" y="0.6" width="1058.8" height="618.8" rx="19.4" fill="none" stroke="#2B2B2E" stroke-width="1.2" />
+
+  <!-- This repo -->
+  <rect x="258" y="120" width="770" height="372" rx="18" fill="none" stroke="#3A3A3E" stroke-width="1.2" stroke-dasharray="6 6" />
+  <text x="280" y="146" class="sans eyebrow">THIS REPO</text>
+
+  <!-- Operator -->
+  <rect x="24" y="245" width="212" height="110" rx="14" class="box" />
+  <text x="44" y="273" class="sans eyebrow">OPERATOR</text>
+  <text x="44" y="303" class="sans quote">“make 8000vintages.ge</text>
+  <text x="44" y="324" class="sans quote">agent-ready”</text>
+
+  <!-- Admin MCP -->
+  <rect x="282" y="160" width="214" height="280" rx="14" class="box" />
+  <text x="300" y="190" class="sans title">admin MCP</text>
+  <rect x="424" y="175" width="56" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.06" stroke="#3A3A3E" />
+  <text x="452" y="189.5" text-anchor="middle" class="sans chip">private</text>
+  <line x1="282" y1="206" x2="496" y2="206" stroke="#2E2E32" />
+  <g class="mono tool">
+    <text x="300" y="231">analyze_site</text>
+    <text x="300" y="255">read_page</text>
+    <text x="300" y="279">save_merchant</text>
+    <text x="300" y="303">save_recipe</text>
+    <text x="300" y="327">test_recipe</text>
+    <text x="300" y="351">start_import</text>
+    <text x="300" y="375">import_status</text>
+    <text x="300" y="399">get_connection</text>
+    <text x="300" y="423">list_merchants</text>
+  </g>
+
+  <!-- Recipe, importer, catalog -->
+  <rect x="548" y="160" width="180" height="78" rx="14" class="box" />
+  <text x="566" y="187" class="sans title">recipe</text>
+  <text x="566" y="209" class="sans body">where products are,</text>
+  <text x="566" y="227" class="sans body">how to read them</text>
+
+  <rect x="548" y="270" width="180" height="98" rx="14" class="box" />
+  <text x="566" y="297" class="sans title">importer</text>
+  <text x="566" y="319" class="sans body">product markup,</text>
+  <text x="566" y="337" class="sans body">a Shopify feed, or</text>
+  <text x="566" y="355" class="sans body">page patterns</text>
+
+  <path d="M548 400 V444 A90 9 0 0 0 728 444 V400" class="box" />
+  <ellipse cx="638" cy="400" rx="90" ry="9" class="box" />
+  <text x="638" y="434" text-anchor="middle" class="sans title">catalog</text>
+
+  <!-- Shop MCP -->
+  <rect x="780" y="176" width="224" height="256" rx="14" class="box" stroke="#5C4520" />
+  <g transform="translate(798 193) scale(0.1)" fill="#ECE6DA">
+    <rect x="50" y="0" width="40" height="30" rx="15" />
+    <rect x="20" y="40" width="100" height="30" rx="15" fill="#F2A93B" />
+    <rect x="0" y="80" width="50" height="30" rx="15" />
+    <rect x="90" y="80" width="50" height="30" rx="15" />
+  </g>
+  <text x="820" y="205" class="sans title">shop MCP</text>
+  <rect x="932" y="190" width="56" height="21" rx="10.5" fill="#F2A93B" fill-opacity="0.14" stroke="#F2A93B" stroke-opacity="0.45" />
+  <text x="960" y="204.5" text-anchor="middle" class="sans chip" style="fill:#F2A93B">public</text>
+  <line x1="780" y1="221" x2="1004" y2="221" stroke="#2E2E32" />
+  <g class="mono tool">
+    <text x="798" y="246">search_catalog</text>
+    <text x="798" y="270">get_product</text>
+    <text x="798" y="294">get_merchant</text>
+    <text x="798" y="318">check_availability</text>
+    <text x="798" y="342">show_products</text>
+    <text x="798" y="366">create_checkout</text>
+    <text x="798" y="390">start_payment</text>
+    <text x="798" y="414">get_payment_status</text>
+  </g>
+
+  <!-- Buyer's assistant -->
+  <rect x="780" y="22" width="224" height="84" rx="14" class="box" />
+  <text x="798" y="48" class="sans eyebrow">BUYER’S ASSISTANT</text>
+  <text x="798" y="71" class="mono body">/mcp · /m/&lt;merchant&gt;/mcp</text>
+  <text x="798" y="92" class="sans body">product cards in the chat</text>
+
+  <!-- Finishing the order -->
+  <rect x="744" y="522" width="288" height="78" rx="14" fill="#ECE6DA" />
+  <text x="888" y="549" text-anchor="middle" class="sans title" style="fill:#0B0B0C">finish the order</text>
+  <text x="888" y="570" text-anchor="middle" class="sans" font-size="12.5" fill="#3A3833">bank payment, open banking (demo)</text>
+  <text x="888" y="588" text-anchor="middle" class="sans" font-size="12.5" fill="#3A3833">or the shop’s own page · a WhatsApp order</text>
+
+  <!-- Flow -->
+  <path d="M236 300 H280" class="flow" marker-end="url(#arrow)" />
+  <path d="M496 199 H546" class="flow" marker-end="url(#arrow)" />
+  <path d="M638 238 V268" class="flow" marker-end="url(#arrow)" />
+  <path d="M638 368 V389" class="flow" marker-end="url(#arrow)" />
+  <path d="M728 418 H778" class="flow" marker-end="url(#arrow)" />
+  <path d="M892 106 V174" class="flow" marker-end="url(#arrow)" />
+  <path d="M892 432 V520" class="flow" marker-end="url(#arrow)" />
+  <text x="880" y="478" text-anchor="end" class="mono" font-size="12" fill="#F2A93B">create_checkout · start_payment</text>
+</svg>
