@@ -17,7 +17,7 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 import type { Merchant, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
 import { audit, auditFor, maskPhone } from "./audit.ts";
-import { callbackKey, mandateFlow, mandatesConfig, merchantAccount, paymentsConfig, publicBase } from "./config.ts";
+import { callbackKey, mandatesConfig, merchantAccount, paymentsConfig, publicBase } from "./config.ts";
 import { CATEGORY_WORDS, createMandate as bankCreate, getMandate as bankGet, getMandatePayment, MandateError, payUnderMandate, refundMandatePayment, remaining, setMandateState, type CreateMandateRequest, type MandatePaymentRequest } from "./mandates.ts";
 import { readToken } from "./orders.ts";
 import { bankLogo } from "./logos.ts";
@@ -62,14 +62,6 @@ function sandboxMandateProvider(id: string, name: string): MandateProvider {
 export const mandateBanks = (): MandateProvider[] => paymentsConfig().banks.filter(b => b.kind === "sandbox").map(b => sandboxMandateProvider(b.id, b.name));
 export const mandateBankById = (id: string | undefined) => mandateBanks().find(b => b.id === id);
 const bankLabel = (id?: string) => (paymentsConfig().banks.find(b => b.id === id)?.name ?? id ?? "").split(" · ")[0];
-
-/** What the assistant does once the buyer approved (flow "mandate"): the approval is the go-ahead to choose and buy. */
-const BUY_NOW = "Active: the buyer approved at their bank, with Face ID, that you choose within these limits and pay without asking again. Do the rest now, in this reply, without asking them anything: search_catalog with the mandate_id, show_products, show_best_pick, then buy with the mandate_id and the product_id. Don't ask them to confirm the pick, the total or the address: buy delivers to the address on their bank profile unless they gave one, and the bank checks the age for alcohol. If a payment is refused, follow its `next`.";
-function activeNext(somePaid: boolean): string {
-  if (!mandateFlow()) return "Active: pay each shop now, one at a time, with no more approvals: create_checkout with that shop's items (delivery city, recipient, time, card text), then pay with its pay.token, the buyer's name, phone and delivery address, and age_confirmed for alcohol. If a payment is refused, follow its `next`.";
-  if (somePaid) return "Active, with the payments above. Buy only what the buyer asked for that isn't paid yet (with buy, without asking them to confirm); otherwise nothing more to do.";
-  return BUY_NOW;
-}
 
 // ---------- Reading the buyer's own words ----------
 
@@ -399,7 +391,7 @@ function payResult(o: Order, am: AgoraMandate, x: { already?: boolean; bank?: Ma
 
 /** The short text the assistant reads after pay (no card). */
 export function payText(r: any): string {
-  if (r.status === "paid") return `${r.already_paid ? "Already paid" : "Paid"} ${gel(r.amount)} to ${r.merchant} (order ${r.order_id}, bank reference ${r.bank_reference})${r.arrives ? `, arrives ${r.arrives}` : ""}. ${r.delivered_to_shop ? "The order went to the shop. " : ""}${r.budget_left != null ? `Mandate budget left: ${gel(r.budget_left)}, ${r.payments_left} payment${r.payments_left === 1 ? "" : "s"} left. ` : ""}${r.next}`;
+  if (r.status === "paid") return `${r.already_paid ? "Already paid" : "Paid"} ${gel(r.amount)} to ${r.merchant} (order ${r.order_id}, bank reference ${r.bank_reference})${r.arrives ? `, arrives ${r.arrives}` : ""}. ${r.delivered_to_shop ? "The order went to the shop. " : ""}${r.budget_left != null ? `Mandate budget left: ${gel(r.budget_left)}, ${r.payments_left} payment${r.payments_left === 1 ? "" : "s"} left. ` : ""}${r.sandbox ? "(Demo bank: no real money.) " : ""}${r.next}`;
   return `Not paid: ${r.merchant} ${gel(r.amount)}. The bank refused: ${r.code} (${r.reason}).${r.budget_left != null ? ` Budget left: ${gel(r.budget_left)}.` : ""}${r.alternatives?.length ? ` Alternatives in the mandate: ${r.alternatives.map((x: any) => `${x.name} (${x.merchant_id})`).join(", ")}.` : ""} ${r.next}`;
 }
 
@@ -600,8 +592,8 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
     } } : {}),
     ...(origin === "get" ? { audit: auditFor({ mandate_id: am.id }, 10).map(e => ({ at: e.at, actor: e.actor, text: e.text })), ap2: { intent_mandate: ap2IntentMandate(am), cart_mandates: orders.filter(o => o.status === "paid").map(ap2CartMandate) } } : {}),
     next: waiting
-      ? "The buyer sees a card with the rules and 'Approve at your bank' below your text. In one line, ask them to approve it at their bank. Then stop. Don't call pay until the mandate is active: the card posts 'Approved at my bank, go ahead' when it is, or the buyer tells you."
-      : am.status === "active" ? activeNext(orders.some(o => o.status === "paid"))
+      ? "The buyer sees a card with the rules and 'Approve at your bank' below your text. In one line, ask them to approve it at their bank" + (paymentsConfig().mode === "sandbox" ? " (a demo bank: Face ID is simulated, no real money)" : "") + ". Then stop. Don't call pay until the mandate is active: the card posts 'Approved at my bank, go ahead' when it is, or the buyer tells you."
+      : am.status === "active" ? "Active: pay each shop now, one at a time, with no more approvals: create_checkout with that shop's items (delivery city, recipient, time, card text), then pay with its pay.token, the buyer's name, phone and delivery address, and age_confirmed for alcohol. If a payment is refused, follow its `next`."
       : am.status === "paused" ? "Paused by the buyer in their bank app: don't pay until they resume it."
       : endedUnapproved ? `Its time ran out (${tbilisiTime(am.valid_until)}, Tbilisi time) before the buyer approved it, so nothing was paid. Tell them; if they still want it, ask whether a later time works and call create_mandate again.`
       : "The mandate is closed (" + statusText + "): no more payments under it.",

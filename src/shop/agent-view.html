@@ -120,8 +120,6 @@
   .result b { font-size: 14px; }
   .result .sub { font-size: 12px; opacity: .9; margin-top: 2px; }
   .result.ok .tick { background: #fff; color: var(--ok-strong); }
-  .rcpt { margin-left: auto; flex: none; background: #fff; color: var(--ok-strong); border: 0; border-radius: 9px; padding: 7px 11px; font-weight: 650; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
-  .rcpt:hover { background: color-mix(in srgb, #fff 88%, var(--ok-strong)); }
   .meta { padding: 0 14px 12px; font-size: 11.5px; color: var(--muted); display: grid; gap: 2px; }
   .meta.hide { visibility: hidden; }
   @media (max-width: 480px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .best .ph { width: 86px; } .hd .s { display: none; } .item .amt small { display: none; } }
@@ -214,7 +212,7 @@
           el("div", { className: "sub", textContent: "Your bank opened in a new tab. When it turns green, it closes and the chat goes on by itself." })),
         el("button", { className: "go", textContent: "Open again", onclick: () => openBank(M.opened || d.bank_id || (d.banks || [])[0]?.id) }));
     } else if (waiting) {
-      act = el("div", {}, el("div", { className: "lb", textContent: "Approve once at your bank, with Face ID. Then your assistant picks the best option and buys it, without asking you again:" }),
+      act = el("div", {}, el("div", { className: "lb", textContent: "Approve once at your bank, with Face ID:" }),
         el("div", { className: "banks" }, ...(d.banks || []).map((b) => el("button", { className: "bank " + (b.id.startsWith("bog") ? "bog" : "tbc"), onclick: () => openBank(b.id) }, b.logo ? svg(b.logo) : null, el("span", { textContent: b.name })))));
     } else {
       act = el("div", { className: "banner no" }, el("div", {}, el("b", { textContent: "Not approved: nothing can be paid under it" }), el("div", { className: "sub", textContent: d.status_text || "" })));
@@ -226,7 +224,7 @@
         d.user_request ? el("p", { className: "ask" }, "You asked: ", el("b", { textContent: "“" + d.user_request + "”" })) : null,
         fields,
         el("div", { className: "act" }, act),
-        el("div", { className: "demo", textContent: (bankName || "TBC Bank") + " · Face ID" })));
+        d.sandbox ? el("div", { className: "demo", textContent: "Demo bank · simulated Face ID · no real money" }) : null));
   }
 
   function openBank(bankId) {
@@ -266,8 +264,8 @@
     try { localStorage.setItem(announcedKey(d.mandate_id), "1"); } catch {}
     if (!can.message()) return;
     const text = georgian(d.user_request)
-      ? "ბანკში დავადასტურე (მანდატი " + d.mandate_id + "). აარჩიე საუკეთესო და იყიდე, ჩემთვის აღარ შეგეკითხო."
-      : "Approved at my bank (mandate " + d.mandate_id + "). Go ahead: choose the best one and buy it now, no need to ask me again.";
+      ? "ბანკში დავადასტურე (მანდატი " + d.mandate_id + "). გააგრძელე."
+      : "Approved at my bank (mandate " + d.mandate_id + "). Go ahead.";
     app.sendMessage({ role: "user", content: [{ type: "text", text }] }).catch(() => {});
   }
 
@@ -317,12 +315,12 @@
       el("div", {}, el("div", { className: "lb", textContent: c.label }), c.detail ? el("div", { className: "dt", textContent: c.detail }) : null)));
     const result = !d ? null : paid
       ? el("div", { className: "result ok" + (animate ? " hide" : "") }, el("span", { className: "tick", textContent: "✓" }),
-          el("div", {}, el("b", { textContent: (d.already_paid ? "Already paid " : "Paid ") + gel(d.amounts.total) + " to " + p.merchant }), el("div", { className: "sub", textContent: "The order went to the shop" + (d.arrives ? " · arrives " + d.arrives : "") })),
-          d.receipt_url ? el("button", { className: "rcpt", textContent: "View receipt ↗", onclick: () => open(d.receipt_url) }) : null)
+          el("div", {}, el("b", { textContent: (d.already_paid ? "Already paid " : "Paid ") + gel(d.amounts.total) + " to " + p.merchant }), el("div", { className: "sub", textContent: "The order went to the shop" + (d.arrives ? " · arrives " + d.arrives : "") })))
       : el("div", { className: "result no" + (animate ? " hide" : "") }, el("div", {}, el("b", { textContent: "Not paid: " + ((d.checks.find((c) => c.state === "failed") || {}).label || "the bank refused") }), el("div", { className: "sub", textContent: d.reason || "" })));
     const meta = !d ? null : el("div", { className: "meta" + (animate ? " hide" : "") },
-      el("div", { textContent: "Delivery to " + d.deliver_to.name + ", " + d.deliver_to.address + (d.deliver_to.from_profile ? " (your profile)" : "") }),
-      paid ? el("div", { textContent: "Bank reference " + d.bank_reference + " · order " + d.order_id + " · budget left " + gel(d.mandate.budget_left) }) : null);
+      el("div", { textContent: "Delivery to " + d.deliver_to.name + ", " + d.deliver_to.address + (d.deliver_to.from_profile ? " (your profile" + (d.sandbox ? ", demo" : "") + ")" : "") }),
+      paid ? el("div", { textContent: "Bank reference " + d.bank_reference + " · order " + d.order_id + " · budget left " + gel(d.mandate.budget_left) }) : null,
+      d.sandbox ? el("div", { textContent: "Demo bank · no real money" }) : null);
     const card = el("div", { className: "card" },
       el("div", { className: "hd" }, el("span", { className: "ico" }, svg(ICON.card)),
         el("div", {}, el("div", { className: "t", textContent: paid ? "Order placed and paid" : d ? "Order and payment" : "Starting your order and payment" }),
