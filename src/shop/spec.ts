@@ -43,7 +43,7 @@ const AGENT_PRESENTATION: typeof PRESENTATION = {
 // In that flow the order card and paying per checkout stay callable (scripts, older chats) but unlisted.
 const AGENT_UNLISTED = new Set(["create_checkout", "pay"]);
 
-const AGENT_SHOW_PRODUCTS = "Show your top 3–5 picks as small cards (photo, name, shop, price), best first, with a few words of reason each. Under an approved mandate, continue in the same reply: show_best_pick, then buy.";
+const AGENT_SHOW_PRODUCTS = "Show your top 3–5 picks as small cards (photo, name, shop, price), best first, with a few words of reason each. Under an approved mandate, continue in the same reply: write two or three sentences on the one you choose and why, then show_best_pick, then buy.";
 // The search a buyer's request reaches first: in this flow, buying starts with the mandate, not a search.
 const AGENT_SEARCH = "Buying for the buyer? Call create_mandate FIRST (one approval at their bank), then wait_for_approval, and only then search, with the mandate_id: it returns only what the mandate can pay for (its shops and categories, within its total with delivery). Without a mandate, use it to answer questions or give ideas. ";
 
@@ -110,7 +110,7 @@ function agentPicksText(out: any): string {
   return [
     `Shown to the buyer as ${out.count} small card${out.count === 1 ? "" : "s"}, below your text:`,
     ...out.results.map((r: any, i: number) => `${i + 1}. ${r.title} — ${r.price.amount} ${r.price.currency === "GEL" ? "₾" : r.price.currency}, ${out.shops[r.merchant_id] ?? r.merchant_id}${r.reason ? ` (${r.reason})` : ""}`),
-    "If the buyer approved a mandate for this, go on in the same reply: choose one yourself, two or three sentences on which and why, then show_best_pick; then one line that you're starting the payment, and buy. Otherwise end your turn.",
+    "If the buyer approved a mandate for this, go on in the same reply: choose one yourself, then write in your reply, as text the buyer reads above the card, two or three sentences on which one you're buying and why (what it's like, why it beats the others, the price with delivery, arriving in time; not only in the card's reason, and not only in your thinking). Then show_best_pick; then one line that you're starting the payment, and buy. Otherwise end your turn.",
   ].join("\n");
 }
 
@@ -125,7 +125,7 @@ const AGENT_INSTRUCTIONS =
   "3) Approved: carry on without asking the buyer anything (their approval at the bank is their go-ahead): " +
   "a) search_catalog with the mandate_id (only what the mandate can pay for); get_product for the strongest few. Don't describe your searches. " +
   "b) One short sentence, then show_products with your top 3–5, best first, a few words of reason each, and a short heading. " +
-  "c) Choose ONE yourself: two or three sentences on which and why (what it's like, the price with delivery, arriving in time), then show_best_pick with it, the reason and the mandate_id. Prefer a shop that delivers to the buyer's area in time; the total with delivery must fit the budget. " +
+  "c) Choose ONE yourself, then write in your reply, as text the buyer reads above the card, two or three sentences on which one you're buying and why (what it's like, why it beats the others, the price with delivery, arriving in time). The card's reason is only a short line, not a substitute, and thinking doesn't count: the buyer must read it in the chat. Then show_best_pick with it, the reason and the mandate_id. Prefer a shop that delivers to the buyer's area in time; the total with delivery must fit the budget. " +
   "d) One short line that you're starting the payment, then buy with the mandate_id and the product_id (deliver_to and deliver_at only if the buyer said them). The buyer's bank checks the payment against the mandate and pays the shop; the card shows each check turning green, then 'Paid', all inside the chat. " +
   "e) After buy, one short line: paid (what, which shop, when it arrives). If it was refused, say why in plain words and follow its `next` (for example, buy your next pick). No receipt, no recap. " +
   "If the buyer asked for several different things (say flowers and wine), do b) to d) for each in turn, in the same reply: the mandate allows one payment per thing. " +

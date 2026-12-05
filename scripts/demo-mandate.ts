@@ -297,6 +297,7 @@ try {
   const approvedG = await form(consentG, { action: "approve", account: current.iban });
   const w1 = await waitingG;
   check("approved at the bank: the waiting call returns at once, active, and says carry on (picks, choice, buy)", w1.data.status === "active" && Date.now() - approvedAt < 2500 && ["search_catalog", "show_products", "show_best_pick", "buy"].every(k => w1.text.includes(k)) && !/create_checkout|\bpay with\b/.test(w1.text), w1.text);
+  check("it says to explain the choice as chat text above the card, not only in the card's reason", /text the buyer reads above the card/.test(w1.text) && /thinking doesn't count/.test(w1.text), w1.text);
   check("the card sees the assistant carried on: no 'go ahead' message needed", (await call("get_mandate", { mandate_id: G.data.mandate_id })).data.agent === "carried_on");
   const doneG = await (await get(approvedG.headers.get("location") ?? "")).text();
   check("after Face ID the done page closes its own tab", doneG.includes("Approved at") && doneG.includes("window.close()"));

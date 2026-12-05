@@ -591,7 +591,7 @@ function rowsFor(am: AgoraMandate, orders: Order[]) {
 const CARRY_ON = "carry on now, in this same reply, and ask the buyer nothing: " +
   "a) search_catalog with this mandate_id (only what the mandate can pay for); get_product for the strongest few. Don't describe your searches. " +
   "b) One short sentence, then show_products with your top 3–5, best first, a few words of reason each, and a short heading. " +
-  "c) Choose ONE yourself: two or three sentences on which and why (taste, price with delivery, arrival in time), then show_best_pick with it, the reason and the mandate_id. " +
+  "c) Choose ONE yourself, then write in your reply, as text the buyer reads above the card, two or three sentences on which one you're buying and why (what it's like, why it beats the others, the price with delivery, arriving in time). The card's reason is only a short line, not a substitute, and thinking doesn't count: the buyer must read it in the chat. Then show_best_pick with it, the reason and the mandate_id. " +
   "d) One short line that you're starting the payment, then buy with the mandate_id and the product_id: the buyer's bank checks it against the mandate and pays the shop, all inside the chat. " +
   "e) One short line when it's paid (what, which shop, when it arrives); if refused, say why and follow its `next`.";
 

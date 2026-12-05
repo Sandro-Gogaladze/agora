@@ -7,7 +7,7 @@ Everything money-related is a sandbox and says DEMO on screen. The shops and pro
 **Before recording**
 
 ```bash
-node scripts/demo-mandate.ts    # must end "OK: 74 passed, 0 failed"; it also leaves a clean sandbox
+node scripts/demo-mandate.ts    # must end "OK: 75 passed, 0 failed"; it also leaves a clean sandbox
 node src/shop/http.ts           # :8787: the MCP, the bank, the Agora pages
 ```
 

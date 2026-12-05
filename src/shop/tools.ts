@@ -92,7 +92,7 @@ export const TOOLS = {
         ...(mandateFlow()
           // Agent payments: buying starts with the mandate; under it, picks, choice and payment follow.
           ? { next: am
-              ? (r.total ? "Read the strongest few with get_product, then in this same reply: one short sentence and show_products with your top 3–5; your choice and why, then show_best_pick; one line that you're starting the payment, then buy." : "Nothing the mandate can pay for matches: try other words (each shop's catalog language) before telling the buyer.")
+              ? (r.total ? "Read the strongest few with get_product, then in this same reply: one short sentence and show_products with your top 3–5; two or three sentences of text on the one you choose and why, then show_best_pick; one line that you're starting the payment, then buy." : "Nothing the mandate can pay for matches: try other words (each shop's catalog language) before telling the buyer.")
               : "If the buyer asked you to BUY or get something, stop here: call create_mandate first (one approval at their bank), then wait_for_approval, and search again with its mandate_id. Without a mandate, only answer questions or give ideas." }
           : r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation (the buyer sees it), and only then call show_products as the very last step; after it, end your turn without another message. " + WRITING } : {}),
       };
@@ -275,7 +275,7 @@ export const TOOLS = {
   },
 
   show_best_pick: {
-    description: "After show_products, under an approved mandate: show the ONE pick you choose to buy as a card that stands out ('my choice'), with a short reason, its price with delivery and whether it fits the mandate. Then, in the same reply, call buy for it.",
+    description: "After show_products, under an approved mandate: show the ONE pick you choose to buy as a card that stands out ('my choice'), with a short reason, its price with delivery and whether it fits the mandate. Call it only after you've written, in your reply, two or three sentences the buyer reads above this card: which one you're buying and why (the card's reason is just a short line). Then, in the same reply, call buy for it.",
     inputSchema: { type: "object", required: ["product_id", "reason"], properties: {
       product_id: { type: "string", description: "the pick you choose, from your show_products picks" },
       reason: { type: "string", description: "why this one, in one or two short sentences, in the buyer's language and plain words" },

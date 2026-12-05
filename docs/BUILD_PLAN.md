@@ -118,7 +118,7 @@ Tick boxes as you go. Each milestone ends with something you can show.
 - [x] Paid = ordered: each shop's Agora page with its paid orders and refunds
 - [x] The task card in the chat view: rules, budget, each shop's payment, the receipt
 - [x] The whole purchase in the buyer's own turn: `wait_for_approval` while the buyer approves at the bank (no app message, no "allow"), the bank's mandate as a cVRP consent with drop-downs (the holder's accounts, the limit, the end date and time)
-- [x] Recording kit: `scripts/demo-mandate.ts` (74 checks), the `/demo` storyboard with autoplay, the "Pay with Agora" extension for 8000vintages.ge and extra.ge (concept)
+- [x] Recording kit: `scripts/demo-mandate.ts` (75 checks), the `/demo` storyboard with autoplay, the "Pay with Agora" extension for 8000vintages.ge and extra.ge (concept)
 - [x] Website: the mandate story in the hero chat, Discover / Order / Pay, the checkout plugin, size-based tiers, "we never sell ranking"
 - [x] Docs: `docs/MANDATES.md`, `README.md`, `docs/DEMO.md`
 - [x] The chat in four cards: mandate first (its cVRP fields, the bank buttons), the bank tab closes itself after Face ID and the card carries on; then the top picks, my choice, and `buy`, whose card ticks the mandate checks green (`src/shop/agent-view.html`, `src/shop/buy.ts`)
