@@ -62,10 +62,10 @@ Paste a Georgian shop's website into Claude, and minutes later any AI assistant 
 | **Buyer experience** | Claude researches, writes its recommendation, then shows **3–5 best picks as product cards with photos and a basket** below the text |
 | **Onboarding** | Paste a shop's URL into Claude (admin MCP, local only) → analysis → recipe → test → import |
 | **Tested** | Official MCP Inspector (stdio and HTTP), smoke test, live tests in claude.ai, card rendering in a test host in light and dark mode |
-| **Code** | Private GitHub repo `Sandro-Gogaladze/agora-agentic-commerce`, Node 24 + TypeScript, **zero dependencies** |
+| **Code** | GitHub repo `Sandro-Gogaladze/agora` (public), Node 24 + TypeScript, **zero dependencies** |
 | **Deploys** | Every push to `main` rebuilds Cloud Run automatically (~2 minutes) |
 
-Product name note: the product is **Agora**. The GitHub repo was renamed to `agora-agentic-commerce` on 29 Nov 2026 (lowercase, because the deploy builds its image name from it) (GitHub redirects the old address). The Cloud Run project, service and URL still say `agent-ready-georgia`: renaming the service would change the URL, and with it the connector address in claude.ai and on the website. Some docs and server names still say "Agent-Ready Georgia"; renaming those is a to-do.
+Product name note: the product is **Agora**. Since 5 Dec 2026 the code lives in `Sandro-Gogaladze/agora`, and Cloud Run deploys from it; the earlier repo, `agora-agentic-commerce`, no longer deploys. Keep the repo name lowercase, because the deploy builds its image name from it. The Cloud Run project, service and URL still say `agent-ready-georgia`: renaming the service would change the URL, and with it the connector address in claude.ai and on the website. Some docs and server names still say "Agent-Ready Georgia"; renaming those is a to-do.
 
 ---
 
@@ -135,8 +135,8 @@ One JSON file describes one website: where its product pages are (sitemap or lis
 
 | What | Where | Notes |
 |---|---|---|
-| **Code** | GitHub, private: `Sandro-Gogaladze/agora-agentic-commerce`, branch `main` | Invite a teammate under Settings → Collaborators |
-| **Local working copy** | `~/Desktop/hackathon` on Sandro's Mac | Includes local-only files: `CLAUDE.md`, `.mcp.json`, `archive/` |
+| **Code** | GitHub, public: `Sandro-Gogaladze/agora`, branch `main` | Invite a teammate under Settings → Collaborators |
+| **Local working copy** | `~/Desktop/agora` on Sandro's Mac | Includes local-only files: `CLAUDE.md`, `.mcp.json`, `archive/` |
 | **Server** | Google Cloud Run: project `agent-ready-georgia-516009`, service `agent-ready-georgia`, region `europe-west1`, public access | Created under the **School** Google account's organization. Deploys from GitHub through a Cloud Build trigger |
 | **Claude connector** | claude.ai → **Plugins → Add → Add custom connector**: name "Georgian Shops", URL `…run.app/mcp`, authentication **No sign-in** | Tools set to "Always allow" |
 | **Local Claude setup** | `.mcp.json` in the project folder: `georgia-admin` + `georgia-shops` for Claude Code | Claude Desktop alternative: Settings → Developer → Edit Config |

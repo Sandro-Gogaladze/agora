@@ -1,6 +1,6 @@
 # Publishing the shop MCP
 
-**Live now:** `https://agent-ready-georgia-360309906000.europe-west1.run.app` on Google Cloud Run (project `agent-ready-georgia-516009`, service `agent-ready-georgia`, region `europe-west1`, public access). It rebuilds automatically on every push to `main`.
+**Live now:** `https://agent-ready-georgia-360309906000.europe-west1.run.app` on Google Cloud Run (project `agent-ready-georgia-516009`, service `agent-ready-georgia`, region `europe-west1`, public access). It rebuilds automatically on every push to `main` of `Sandro-Gogaladze/agora`, the repo it deploys from since 5 Dec 2026.
 
 `src/shop/http.ts` serves the **buyer-side** tools (`search_catalog`, `show_products`, `get_product`, `get_merchant`, `create_checkout`) and the product-card view over MCP's Streamable HTTP transport:
 
@@ -29,7 +29,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 1. **Google Cloud:** at console.cloud.google.com, create a project and attach billing.
 2. **Cloud Run → Create service** (some screens say **Deploy container**):
-   - **Continuously deploy from a repository** → **Set up with Cloud Build** → connect GitHub → pick `agora-agentic-commerce` (called `agent-ready-georgia` until 29 Nov 2026), branch `main`;
+   - **Continuously deploy from a repository** → **Set up with Cloud Build** → connect GitHub → pick `Sandro-Gogaladze/agora`, branch `main`;
    - **Build type: Dockerfile**, path `/Dockerfile` → Save;
    - **Service name** `agent-ready-georgia`, **Region** `us-central1`;
    - **Authentication: Allow public access** (unauthenticated invocations);
@@ -39,7 +39,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 **Updating the catalog:** re-import on the operator's machine, commit `data/catalog/`, push. Cloud Run rebuilds by itself.
 
-**After renaming the GitHub repo:** pushes stop deploying, because the Cloud Build trigger still points at the old name (GitHub shows the push's "Google Cloud Build" check as queued, and nothing builds). Fix: **Cloud Build → Triggers** (region **global**) → the `rmgpgab-agent-ready-georgia-…` trigger → **Source → Repository → Connect new repository** → GitHub (Cloud Build GitHub App) → pick the renamed repo → **Connect** (skip creating a new trigger) → select it in the trigger. **Save**. Keep the repo name lowercase: the build's image name is made from it (`$REPO_NAME`) and must be lowercase, so a name with capitals fails at once with `invalid image name` (the other fix is to replace `$REPO_NAME` in the trigger's inline YAML). The Cloud Run service and its URL don't change. Done on 29 Nov 2026: renamed to `agora-agentic-commerce` (briefly `Agora-Agentic-Commerce`).
+**After renaming the GitHub repo, or moving to another one:** pushes stop deploying, because the Cloud Build trigger still points at the old name (GitHub shows the push's "Google Cloud Build" check as queued, and nothing builds). Fix: **Cloud Build → Triggers** (region **global**) → the `rmgpgab-agent-ready-georgia-…` trigger → **Source → Repository → Connect new repository** → GitHub (Cloud Build GitHub App) → pick the renamed repo → **Connect** (skip creating a new trigger) → select it in the trigger. **Save**. Keep the repo name lowercase: the build's image name is made from it (`$REPO_NAME`) and must be lowercase, so a name with capitals fails at once with `invalid image name` (the other fix is to replace `$REPO_NAME` in the trigger's inline YAML). The Cloud Run service and its URL don't change. Done on 29 Nov 2026: renamed to `agora-agentic-commerce` (briefly `Agora-Agentic-Commerce`). Done again on 5 Dec 2026: the trigger now builds `Sandro-Gogaladze/agora`, so pushes to `agora-agentic-commerce` no longer deploy. If the new repo isn't in the list, give the Cloud Build GitHub app access to it first: GitHub → Settings → Applications → Google Cloud Build → Configure.
 
 **For the demo:** in the service's settings, set **Minimum instances = 1** so the first request isn't a cold start. That costs a few dollars a month; set it back to 0 afterwards.
 
