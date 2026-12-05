@@ -547,13 +547,16 @@
       s.step === "pay" ? payStep(c, d) : chooseStep(c));
   }
 
+  // The shop's own terms against the time the buyer asked for: "later than today 19:00".
+  const lateNote = (q) => q.misses_deadline ? (q.misses_deadline.certain ? " · later than " : " · may be after ") + q.misses_deadline.by : "";
+
   // Step 1 of the checkout: delivery or pickup, each with what it costs, then what each one needs.
   function chooseStep(c) {
     const s = ship(c), pk = c.pickup || {}, q = s.del && s.del.city === cityOf(c) ? s.del.quote : null;
     const opt = (method, name, sub, disabled) => el("button", { className: "choice" + (s.method === method ? " on" : ""), disabled: !!disabled, onclick: () => choose(c, method) },
       el("b", { textContent: name }), el("span", { textContent: sub }));
     const delSub = s.quoting && s.method === "delivery" ? "Working out the cost…"
-      : q ? (q.cost_gel === 0 ? "Free" : q.cost_gel == null ? "Cost set by the shop" : gel(q.cost_gel)) + (q.arrives ? " · arrives " + q.arrives : q.eta && q.eta.length < 28 ? " · " + q.eta : "")
+      : q ? (q.cost_gel === 0 ? "Free" : q.cost_gel == null ? "Cost set by the shop" : gel(q.cost_gel)) + (q.arrives ? " · arrives " + q.arrives : q.eta && q.eta.length < 28 ? " · " + q.eta : "") + lateNote(q)
       : "To your address";
     const pickSub = !pk.available ? "Not offered by this shop" : "Free · " + (pk.points.length > 1 ? pk.points.length + " places" : pk.points[0].name || pk.points[0].address);
     const foot = el("div", { className: "foot" }, ...footParts(c));
@@ -613,7 +616,7 @@
   function footParts(c) {
     const s = ship(c), miss = missing(c), cost = costOf(c), sub = c.subtotal.amount;
     const q = s.del && s.del.city === cityOf(c) ? s.del.quote : null;
-    const way = s.method === "pickup" ? "Pickup" : "Delivery" + (q && q.arrives ? " · arrives " + q.arrives : "");
+    const way = s.method === "pickup" ? "Pickup" : "Delivery" + (q && q.arrives ? " · arrives " + q.arrives : "") + (q ? lateNote(q) : "");
     const busy = S.busy === "next:" + c.merchant_id;
     return [
       el("div", { className: "sums" },

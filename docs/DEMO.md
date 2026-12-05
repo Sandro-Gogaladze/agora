@@ -25,7 +25,7 @@ Open `http://localhost:8787/demo`, press **Reset demo**, then connect the shop M
 
 **Without a chat:** the storyboard's **Seed a demo mandate** then **Autoplay** plays scenes 1–2 and the control room in an iframe (with a phone-width toggle).
 
-**Edge cases** (all in `scripts/demo-mandate.ts`): a limit the buyer didn't say (`DRAFT_AMOUNT_MISMATCH`), a category they didn't ask for (`DRAFT_CATEGORY_NOT_ASKED`), over the chat caps (`OVER_CHAT_LIMIT`), the same cart paid twice (paid once), paused then resumed, a changed checkout token, an amount that isn't items plus delivery (`AMOUNT_MISMATCH`), an expired mandate, an under-18 account buying wine (`AGE_NOT_VERIFIED`), not enough money (`INSUFFICIENT_FUNDS`), a refund above the payment, a forged callback (401), and the audit chain.
+**Edge cases** (all in `scripts/demo-mandate.ts`): a limit the buyer didn't say (`DRAFT_AMOUNT_MISMATCH`), a category they didn't ask for (`DRAFT_CATEGORY_NOT_ASKED`), over the chat caps (`OVER_CHAT_LIMIT`), a deadline minutes away (`TOO_LATE`), a request that runs out of time before it's approved (at Agora and at the bank), a shop whose own terms are later than the buyer's time (`misses_deadline`), the same cart paid twice (paid once), paused then resumed, a changed checkout token, an amount that isn't items plus delivery (`AMOUNT_MISMATCH`), an expired mandate, an under-18 account buying wine (`AGE_NOT_VERIFIED`), not enough money (`INSUFFICIENT_FUNDS`), a refund above the payment, a forged callback (401), and the audit chain.
 
 ## The 2.5-minute demo (discovery, before the hackathon)
 

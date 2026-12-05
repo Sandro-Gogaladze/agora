@@ -20,23 +20,17 @@ import { audit, auditFor, maskPhone } from "./audit.ts";
 import { callbackKey, mandatesConfig, merchantAccount, paymentsConfig, publicBase } from "./config.ts";
 import { CATEGORY_WORDS, createMandate as bankCreate, getMandate as bankGet, getMandatePayment, MandateError, payUnderMandate, refundMandatePayment, remaining, setMandateState, type CreateMandateRequest, type MandatePaymentRequest } from "./mandates.ts";
 import { readToken } from "./orders.ts";
+import { deadlineIn, tbilisiTime } from "../lib/when.ts";
 import { ageRestricted, isVerified, MANDATE_CATEGORIES, mandateCategory, payeesFor, registryEntry } from "./registry.ts";
 import { load, update, type AgoraMandate, type Mandate, type MandatePayment, type Order, type PlannedItem } from "./store.ts";
+
+export { deadlineIn, tbilisiTime };
 
 const round = (n: number) => Math.round(n * 100) / 100;
 const gel = (n: number) => round(n).toFixed(2) + " ₾";
 const nowIso = () => new Date().toISOString();
 const catWord = (c: string) => CATEGORY_WORDS[c] ?? c.replace(/_/g, " ");
 const listWords = (xs: string[]) => xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs.at(-1);
-const TZ = "Asia/Tbilisi";
-export const tbilisiTime = (iso: string) => {
-  const d = new Date(iso), today = new Date();
-  const day = (x: Date) => x.toLocaleDateString("en-GB", { timeZone: TZ });
-  const hm = d.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  if (day(d) === day(today)) return `today ${hm}`;
-  if (day(d) === day(new Date(today.getTime() + 86_400_000))) return `tomorrow ${hm}`;
-  return d.toLocaleString("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-};
 
 // ---------- The buyer's bank, behind one interface (like banks.ts for single payments) ----------
 
@@ -94,25 +88,6 @@ export function amountsIn(text: string): number[] {
   return [...out].filter(n => n > 0 && Number.isFinite(n));
 }
 
-/** A deadline the buyer named ("by 19:00", "before 7 pm", "tonight", "19:00-მდე"), as an ISO time. */
-export function deadlineIn(text: string, now = new Date()): string | undefined {
-  const t = String(text).toLowerCase();
-  const tbNow = new Date(now.getTime() + 4 * 3_600_000);                    // Tbilisi is UTC+4, no daylight saving
-  const at = (dayOffset: number, h: number, m: number) => new Date(Date.UTC(tbNow.getUTCFullYear(), tbNow.getUTCMonth(), tbNow.getUTCDate() + dayOffset, h - 4, m)).toISOString();
-  const tomorrow = /tomorrow|ხვალ|завтра/.test(t);
-  const hit = t.match(/(?:by|before|until|till|no later than|до|არაუგვიანეს)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/) ?? t.match(/(\d{1,2})[:.](\d{2})\s*(am|pm)?\s*(?:-?მდე|o'clock)?/);
-  if (hit) {
-    let h = Number(hit[1]); const m = Number(hit[2] ?? 0);
-    if (hit[3] === "pm" && h < 12) h += 12; if (hit[3] === "am" && h === 12) h = 0;
-    if (h > 23 || m > 59) return undefined;
-    let iso = at(tomorrow ? 1 : 0, h, m);
-    if (!tomorrow && Date.parse(iso) <= now.getTime()) iso = at(1, h, m);   // already past today: the next one
-    return iso;
-  }
-  if (/tonight|this evening|today|დღეს|ამაღამ|сегодня|вечером/.test(t)) return at(tomorrow ? 1 : 0, 23, 59);
-  if (tomorrow) return at(1, 23, 59);
-  return undefined;
-}
 
 // ---------- create_mandate ----------
 
@@ -159,6 +134,12 @@ export function createAgentMandate(products: Product[], merchants: Merchant[], a
   if (Number.isNaN(validUntil.getTime())) throw new ToolError("BAD_EXPIRY", "valid_until must be an ISO date-time, e.g. 2026-12-05T19:00:00+04:00.");
   if (validUntil.getTime() <= Date.now()) throw new ToolError("BAD_EXPIRY", "valid_until is in the past.");
   if (deadline && validUntil.getTime() > Date.parse(deadline) + 60_000) throw new ToolError("DRAFT_EXPIRY_AFTER_DEADLINE", `The buyer needs it by ${tbilisiTime(deadline)} (Tbilisi time), but the draft lasts until ${tbilisiTime(validUntil.toISOString())}. End the mandate at the deadline.`);
+  // Too little time left to approve at the bank, pay and deliver: say so now, not after a mandate that ends mid-way.
+  const minutesLeft = (validUntil.getTime() - Date.now()) / 60_000, minMinutes = caps.task_min_minutes ?? 15;
+  if (kind === "task" && minutesLeft < minMinutes) {
+    const n = Math.max(1, Math.round(minutesLeft));
+    throw new ToolError("TOO_LATE", `${deadline ? `The buyer needs it by ${tbilisiTime(deadline)}` : `The mandate would end at ${tbilisiTime(validUntil.toISOString())}`} (Tbilisi time), ${n} minute${n === 1 ? "" : "s"} from now: too soon to approve at the bank, pay and deliver. Tell the buyer, and ask whether a later time works.`);
+  }
 
   // 2. Caps for mandates made in a chat; anything bigger is set up in the bank app itself.
   if (kind === "task" && limit > caps.task_max_gel) throw new ToolError("OVER_CHAT_LIMIT", `A mandate made in a chat can be at most ${gel(caps.task_max_gel)}. For more, the buyer sets it up in their bank app: ${appUrl}`);
@@ -236,6 +217,12 @@ const STATUS_TEXT: Record<string, string> = {
 
 /** Agora's record with the bank's latest status (and the bank's own copy). */
 export async function refreshAgora(am: AgoraMandate): Promise<{ am: AgoraMandate; bank: Mandate | null }> {
+  // Time passes on Agora's side too: a request the buyer never took to a bank ends at its end time.
+  if (am.status === "awaiting_bank" && Date.now() > Date.parse(am.valid_until)) {
+    const ended = update(s => { const x = s.agora_mandates[am.id]; if (x?.status !== "awaiting_bank") return false; x.status = "expired"; x.updated_at = nowIso(); return true; });
+    if (ended) audit("agora", "mandate_status", `Mandate request ran out of time (${tbilisiTime(am.valid_until)}) before the buyer approved it: nothing can be paid under it`, { mandate_id: am.id }, { status: "expired" });
+    return { am: load().agora_mandates[am.id] ?? am, bank: null };
+  }
   if (!am.bank_mandate_id) return { am, bank: null };
   const bank = await mandateBankById(am.bank_id)?.get(am.bank_mandate_id).catch(() => null) ?? null;
   if (!bank || bank.status === am.status) return { am, bank };
@@ -313,8 +300,9 @@ export async function payUnderAgentMandate(products: Product[], merchants: Merch
     merchant_id: m.id, merchant: m.name, items: items.map(({ id, title, quantity, unit_price, line_total }) => ({ id, title, quantity, unit_price, line_total })),
     subtotal: round(items.reduce((s, i) => s + i.line_total, 0)), delivery_gel: t.d, total: t.t, currency: "GEL", payer,
     ...(a.deliver_at ? { deliver_at: String(a.deliver_at).slice(0, 80) } : {}), ...(a.note ? { note: String(a.note).slice(0, 300) } : {}),
-    // The time the buyer asked for, with the shop's own estimate next to it (the shop confirms).
-    ...(a.deliver_at ? { arrives: `${String(a.deliver_at).slice(0, 80)} as asked${t.a ? ` (the shop says ${t.a})` : ""}` } : t.a ? { arrives: t.a } : {}), ...(t.w ? { way: t.w } : {}), ...(t.l ? { verified_live_at: t.l } : {}),
+    // The time the buyer asked for, with the shop's own estimate next to it (the shop confirms); never
+    // "as asked" when the shop's own terms say later.
+    ...(arrivalText(a.deliver_at, t) ? { arrives: arrivalText(a.deliver_at, t) } : {}), ...(t.w ? { way: t.w } : {}), ...(t.l ? { verified_live_at: t.l } : {}),
     status: "refused", created_at: nowIso(), expires_at: nowIso(), mandate_id: am.id, bank_mandate_id: am.bank_mandate_id, bank_id: am.bank_id,
   };
   audit("agent", "pay_requested", `Assistant asked to pay ${m.name} ${gel(t.t)}: ${items.map(i => `${i.quantity} × ${i.title}`).join(", ")}`, { mandate_id: am.id, order_id: order.order_id }, { merchant: m.id, amount: t.t, payer: { name: payer.name, phone: payer.phone } });
@@ -346,6 +334,16 @@ export async function payUnderAgentMandate(products: Product[], merchants: Merch
 }
 
 /** Paid = ordered: the paid order goes to the shop at once (sandbox: its Agora merchant page). */
+/** "today by 19:00 as asked (the shop says …)", or, when the shop's terms are later than that, says so. */
+function arrivalText(deliverAt: string | undefined, t: { a?: string; e?: string; z?: string }): string | undefined {
+  const asked = deliverAt ? String(deliverAt).slice(0, 80) : undefined;
+  if (!asked) return t.a;
+  const by = deadlineIn(asked);
+  if (by && t.a && t.e && Date.parse(t.e) > Date.parse(by)) return `${t.a} by the shop's terms, later than asked (${tbilisiTime(by)})`;
+  if (by && t.a && t.z && Date.parse(t.z) > Date.parse(by)) return `${t.a} by the shop's terms, possibly later than asked (${tbilisiTime(by)})`;
+  return `${asked} as asked${t.a ? ` (the shop says ${t.a})` : ""}`;
+}
+
 function deliverToShop(o: Order) {
   update(s => { const x = s.orders[o.order_id]; if (x) x.delivered_to_shop_at = nowIso(); });
   audit("agora", "order_delivered", `Paid order ${o.order_id} delivered to ${o.merchant}: items, delivery details, paid`, { mandate_id: o.mandate_id, order_id: o.order_id }, { merchant: o.merchant_id, phone: o.payer.phone });
@@ -515,9 +513,12 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
   const waiting = am.status === "awaiting_bank" || am.status === "awaiting_authorisation";
   const closed = ["completed", "revoked", "expired", "rejected"].includes(am.status);
   const allPlannedPaid = rows.length > 0 && rows.filter(r => !r.unplanned).every(r => r.state === "paid" || (r.state === "declined" && r.switched_to));
+  // Ended before the buyer approved it: nothing was ever allowed, so say that rather than "time is up".
+  const endedUnapproved = am.status === "expired" && !bank?.authorised_at && !orders.some(o => o.status === "paid");
+  const statusText = endedUnapproved ? `ran out of time (${tbilisiTime(am.valid_until)}) before it was approved` : STATUS_TEXT[am.status] ?? am.status;
   return {
     mandate: true, origin, sandbox: paymentsConfig().mode === "sandbox",
-    mandate_id: am.id, status: am.status, status_text: STATUS_TEXT[am.status] ?? am.status,
+    mandate_id: am.id, status: am.status, status_text: statusText,
     ...(am.bank_id ? { bank: bankLabel(am.bank_id), bank_id: am.bank_id } : {}), ...(am.bank_mandate_id ? { bank_mandate_id: am.bank_mandate_id } : {}),
     ...(waiting ? { approve_url: `${publicBase()}/mandate/${am.id}` } : {}),
     ...(am.bank_id ? { bank_app_url: `${publicBase()}/sandbox-bank/app?bank=${am.bank_id}${bank?.debtor ? `&account=${bank.debtor.iban}` : ""}` } : {}),
@@ -530,7 +531,7 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
     payees: am.payees.map(p => ({ merchant_id: p.merchant_id, name: p.name })),
     ...(closed || allPlannedPaid ? { receipt: {
       paid_gel: round(orders.filter(o => o.status === "paid").reduce((s, o) => s + o.total - (o.refunded_gel ?? 0), 0)),
-      left_gel: Math.max(0, left.budget_left), closed, status_text: STATUS_TEXT[am.status],
+      left_gel: Math.max(0, left.budget_left), closed, status_text: statusText,
       arrivals: orders.filter(o => o.status === "paid").map(o => ({ merchant: o.merchant, arrives: o.arrives ?? "the shop confirms", order_id: o.order_id })),
     } } : {}),
     ...(origin === "get" ? { audit: auditFor({ mandate_id: am.id }, 10).map(e => ({ at: e.at, actor: e.actor, text: e.text })), ap2: { intent_mandate: ap2IntentMandate(am), cart_mandates: orders.filter(o => o.status === "paid").map(ap2CartMandate) } } : {}),
@@ -538,7 +539,8 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
       ? "The buyer sees a card with the rules and 'Approve at your bank' below your text. In one line, ask them to approve it at their bank" + (paymentsConfig().mode === "sandbox" ? " (a demo bank: Face ID is simulated, no real money)" : "") + ". Then stop. Don't call pay until the mandate is active: the card posts 'Approved at my bank, go ahead' when it is, or the buyer tells you."
       : am.status === "active" ? "Active: pay each shop now, one at a time, with no more approvals: create_checkout with that shop's items (delivery city, recipient, time, card text), then pay with its pay.token, the buyer's name, phone and delivery address, and age_confirmed for alcohol. If a payment is refused, follow its `next`."
       : am.status === "paused" ? "Paused by the buyer in their bank app: don't pay until they resume it."
-      : "The mandate is closed (" + (STATUS_TEXT[am.status] ?? am.status) + "): no more payments under it.",
+      : endedUnapproved ? `Its time ran out (${tbilisiTime(am.valid_until)}, Tbilisi time) before the buyer approved it, so nothing was paid. Tell them; if they still want it, ask whether a later time works and call create_mandate again.`
+      : "The mandate is closed (" + statusText + "): no more payments under it.",
   };
 }
 

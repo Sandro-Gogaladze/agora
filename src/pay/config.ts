@@ -25,7 +25,7 @@ export interface PaymentsConfig {
   flow?: "mandate" | "pis";
   mandates?: {
     initiator: { id: string; name: string; registration?: string };
-    chat_caps: { task_max_gel: number; task_max_hours: number; standing_max_gel_per_period: number };
+    chat_caps: { task_max_gel: number; task_max_hours: number; task_min_minutes?: number; standing_max_gel_per_period: number };
     approval_minutes: number;
   };
   bank: { name: string; code: string };
@@ -54,7 +54,7 @@ export const mandateFlow = () => paymentsOn() && paymentsConfig().flow === "mand
 
 const DEFAULT_MANDATES: NonNullable<PaymentsConfig["mandates"]> = {
   initiator: { id: "agora", name: "Agora" },
-  chat_caps: { task_max_gel: 500, task_max_hours: 48, standing_max_gel_per_period: 300 },
+  chat_caps: { task_max_gel: 500, task_max_hours: 48, task_min_minutes: 15, standing_max_gel_per_period: 300 },
   approval_minutes: 30,
 };
 export const mandatesConfig = () => ({ ...DEFAULT_MANDATES, ...(paymentsConfig().mandates ?? {}) });
