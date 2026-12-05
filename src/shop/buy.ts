@@ -5,6 +5,7 @@
 //                   mandate; the card shows each check and the result. No delivery choice, no forms,
 //                   no second approval.
 // Delivery details: what the buyer said, else the demo profile of the account that approved (sandbox).
+// Once paid, the result carries the buyer's receipt link (receipt.ts).
 
 import type { Merchant, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
@@ -14,6 +15,7 @@ import { buyerProfile, paymentsConfig } from "../pay/config.ts";
 import { remaining } from "../pay/mandates.ts";
 import { ageRestricted, mandateCategory } from "../pay/registry.ts";
 import { load, type AgoraMandate, type Mandate, type Order } from "../pay/store.ts";
+import { receiptUrl } from "../pay/receipt.ts";
 
 const round = (n: number) => Math.round(n * 100) / 100;
 const gel = (n: number) => round(n).toFixed(2) + " ₾";
@@ -71,7 +73,7 @@ export async function bestPick(products: Product[], merchants: Merchant[], a: Be
     ...(am ? { mandate: { id: am.id, status: am.status, limit: limitOf(am), left: leftOf(am, r!.bank).budget_left, fits: !problems.length, ...(problems.length ? { problems } : {}) } } : {}),
     next: am && problems.length
       ? `This pick doesn't fit the mandate (${problems.join("; ")}). Choose another of your picks that fits and call show_best_pick again.`
-      : am ? "Now, in the same reply, say in one short line that you're starting the order and payment, then call buy with the mandate_id and this product_id. Don't ask the buyer anything."
+      : am ? "Now, in the same reply, say in one short line that you're starting the order and payment, then call buy with the mandate_id and this product_id. Don't ask the buyer anything, not even to confirm: they already approved at their bank, with Face ID, that you choose within these limits and pay without asking again. Delivery goes to the address on their bank profile; the bank checks the age for alcohol."
       : "Shown as the best pick.",
   };
 }
@@ -99,7 +101,7 @@ const NEXT_BUY: Record<string, string> = {
   PER_PAYMENT_LIMIT: "Over the limit per payment. If one of your other picks fits, buy that instead and say so in one line; otherwise tell the buyer.",
 };
 
-const doneNext = "Paid, and the order went to the shop. The buyer sees the payment card turn green. Reply in one short line (what, which shop, when it arrives) and stop: no receipt, no other tool.";
+const doneNext = "Paid, and the order went to the shop. The buyer sees the payment card turn green, with a link to the receipt. Reply in one short line (what, which shop, when it arrives) with the receipt link, and stop: no recap, no other tool.";
 
 function purchase(am: AgoraMandate, p: Product, m: Merchant | undefined, o: Order, x: {
   quantity: number; items: number; delivery: number; total: number; categories: string[]; ageRestricted: boolean;
@@ -119,7 +121,7 @@ function purchase(am: AgoraMandate, p: Product, m: Merchant | undefined, o: Orde
     checks: mandateChecks(am, x.before, { merchant_id: o.merchant_id, merchant: o.merchant, amount: x.total, categories: x.categories, age_restricted: x.ageRestricted },
       { paid, code: o.refusal_code, reason: o.failure_reason, bank_reference: o.bank_reference, from: o.paid_from }),
     order_id: o.order_id,
-    ...(paid ? { bank_reference: o.bank_reference, paid_at: o.paid_at } : { code: o.refusal_code, reason: o.failure_reason }),
+    ...(paid ? { bank_reference: o.bank_reference, paid_at: o.paid_at, receipt_url: receiptUrl(o.order_id) } : { code: o.refusal_code, reason: o.failure_reason }),
     next: paid ? (x.already ? "Already paid earlier: nothing was charged again. " : "") + doneNext : x.next ?? "Not paid. Tell the buyer why in one line.",
   };
 }
@@ -170,7 +172,7 @@ export async function buyUnderMandate(products: Product[], merchants: Merchant[]
 /** What the assistant reads after buy (the card shows the rest). */
 export function buyText(r: any): string {
   const what = `${r.product.quantity} × ${r.product.title} from ${r.product.merchant}`;
-  if (r.status === "paid") return `${r.already_paid ? "Already paid" : "Paid"} ${gel(r.amounts.total)} (${gel(r.amounts.items)} + ${gel(r.amounts.delivery)} delivery) for ${what}, under mandate ${r.mandate.bank_mandate_id ?? r.mandate.id}: every check passed. Order ${r.order_id}, bank reference ${r.bank_reference}${r.arrives ? `, arrives ${r.arrives}` : ""}. Budget left ${gel(r.mandate.budget_left)}.${r.sandbox ? " (Demo bank: no real money.)" : ""} ${r.next}`;
+  if (r.status === "paid") return `${r.already_paid ? "Already paid" : "Paid"} ${gel(r.amounts.total)} (${gel(r.amounts.items)} + ${gel(r.amounts.delivery)} delivery) for ${what}, under mandate ${r.mandate.bank_mandate_id ?? r.mandate.id}: every check passed. Order ${r.order_id}, bank reference ${r.bank_reference}${r.arrives ? `, arrives ${r.arrives}` : ""}. Budget left ${gel(r.mandate.budget_left)}. Receipt: ${r.receipt_url} ${r.next}`;
   const failed = r.checks.find((c: any) => c.state === "failed");
   return `Not paid: ${what}, ${gel(r.amounts.total)}. Failed check: ${failed?.label ?? "the bank"} (${r.code}: ${r.reason}). ${r.next}`;
 }
