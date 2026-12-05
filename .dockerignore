@@ -1,0 +1,10 @@
+.cache
+.git
+node_modules
+data/jobs
+docs
+eval
+scripts
+src/admin
+.DS_Store
+*.log

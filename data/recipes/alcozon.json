@@ -1,0 +1,363 @@
+{
+  "merchant_id": "alcozon",
+  "website": "https://alcozon.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "feed": {
+      "kind": "shopify"
+    }
+  },
+  "category": {
+    "base": [],
+    "by_type": {
+      "Red Wine": [
+        "wine",
+        "red"
+      ],
+      "Red wine": [
+        "wine",
+        "red"
+      ],
+      "White Wine": [
+        "wine",
+        "white"
+      ],
+      "Amber Wine": [
+        "wine",
+        "amber"
+      ],
+      "Rose Wine": [
+        "wine",
+        "rosé"
+      ],
+      "Rosé Wine": [
+        "wine",
+        "rosé"
+      ],
+      "Rosé wine": [
+        "wine",
+        "rosé"
+      ],
+      "Wine": [
+        "wine"
+      ],
+      "Pomegranate Wine": [
+        "wine",
+        "fruit wine"
+      ],
+      "Sparkling Wine": [
+        "wine",
+        "sparkling"
+      ],
+      "Champagne": [
+        "wine",
+        "sparkling",
+        "champagne"
+      ],
+      "Prosecco": [
+        "wine",
+        "sparkling",
+        "prosecco"
+      ],
+      "Cava": [
+        "wine",
+        "sparkling",
+        "cava"
+      ],
+      "Crémant": [
+        "wine",
+        "sparkling",
+        "crémant"
+      ],
+      "Pét-Nat": [
+        "wine",
+        "sparkling",
+        "pét-nat"
+      ],
+      "Lambrusco": [
+        "wine",
+        "sparkling",
+        "lambrusco"
+      ],
+      "Sparkling Wine Set": [
+        "wine",
+        "sparkling",
+        "gift set"
+      ],
+      "Wine Set (Mix)": [
+        "wine",
+        "gift set"
+      ],
+      "White Wine Set": [
+        "wine",
+        "white",
+        "gift set"
+      ],
+      "Red Wine Set": [
+        "wine",
+        "red",
+        "gift set"
+      ],
+      "Georgian Set": [
+        "wine",
+        "gift set"
+      ],
+      "White Wine (No Alcohol)": [
+        "non-alcoholic",
+        "white"
+      ],
+      "Red Wine (No Alcohol)": [
+        "non-alcoholic",
+        "red"
+      ],
+      "Sparkling Wine (No Alcohol)": [
+        "non-alcoholic",
+        "sparkling"
+      ],
+      "Non-Alcoholic Gin": [
+        "non-alcoholic",
+        "gin"
+      ],
+      "Chacha": [
+        "spirits",
+        "chacha"
+      ],
+      "Brandy": [
+        "spirits",
+        "brandy"
+      ],
+      "Cognac": [
+        "spirits",
+        "brandy",
+        "cognac"
+      ],
+      "Whiskey": [
+        "spirits",
+        "whisky"
+      ],
+      "Whisky": [
+        "spirits",
+        "whisky"
+      ],
+      "Bourbon": [
+        "spirits",
+        "whisky",
+        "bourbon"
+      ],
+      "Vodka": [
+        "spirits",
+        "vodka"
+      ],
+      "Gin": [
+        "spirits",
+        "gin"
+      ],
+      "Rum": [
+        "spirits",
+        "rum"
+      ],
+      "Tequila": [
+        "spirits",
+        "tequila"
+      ],
+      "Tequila-based Spirit Drink": [
+        "spirits",
+        "tequila"
+      ],
+      "Mezcal": [
+        "spirits",
+        "mezcal"
+      ],
+      "Absinthe": [
+        "spirits",
+        "absinthe"
+      ],
+      "Liqueur": [
+        "spirits",
+        "liqueur"
+      ],
+      "liquor": [
+        "spirits"
+      ],
+      "Honey Spirit": [
+        "spirits"
+      ],
+      "Aperitivo": [
+        "spirits",
+        "aperitif"
+      ],
+      "Bitter": [
+        "spirits",
+        "bitters"
+      ],
+      "Vermouth": [
+        "vermouth"
+      ],
+      "Spirits Sets": [
+        "spirits",
+        "gift set"
+      ],
+      "Cocktail": [
+        "cocktail"
+      ],
+      "Ready-to-Drink Cocktail": [
+        "cocktail"
+      ],
+      "Beer": [
+        "beer"
+      ],
+      "Tonic": [
+        "mixer"
+      ],
+      "Soda Water": [
+        "mixer"
+      ],
+      "Ginger Ale": [
+        "mixer"
+      ],
+      "Ginger Beer": [
+        "mixer"
+      ],
+      "Soft Drink": [
+        "soft drink"
+      ],
+      "Energy Drink": [
+        "soft drink"
+      ],
+      "Bar tools": [
+        "accessories"
+      ],
+      "Packaging": [
+        "accessories"
+      ],
+      "Gift Box (Black)": [
+        "gift box"
+      ],
+      "Gift Bag": [
+        "gift box"
+      ],
+      "Salt": [
+        "food"
+      ],
+      "Caviar": [
+        "food"
+      ]
+    },
+    "fallback": [
+      "other"
+    ],
+    "by_title": [
+      {
+        "match": "(?<![Ss]emi[- ]?)\\b[Dd]ry\\b",
+        "add": [
+          "dry"
+        ]
+      },
+      {
+        "match": "[Ss]emi[- ]?[Dd]ry",
+        "add": [
+          "semi-dry"
+        ]
+      },
+      {
+        "match": "[Ss]emi[- ]?[Ss]weet",
+        "add": [
+          "semi-sweet"
+        ]
+      },
+      {
+        "match": "(?<![Ss]emi[- ]?)\\b[Ss]weet\\b",
+        "add": [
+          "sweet"
+        ]
+      },
+      {
+        "match": "\\b[Rr]ed\\b",
+        "add": [
+          "red"
+        ]
+      },
+      {
+        "match": "\\b[Ww]hite\\b",
+        "add": [
+          "white"
+        ]
+      },
+      {
+        "match": "\\b[Aa]mber\\b",
+        "add": [
+          "amber"
+        ]
+      },
+      {
+        "match": "\\b[Rr]os[eé]\\b",
+        "add": [
+          "rosé"
+        ]
+      },
+      {
+        "match": "[Ss]parkling|[Pp][eé]t[- ]?[Nn]at|\\b[Bb]rut\\b",
+        "add": [
+          "sparkling"
+        ]
+      },
+      {
+        "match": "[QqKk]vevri",
+        "add": [
+          "qvevri"
+        ]
+      },
+      {
+        "match": "[Cc]hacha",
+        "add": [
+          "spirits",
+          "chacha"
+        ]
+      },
+      {
+        "match": "[Bb]randy",
+        "add": [
+          "spirits",
+          "brandy"
+        ]
+      }
+    ],
+    "by_attribute": [
+      {
+        "attribute": "wine_sweetness",
+        "match": "^(?![Ss]emi)[Dd]ry|[Bb]rut",
+        "add": [
+          "dry"
+        ]
+      },
+      {
+        "attribute": "wine_sweetness",
+        "match": "[Ss]emi[- ]?[Dd]ry",
+        "add": [
+          "semi-dry"
+        ]
+      },
+      {
+        "attribute": "wine_sweetness",
+        "match": "[Ss]emi[- ]?[Ss]weet",
+        "add": [
+          "semi-sweet"
+        ]
+      },
+      {
+        "attribute": "wine_sweetness",
+        "match": "^[Ss]weet",
+        "add": [
+          "sweet"
+        ]
+      }
+    ]
+  },
+  "notes": "Shopify store: imported from its public feed (/products.json, 250 products per request; 841 products in 4 requests on 28 Nov). Categories come from the shop's product_type (by_type). Live checks read /products/<handle>.js."
+}

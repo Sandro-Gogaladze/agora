@@ -1,0 +1,28 @@
+{
+  "merchant_id": "montago",
+  "website": "https://montago.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ],
+    "title_strip": "\\s*[-–]\\s*Monta&Go\\s*$"
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://montago.ge/sitemap_index.xml"
+    ],
+    "include": [
+      "^/product/"
+    ],
+    "exclude": []
+  },
+  "category": {
+    "base": [
+      "flowers"
+    ]
+  },
+  "notes": "WooCommerce. Georgian only. Product JSON-LD has no SKU, so ids come from the page URL.",
+  "vocab": "flowers"
+}

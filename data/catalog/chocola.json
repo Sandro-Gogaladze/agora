@@ -1,0 +1,1186 @@
+{
+  "merchant_id": "chocola",
+  "imported_at": "2026-11-28T14:10:53.195Z",
+  "stats": {
+    "discovered": 37,
+    "imported": 37,
+    "skipped": 0,
+    "errors": 0
+  },
+  "products": [
+    {
+      "id": "chocola:CHOCO-D-7",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-7",
+      "url": "https://chocola.ge/products/%E1%83%A9%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90-%E1%83%9A%E1%83%A3%E1%83%99%E1%83%9B%E1%83%90",
+      "title": "ჩოკოლა ლუკმა",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 2,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.chocola.ge/products/b2ff6f07-237c-4821-acd2-c55db7e0c137/8ddc4ab9-753b-40af-a816-3d069b8d07d7.webp"
+      ],
+      "attributes": {},
+      "description": "ჩოკოლას კვადრატული მედიანტი",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:19.310Z",
+        "derived": []
+      }
+    },
+    {
+      "id": "chocola:CHOCO-DUBAI-BEAR-S",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-DUBAI-BEAR-S",
+      "url": "https://chocola.ge/products/%E1%83%93%E1%83%A3%E1%83%91%E1%83%90%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-%E1%83%9E%E1%83%90%E1%83%A2%E1%83%90%E1%83%A0%E1%83%90-%E1%83%93%E1%83%90%E1%83%97%E1%83%95%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%98%E1%83%97",
+      "title": "პატარა დუბაის დათუნია",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 10.7,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.chocola.ge/products/fb200fc8-d6e8-4af3-b4d2-44c904292bc5/d86fae8b-e181-4e98-a46b-e217c454cc45.webp"
+      ],
+      "attributes": {
+        "chocolate": "milk"
+      },
+      "description": "პატარა, დათვის ფორმის რძიანი შოკოლადი ფსტის კრემისა და ხრაშუნა კადაიფის შიგთავსით.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:20.211Z",
+        "derived": [
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:ROSE-D-100",
+      "merchant_id": "chocola",
+      "source_id": "ROSE-D-100",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%91%E1%83%9D%E1%83%9C%E1%83%91%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-100-%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%98",
+      "title": "შავი შოკოლადის ბონბონები",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.chocola.ge/products/481e53e0-215b-4e9a-ad89-5f16b91a2147/2213d201-41fd-4caa-8df3-a837de924fc3.webp"
+      ],
+      "attributes": {
+        "kind": "pralines",
+        "chocolate": "dark",
+        "occasion": "love"
+      },
+      "description": "ბონბონი ვარდის და გულის ფორმით",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:21.273Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-M-100",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-M-100",
+      "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92",
+      "title": "რძიანი შოკოლადის ფილა (100გ)",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.chocola.ge/products/a9b26a28-c261-42bc-890a-cc25b4ee44e9/24b7c6ca-77e2-4e61-97c0-66d4a4ee8b32.webp"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "milk"
+      },
+      "description": "ხელით ტემპერირებული 35% რძიანი შოკოლადის ფილა. 100გ, დაახლოებით 570 კკალ. რბილი, ტკბილი და კრემოვანი გემო.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:22.293Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-DUBAI-200",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-DUBAI-200",
+      "url": "https://chocola.ge/products/%E1%83%93%E1%83%A3%E1%83%91%E1%83%90%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-200%E1%83%92",
+      "title": "დუბაის შოკოლადი 200გ",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 36.95,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.chocola.ge/products/ba5cdf3a-ea30-4d00-96e3b-dc49cfcdf087/9126a069-622a-43bc-b0c9-6701527620a4.webp"
+      ],
+      "attributes": {},
+      "description": "დუბაის შოკოლადი (200გ) – ~ 1 100–1 150 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:23.309Z",
+        "derived": []
+      }
+    },
+    {
+      "id": "chocola:CHOCO-P-220",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-P-220",
+      "url": "https://chocola.ge/products/%E1%83%95%E1%83%90%E1%83%A0%E1%83%93%E1%83%98%E1%83%A1%E1%83%A4%E1%83%94%E1%83%A0%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%92%E1%83%A3%E1%83%9A%E1%83%98",
+      "title": "ვარდისფერი გული",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 40.5,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/be436164-31dc-4fad-8586-e594999ee1f9/2840564d-a364-4181-9650-bf3142096f6e.webp"
+      ],
+      "attributes": {
+        "occasion": "love"
+      },
+      "description": "ვარდისფერი გული from Chocola, a handmade chocolate shop in Kutaisi.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:24.274Z",
+        "derived": [
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-HEART-220",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-HEART-220",
+      "url": "https://chocola.ge/products/%E1%83%92%E1%83%A3%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%98%E1%83%A1-%E1%83%90%E1%83%A1%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%98",
+      "title": "გულის ფორმის შოკოლადი, ასორტის შიგთავსით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 39.5,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/53313723-6d60-4ab7-b91b-683650b6be20/b778ed64-5ab1-409c-85e7-65b4a5810535.webp"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "occasion": "love"
+      },
+      "description": "გულის ფორმის შოკოლადი, ასორტის შიგთავსით",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:25.236Z",
+        "derived": [
+          "kind",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-NOS-60-60",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-NOS-60-60",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-60%E1%83%92-%E1%83%A8%E1%83%90%E1%83%A5%E1%83%A0%E1%83%98%E1%83%A1-%E1%83%93%E1%83%90%E1%83%9B%E1%83%90%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%92%E1%83%90%E1%83%A0%E1%83%94%E1%83%A8%E1%83%94",
+      "title": "შავი შოკოლადის ფილა 60% შაქრის დამატების გარეშე",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 12.5,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/e6df6d36-afab-436a-8f57-d30413e2cf9b/2abd493f-84f0-49cd-bec1-c71bcb60970b.webp"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark"
+      },
+      "description": "ხელით ტემპერირებული 60% შავი შოკოლადის ფილა შაქრის დამატების გარეშე, დამტკბარი მალტიტით. 60 გრამი, დამზადებულია ქუთაისში.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:26.267Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:MEDAL-100",
+      "merchant_id": "chocola",
+      "source_id": "MEDAL-100",
+      "url": "https://chocola.ge/products/%E1%83%9B%E1%83%94%E1%83%93%E1%83%98%E1%83%90%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%9C%E1%83%90%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%20100%E1%83%92",
+      "title": "მედიანტების ნაკრები 100გ",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 15,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/c71cd0fa-1d44-44e0-9dab-9ceb1e8320da/67a6e4e9-ff98-4b1d-a76b-58d7f91003d8.jpg"
+      ],
+      "attributes": {
+        "kind": "gift box"
+      },
+      "description": "მედიანტი (პატარა)",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:27.189Z",
+        "derived": [
+          "kind"
+        ]
+      }
+    },
+    {
+      "id": "chocola:HEART-CHEST-220",
+      "merchant_id": "chocola",
+      "source_id": "HEART-CHEST-220",
+      "url": "https://chocola.ge/products/%E1%83%92%E1%83%A3%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-%E1%83%91%E1%83%9D%E1%83%9C%E1%83%91%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%90%E1%83%A1%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%98%E1%83%92%E1%83%97%E1%83%90%E1%83%95%E1%83%A1%E1%83%98%E1%83%97",
+      "title": "გულის ფორმის შოკოლადი ბონბონების ასორტის შიგთავსით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 39.5,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/37ebcae8-6edb-4a95-b4af-6c1ae99d9be1/c8467123-ece3-4f8a-84ab-cec1f2bb470a.webp"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "flavours": "raspberry",
+        "occasion": "love"
+      },
+      "description": "გულის ფორმის შოკოლადის ყუთი, შიგნით ხელნაკეთი ბონბონების ასორტით და სუბლიმირებული ჟოლოთი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:07:19.737Z",
+        "derived": [
+          "kind",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "chocola:ANGEL-HAIR",
+      "merchant_id": "chocola",
+      "source_id": "ANGEL-HAIR",
+      "url": "https://chocola.ge/products/%E1%83%90%E1%83%9C%E1%83%92%E1%83%94%E1%83%9A%E1%83%9D%E1%83%96%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%A0%E1%83%97%E1%83%94%E1%83%91%E1%83%98-170%E1%83%92",
+      "title": "Angel Hair",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/0b90f454-e71c-4f44-ab55-cd3d093df4fe/d9995c6f-9bc6-46ca-9961-c07f36d29033.webp"
+      ],
+      "attributes": {
+        "chocolate": "white",
+        "flavours": "raspberry"
+      },
+      "description": "თეთრი შოკოლადი ფიშმანიეთი („ანგელოზის თმა“) და სუბლიმირებული ჟოლოთი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:28.237Z",
+        "derived": [
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-DUBAI-BEAR",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-DUBAI-BEAR",
+      "url": "https://chocola.ge/products/%E1%83%93%E1%83%A3%E1%83%91%E1%83%90%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-%E1%83%93%E1%83%90%E1%83%97%E1%83%95%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%98%E1%83%97",
+      "title": "დიდი დუბაის დათუნია",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 42,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/9eddd8be-e7d9-41bf-b9b6-6b28ada3567f/772e16f9-d856-493f-8407-7acdae8f972c.webp"
+      ],
+      "attributes": {
+        "chocolate": "milk"
+      },
+      "description": "დათვის ფორმის რძიანი შოკოლადი ფსტის კრემისა და ხრაშუნა კადაიფის შიგთავსით.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:29.289Z",
+        "derived": [
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-50",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-50",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%99%E1%83%95%E1%83%90%E1%83%93%E1%83%A0%E1%83%90%E1%83%A2%E1%83%98-50",
+      "title": "შავი შოკოლადის კვადრატი 64",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 6.7,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/cea00ce3-f58b-4aed-9d5a-f2d3a73fe062/31cb4496-3fc4-4eaf-8b23-d0cf601f07f9.jpg"
+      ],
+      "attributes": {
+        "chocolate": "dark",
+        "flavours": "raspberry"
+      },
+      "description": "შავი შოკოლადი სლხრაშუნა ჟოლო",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:30.160Z",
+        "derived": [
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-64-60",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-64-60",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-60%E1%83%92",
+      "title": "შავი შოკოლადის ფილა 64%",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 12.5,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/3232b28e-0816-4884-835b-6646b81e0165/d46cded3-0ce7-4fc2-8c6b-73d2dbe8064b.webp"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark"
+      },
+      "description": "ხელით ტემპერირებული 64% შავი საქართველოში დამზადებული შოკოლადის ფილა. 100 გრამი, დაახლოებით 570 კკალ / 100გ. ნამდვილი კაკაოს გემო და მსუბუქი სიმწარე.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:31.185Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-100",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-100",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92",
+      "title": "შავი შოკოლადის ფილა",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/62ce9832-dc59-4a1f-b619-bcfac0117944/b0dab5f1-b5d0-45ee-b7b0-38f7b10a3e6b.webp"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark"
+      },
+      "description": "ხელით ტემპერირებული 64% შავი საქართველოში დამზადებული შოკოლადის ფილა. 100 გრამი, დაახლოებით 570 კკალ / 100გ. ნამდვილი კაკაოს გემო და მსუბუქი სიმწარე.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:32.241Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-64-PISRAS",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-64-PISRAS",
+      "url": "https://chocola.ge/products/%E1%83%96%E1%83%A3%E1%83%A0%E1%83%9B%E1%83%A3%E1%83%AE%E1%83%A2%E1%83%98%E1%83%A1-%E1%83%AA%E1%83%93%E1%83%A3%E1%83%9C%E1%83%94%E1%83%91%E1%83%90-64",
+      "title": "ზურმუხტის ცდუნება 64",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 13.5,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/f2537855-dd7d-4b4b-95a6-5e18163e0b7d/e649eba2-b747-4816-8913-a2a138bbf7de.webp"
+      ],
+      "attributes": {
+        "chocolate": "dark"
+      },
+      "description": "ხელით ტემპერირებული ვეგანური შავი შოკოლადი მაღალი ხარისხის კაკაოს მარცვლებითა და ხრაშუნა კაკაოს ნიბსებით. მდიდარი გემო, ბუნებრივი ტექსტურა და პრემიუმ ხარისხი.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:33.186Z",
+        "derived": [
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-100-ALM",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-100-ALM",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%9C%E1%83%A3%E1%83%A8%E1%83%98%E1%83%97",
+      "title": "შავი შოკოლადის ფილა (100გ) ნუშით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNfYWxtb25kLndlYnA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark",
+        "flavours": "almond"
+      },
+      "description": "შავი შოკოლადის ფილა (100გ) ნუშით – ~ 560 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:34.255Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-100-PIS",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-100-PIS",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%A4%E1%83%A1%E1%83%A2%E1%83%98%E1%83%97",
+      "title": "შავი შოკოლადის ფილა (100გ) ფსტით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 15.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNfcGlzdGFjaGlvLndlYnA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark"
+      },
+      "description": "შავი შოკოლადის ფილა (100გ) ფსტით – ~ 565 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:35.191Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-100-HAZ",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-100-HAZ",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%97%E1%83%AE%E1%83%98%E1%83%9A%E1%83%98%E1%83%97",
+      "title": "შავი შოკოლადის ფილა (100გ) თხილით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNfcGVhbnV0LndlYnA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "შავი შოკოლადის ფილა (100გ) თხილით – ~ 570 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:36.233Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-100-CRA",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-100-CRA",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%99%E1%83%9D%E1%83%AC%E1%83%90%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%98%E1%83%97",
+      "title": "შავი შოკოლადის ფილა (100გ) კოწახურით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNfY3JhbmJlcnJ5LndlYnA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark"
+      },
+      "description": "შავი შოკოლადის ფილა (100გ) კოწახურით – ~ 550 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:37.190Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-100-CSH",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-100-CSH",
+      "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90100%E1%83%92-%E1%83%A5%E1%83%94%E1%83%A8%E1%83%98%E1%83%A3%E1%83%97%E1%83%98",
+      "title": "შავი შოკოლადის ფილა(100გ) ქეშიუთი",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNfY2FzaGV3LndlYnA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "dark"
+      },
+      "description": "შავი შოკოლადის ფილა (100გ) ქეშიუთი – ~ 575 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:38.215Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:MIX-100-SWEET",
+      "merchant_id": "chocola",
+      "source_id": "MIX-100-SWEET",
+      "url": "https://chocola.ge/products/%E1%83%A2%E1%83%99%E1%83%91%E1%83%98%E1%83%9A%E1%83%98-%E1%83%A1%E1%83%98%E1%83%9B%E1%83%A8%E1%83%95%E1%83%98%E1%83%93%E1%83%98%E1%83%A1-%E1%83%9B%E1%83%98%E1%83%A5%E1%83%A1%E1%83%98",
+      "title": "ტკბილი სიმშვიდის მიქსი",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 15.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L3doaXRlLWNob2NvbGF0ZS1taXhlZC53ZWJw"
+      ],
+      "attributes": {
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "ტკბილი სიმშვიდის მიქსი (100გ, შოკოლადი + თხილეული/ჩირი) – ~ 560–580 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:39.380Z",
+        "derived": [
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-W-100-ALM",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-W-100-ALM",
+      "url": "https://chocola.ge/products/%E1%83%97%E1%83%94%E1%83%97%E1%83%A0%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%9C%E1%83%A3%E1%83%A8%E1%83%98%E1%83%97",
+      "title": "თეთრი შოკოლადის ფილა (100გ) ნუშით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnN3aGl0ZV9hbG1vbmQud2VicA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "white",
+        "flavours": "almond"
+      },
+      "description": "თეთრი შოკოლადის ფილა (100გ) ნუშით – ~ 580 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:40.180Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-W-100-CRA",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-W-100-CRA",
+      "url": "https://chocola.ge/products/%E1%83%97%E1%83%94%E1%83%97%E1%83%A0%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%99%E1%83%9D%E1%83%AC%E1%83%90%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%98%E1%83%97",
+      "title": "თეთრი შოკოლადის ფილა (100გ) კოწახურით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnN3aGl0ZV9jcmFuYmVycnkud2VicA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "white"
+      },
+      "description": "თეთრი შოკოლადის ფილა (100გ) კოწახურით – ~ 565 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:41.184Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-W-100-PIS",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-W-100-PIS",
+      "url": "https://chocola.ge/products/%E1%83%97%E1%83%94%E1%83%97%E1%83%A0%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%A4%E1%83%A1%E1%83%A2%E1%83%98%E1%83%97",
+      "title": "თეთრი შოკოლადის ფილა (100გ) ფსტით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 15.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnN3aGl0ZV9waXN0YWNoaW8ud2VicA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "white"
+      },
+      "description": "თეთრი შოკოლადის ფილა (100გ) ფსტით – ~ 585 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T12:07:23.616Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-W-100-HAZ",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-W-100-HAZ",
+      "url": "https://chocola.ge/products/%E1%83%97%E1%83%94%E1%83%97%E1%83%A0%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%97%E1%83%AE%E1%83%98%E1%83%9A%E1%83%98%E1%83%97",
+      "title": "თეთრი შოკოლადის ფილა (100გ) თხილით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnN3aGl0ZV9wZWFudXQud2VicA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "white",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "თეთრი შოკოლადის ფილა (100გ) თხილით – ~ 590 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:42.193Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-W-100-CSH",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-W-100-CSH",
+      "url": "https://chocola.ge/products/%E1%83%97%E1%83%94%E1%83%97%E1%83%A0%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%A5%E1%83%94%E1%83%A8%E1%83%98%E1%83%A3%E1%83%97%E1%83%98",
+      "title": "თეთრი შოკოლადის ფილა (100გ) ქეშიუთი",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnN3aGl0ZV9jYXNoZXcud2VicA"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "white"
+      },
+      "description": "თეთრი შოკოლადის ფილა (100გ) ქეშიუთი – ~ 595 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:43.239Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-M-100-CRA",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-M-100-CRA",
+      "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%99%E1%83%9D%E1%83%AC%E1%83%90%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%98%E1%83%97",
+      "title": "რძიანი შოკოლადის ფილა (100გ) კოწახურით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNtaWxrX2NyYW5iZXJyeS53ZWJw"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "milk"
+      },
+      "description": "რძიანი შოკოლადის ფილა (100გ) კოწახურით – ~ 540 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:44.276Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-M-100-ALM",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-M-100-ALM",
+      "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%9C%E1%83%A3%E1%83%A8%E1%83%98%E1%83%97",
+      "title": "რძიანი შოკოლადის ფილა (100გ) ნუშით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNtaWxrX2FsbW9uZC53ZWJw"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "milk",
+        "flavours": "almond"
+      },
+      "description": "რძიანი შოკოლადის ფილა (100გ) ნუშით – ~ 555 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:45.203Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-M-100-PIS",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-M-100-PIS",
+      "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%A4%E1%83%A1%E1%83%A2%E1%83%98%E1%83%97",
+      "title": "რძიანი შოკოლადის ფილა (100გ) ფსტით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 15.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNtaWxrX3Bpc3RhY2hpby53ZWJw"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "milk"
+      },
+      "description": "რძიანი შოკოლადის ფილა (100გ) ფსტით – ~ 560 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:46.192Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-M-100-HAZ",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-M-100-HAZ",
+      "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%97%E1%83%AE%E1%83%98%E1%83%9A%E1%83%98%E1%83%97",
+      "title": "რძიანი შოკოლადის ფილა (100გ) თხილით",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNtaWxrX3BlYW51dC53ZWJw"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "რძიანი შოკოლადის ფილა (100გ) თხილით – ~ 565 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:47.242Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-M-100-CSH",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-M-100-CSH",
+      "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92-%E1%83%A5%E1%83%94%E1%83%A8%E1%83%98%E1%83%A3%E1%83%97%E1%83%98",
+      "title": "რძიანი შოკოლადის ფილა (100გ) ქეშიუთი",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51L2Nob2NvbGF0ZXZhcmlhdGlvbnNtaWxrX2Nhc2hldy53ZWJw"
+      ],
+      "attributes": {
+        "kind": "bar",
+        "chocolate": "milk"
+      },
+      "description": "რძიანი შოკოლადის ფილა (100გ) ქეშიუთი – ~ 570 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:48.291Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "chocola:MEDAL-200",
+      "merchant_id": "chocola",
+      "source_id": "MEDAL-200",
+      "url": "https://chocola.ge/products/%E1%83%9B%E1%83%94%E1%83%93%E1%83%98%E1%83%90%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%9C%E1%83%90%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%20200%E1%83%92",
+      "title": "მედიანტების ნაკრები 200გ",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 33.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/products/legacy/medallions-100g.webp"
+      ],
+      "attributes": {
+        "kind": "gift box"
+      },
+      "description": "მედალიონების ნაკრები (200გ) – ~ 1040–1100 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:49.192Z",
+        "derived": [
+          "kind"
+        ]
+      }
+    },
+    {
+      "id": "chocola:BONBON-8",
+      "merchant_id": "chocola",
+      "source_id": "BONBON-8",
+      "url": "https://chocola.ge/products/%E1%83%91%E1%83%9D%E1%83%9C%E1%83%91%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-8%E1%83%AA",
+      "title": "ბონბონები 8ც",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 19.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51LzgtYm9uYm9uLndlYnA"
+      ],
+      "attributes": {
+        "kind": "pralines"
+      },
+      "description": "ბონბონები 8 ც – ~ 430–460 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:50.221Z",
+        "derived": [
+          "kind"
+        ]
+      }
+    },
+    {
+      "id": "chocola:BONBON-16",
+      "merchant_id": "chocola",
+      "source_id": "BONBON-16",
+      "url": "https://chocola.ge/products/%E1%83%91%E1%83%9D%E1%83%9C%E1%83%91%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-16%E1%83%AA",
+      "title": "ბონბონები 16ც",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 39.95,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/remote/aHR0cHM6Ly9hc3NldHMuY2hvY29sYS5nZS9tZW51LzE2LWJvbmJvbi53ZWJw"
+      ],
+      "attributes": {
+        "kind": "pralines"
+      },
+      "description": "ბონბონები 16 ც – ~ 860–920 კკალ",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:51.302Z",
+        "derived": [
+          "kind"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-D-CRACKS",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-D-CRACKS",
+      "url": "https://chocola.ge/products/dark-chocolate-cracks",
+      "title": "Dark Chocolate Cracks",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/DarkChocolateCracks.webp"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "დამტვრეული შავი შოკოლადის ფილა თხილეულითა და ჩირით, საჩუქრის ყუთში.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:52.199Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "chocola:CHOCO-M-BOX",
+      "merchant_id": "chocola",
+      "source_id": "CHOCO-M-BOX",
+      "url": "https://chocola.ge/products/milk-chocolate-box",
+      "title": "Milk Chocolate Box",
+      "brand": "Chocola",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.chocola.ge/MilkChocolateBox.webp"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "რძიანი შოკოლადის ნატეხები მთლიანი თხილით, საჩუქრის ყუთში.",
+      "source": {
+        "method": "jsonld+html",
+        "fetched_at": "2026-11-28T14:10:53.191Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    }
+  ]
+}

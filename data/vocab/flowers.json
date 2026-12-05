@@ -1,0 +1,483 @@
+{
+  "about": "Flower and gift vocabulary in English and Georgian. Used at import to tag products from the shop's own title and description (flowers, colours, arrangement, includes, occasion, stems), and by search to match a word in any language. Patterns are case-insensitive regular expressions; Georgian patterns are word stems, so every ending matches (ვარდი, ვარდები, ვარდის…). Query words from required_groups (a named flower) must match: \"tulips box\" means tulips, not any box.",
+  "groups": {
+    "flowers": [
+      {
+        "key": "rose",
+        "patterns": [
+          "\\broses?\\b",
+          "ვარდ(?!ისფერ)"
+        ]
+      },
+      {
+        "key": "spray rose",
+        "patterns": [
+          "\\bspray roses?\\b",
+          "ბუჩქ\\S*\\s+ვარდ"
+        ]
+      },
+      {
+        "key": "tulip",
+        "patterns": [
+          "\\btulips?\\b",
+          "ტიტ(?:ა|ებ|ის|ით|ას|ო)"
+        ]
+      },
+      {
+        "key": "peony",
+        "patterns": [
+          "\\bpeon(?:y|ies)\\b(?![- ]?(?:shaped|like|style))",
+          "პიონ(?!ისებ)",
+          "პეონ(?!ისებ)"
+        ]
+      },
+      {
+        "key": "hydrangea",
+        "patterns": [
+          "\\bhydrangeas?\\b",
+          "ჰორტენზი"
+        ]
+      },
+      {
+        "key": "chrysanthemum",
+        "patterns": [
+          "\\bchrysanthemums?\\b",
+          "ქრიზანთემ",
+          "ქრიზანტემ"
+        ]
+      },
+      {
+        "key": "lily",
+        "patterns": [
+          "\\blil(?:y|ies)\\b",
+          "ლილი(?:ა|ებ|ის|ით|ო)"
+        ]
+      },
+      {
+        "key": "orchid",
+        "patterns": [
+          "\\borchids?\\b",
+          "ორქიდე"
+        ]
+      },
+      {
+        "key": "gerbera",
+        "patterns": [
+          "\\bgerberas?\\b",
+          "გერბერ"
+        ]
+      },
+      {
+        "key": "eustoma",
+        "patterns": [
+          "\\b(?:eustomas?|lisianthus)\\b",
+          "ეუსტომ",
+          "ლიზიანთ"
+        ]
+      },
+      {
+        "key": "alstroemeria",
+        "patterns": [
+          "\\balstroemerias?\\b",
+          "ალსტრომერი"
+        ]
+      },
+      {
+        "key": "gypsophila",
+        "patterns": [
+          "\\bgypsophila\\b",
+          "გიფსოფილ",
+          "გიპსოფილ"
+        ]
+      },
+      {
+        "key": "chamomile",
+        "patterns": [
+          "\\b(?:chamomiles?|daisy|daisies)\\b",
+          "გვირილ",
+          "რომაშკ"
+        ]
+      },
+      {
+        "key": "carnation",
+        "patterns": [
+          "\\bcarnations?\\b",
+          "მიხაკ"
+        ]
+      },
+      {
+        "key": "sunflower",
+        "patterns": [
+          "\\bsunflowers?\\b",
+          "მზესუმზირ"
+        ]
+      },
+      {
+        "key": "lavender",
+        "patterns": [
+          "\\blavender\\b",
+          "ლავანდ"
+        ]
+      },
+      {
+        "key": "lilac",
+        "patterns": [
+          "\\blilacs?\\b(?! colou?r)",
+          "იასამ(?:ან|ნ(?!ისფერ))"
+        ]
+      },
+      {
+        "key": "protea",
+        "patterns": [
+          "\\bproteas?\\b",
+          "პროტეა"
+        ]
+      },
+      {
+        "key": "anthurium",
+        "patterns": [
+          "\\banthuriums?\\b",
+          "ანთურიუმ"
+        ]
+      },
+      {
+        "key": "freesia",
+        "patterns": [
+          "\\bfreesias?\\b",
+          "ფრეზი"
+        ]
+      },
+      {
+        "key": "ranunculus",
+        "patterns": [
+          "\\branunculus\\b",
+          "რანუნკულ"
+        ]
+      },
+      {
+        "key": "mimosa",
+        "patterns": [
+          "\\bmimosas?\\b",
+          "მიმოზ"
+        ]
+      },
+      {
+        "key": "calla",
+        "patterns": [
+          "\\bcallas?\\b"
+        ]
+      },
+      {
+        "key": "dried flowers",
+        "patterns": [
+          "\\bdried flowers?\\b",
+          "ხმელი? ყვავილ"
+        ]
+      }
+    ],
+    "colours": [
+      {
+        "key": "red",
+        "patterns": [
+          "\\bred\\b",
+          "წითელ"
+        ]
+      },
+      {
+        "key": "white",
+        "patterns": [
+          "\\bwhite\\b",
+          "თეთრ"
+        ]
+      },
+      {
+        "key": "pink",
+        "patterns": [
+          "\\bpink\\b",
+          "ვარდისფერ"
+        ]
+      },
+      {
+        "key": "yellow",
+        "patterns": [
+          "\\byellow\\b",
+          "ყვითელ"
+        ]
+      },
+      {
+        "key": "orange",
+        "patterns": [
+          "\\borange\\b",
+          "ნარინჯისფერ",
+          "ფორთოხლისფერ"
+        ]
+      },
+      {
+        "key": "purple",
+        "patterns": [
+          "\\b(?:purple|violet)\\b",
+          "იისფერ"
+        ]
+      },
+      {
+        "key": "lilac",
+        "patterns": [
+          "\\blilac colou?r",
+          "იასამნისფერ",
+          "ლილისფერ"
+        ]
+      },
+      {
+        "key": "blue",
+        "patterns": [
+          "\\bblue\\b",
+          "ცისფერ",
+          "ლურჯ"
+        ]
+      },
+      {
+        "key": "peach",
+        "patterns": [
+          "\\bpeach\\b",
+          "ატმისფერ"
+        ]
+      },
+      {
+        "key": "cream",
+        "patterns": [
+          "\\b(?:cream|ivory)\\b",
+          "კრემისფერ"
+        ]
+      },
+      {
+        "key": "burgundy",
+        "patterns": [
+          "\\bburgundy\\b",
+          "ბორდო",
+          "შინდისფერ"
+        ]
+      },
+      {
+        "key": "green",
+        "patterns": [
+          "\\bgreen\\b",
+          "(?<!გა)მწვანე"
+        ]
+      },
+      {
+        "key": "mixed colours",
+        "patterns": [
+          "\\b(?:colou?rful|multicolou?r(?:ed)?|mixed)\\b",
+          "ფერად",
+          "ჭრელ"
+        ]
+      }
+    ],
+    "arrangement": [
+      {
+        "key": "bouquet",
+        "patterns": [
+          "\\bbouquets?\\b",
+          "თაიგულ",
+          "ბუკეტ"
+        ]
+      },
+      {
+        "key": "box",
+        "patterns": [
+          "\\b(?:box|boxes|boxed|hatbox)\\b",
+          "ყუთ"
+        ]
+      },
+      {
+        "key": "basket",
+        "patterns": [
+          "\\bbaskets?\\b",
+          "კალათ"
+        ]
+      },
+      {
+        "key": "vase",
+        "patterns": [
+          "\\bvases?\\b",
+          "ლარნაკ"
+        ]
+      },
+      {
+        "key": "wreath",
+        "patterns": [
+          "\\bwreaths?\\b",
+          "გვირგვინ"
+        ]
+      },
+      {
+        "key": "potted plant",
+        "patterns": [
+          "\\b(?:potted|in a pot)\\b",
+          "ქოთან"
+        ]
+      }
+    ],
+    "includes": [
+      {
+        "key": "chocolate",
+        "patterns": [
+          "\\bchocolates?\\b",
+          "შოკოლად",
+          "\\bferrero\\b",
+          "\\braffaello\\b",
+          "რაფაელო"
+        ]
+      },
+      {
+        "key": "strawberries",
+        "patterns": [
+          "\\bstrawberr(?:y|ies)\\b",
+          "მარწყვ"
+        ]
+      },
+      {
+        "key": "balloon",
+        "patterns": [
+          "\\bballoons?\\b",
+          "ბუშტ"
+        ]
+      },
+      {
+        "key": "teddy bear",
+        "patterns": [
+          "\\bteddy\\b",
+          "\\bbears?\\b",
+          "დათუნი",
+          "დათვ"
+        ]
+      },
+      {
+        "key": "card",
+        "patterns": [
+          "\\b(?:greeting )?cards?\\b",
+          "ბარათ"
+        ]
+      },
+      {
+        "key": "sweets",
+        "patterns": [
+          "\\b(?:candy|candies|sweets|macarons?)\\b",
+          "კანფეტ",
+          "ტკბილეულ",
+          "მაკარონ"
+        ]
+      },
+      {
+        "key": "champagne or wine",
+        "patterns": [
+          "\\b(?:champagne|prosecco|moet|wine)\\b",
+          "შამპანურ",
+          "ღვინ"
+        ]
+      },
+      {
+        "key": "toy",
+        "patterns": [
+          "\\b(?:toys?|plush)\\b",
+          "სათამაშო"
+        ]
+      }
+    ],
+    "occasion": [
+      {
+        "key": "birthday",
+        "patterns": [
+          "\\bbirthday\\b",
+          "დაბადების დღ"
+        ]
+      },
+      {
+        "key": "love",
+        "patterns": [
+          "\\b(?:love|valentine|romantic)\\b",
+          "სიყვარულ",
+          "ვალენტინ",
+          "რომანტიკ"
+        ]
+      },
+      {
+        "key": "wedding",
+        "patterns": [
+          "\\b(?:wedding|bridal|bride)\\b",
+          "საქორწილ",
+          "საპატარძლ",
+          "ქორწილ"
+        ]
+      },
+      {
+        "key": "funeral",
+        "patterns": [
+          "\\b(?:funeral|sympathy|condolences?|memorial)\\b",
+          "სამგლოვიარ",
+          "გლოვ"
+        ]
+      },
+      {
+        "key": "new year",
+        "patterns": [
+          "\\b(?:new year|christmas|xmas)\\b",
+          "საახალწლ",
+          "ახალი წლ",
+          "შობა"
+        ]
+      },
+      {
+        "key": "mother's day",
+        "patterns": [
+          "\\bmother'?s day\\b",
+          "დედის დღ"
+        ]
+      },
+      {
+        "key": "women's day",
+        "patterns": [
+          "\\b(?:women'?s day|8 march|march 8)\\b",
+          "8 მარტ"
+        ]
+      },
+      {
+        "key": "newborn",
+        "patterns": [
+          "\\b(?:newborn|new baby)\\b",
+          "ახალშობილ"
+        ]
+      },
+      {
+        "key": "apology",
+        "patterns": [
+          "\\b(?:sorry|apology)\\b",
+          "ბოდიშ"
+        ]
+      },
+      {
+        "key": "anniversary",
+        "patterns": [
+          "\\banniversary\\b",
+          "იუბილე",
+          "წლისთავ"
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "attribute": "stems",
+    "group": "flowers",
+    "units": [
+      "pcs",
+      "pieces",
+      "stems",
+      "ც",
+      "ცალი",
+      "шт"
+    ]
+  },
+  "required_groups": [
+    "flowers"
+  ]
+}

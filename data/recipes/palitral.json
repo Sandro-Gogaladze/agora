@@ -1,0 +1,236 @@
+{
+  "merchant_id": "palitral",
+  "website": "https://palitral.ge",
+  "currency_default": "GEL",
+  "discovery": {
+    "ids": {
+      "url_template": "https://palitral.ge/product/{id}",
+      "from": 6600,
+      "to": 1
+    },
+    "include": [
+      "^/product/\\d+"
+    ],
+    "exclude": []
+  },
+  "page": {
+    "title": "<div class=\"product-title\"[^>]*><h1[^>]*>([\\s\\S]*?)</h1>",
+    "price": "<div class=\"final-price\"[^>]*><div class=\"price\"[^>]*><p[^>]*>\\s*([\\d.,]+)\\s*₾",
+    "regular_price": "<p class=\"original-price\"[^>]*>\\s*([\\d.,]+)\\s*₾",
+    "out_of_stock": "<p class=\"in-stock\"[^>]*>\\s*არ არის მარაგში",
+    "in_stock": "<p class=\"in-stock\"[^>]*>\\s*მარაგშია",
+    "sku": "palitral\\.ge/product/(\\d+)",
+    "description": "<p class=\"description\"[^>]*>([\\s\\S]*?)</p>",
+    "attributes": {
+      "author": "<p class=\"bold-texts\"[^>]*>ავტორი:</p>([\\s\\S]*?)</div>",
+      "genre": "<p class=\"bold-texts\"[^>]*>ჟანრი:</p>([\\s\\S]*?)</div>",
+      "age": "<p class=\"bold-texts\"[^>]*>ასაკი:</p>([\\s\\S]*?)</div>",
+      "series": "<p class=\"bold-texts\"[^>]*>სერია:</p>([\\s\\S]*?)</div>",
+      "isbn": "<p class=\"bold-texts\"[^>]*>ISBN:</p>([\\s\\S]*?)</div>",
+      "language": "<p class=\"bold-texts\"[^>]*>წიგნის ენა:</p>([\\s\\S]*?)</div>",
+      "cover": "<p class=\"bold-texts\"[^>]*>ყდის ტიპი:</p>([\\s\\S]*?)</div>",
+      "pages": "<p class=\"bold-texts\"[^>]*>გვერდები:</p>([\\s\\S]*?)</div>",
+      "format": "<p class=\"bold-texts\"[^>]*>წიგნის ფორმატი:</p>([\\s\\S]*?)</div>",
+      "year": "<p class=\"bold-texts\"[^>]*>გამოშვების წელი:</p>([\\s\\S]*?)</div>",
+      "translator": "<p class=\"bold-texts\"[^>]*>თარგმანი:</p>([\\s\\S]*?)</div>"
+    }
+  },
+  "category": {
+    "by_attribute": [
+      {
+        "attribute": "isbn",
+        "match": "^97[89]",
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "attribute": "language",
+        "match": "^ქართული",
+        "add": [
+          "georgian"
+        ]
+      },
+      {
+        "attribute": "language",
+        "match": "^ინგლისური",
+        "add": [
+          "english"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^მაგარი",
+        "add": [
+          "hardcover"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^რბილი",
+        "add": [
+          "paperback"
+        ]
+      },
+      {
+        "attribute": "age",
+        "match": "^(?:[0-9]|1[0-2])-(?:[0-9]|1[0-2]) წლ",
+        "add": [
+          "children"
+        ]
+      },
+      {
+        "attribute": "age",
+        "match": "^1[3-8]-",
+        "add": [
+          "teen"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "მხატვრული",
+        "add": [
+          "fiction"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "საბავშვო|აქტივობ|ზღაპ",
+        "add": [
+          "children"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "კლასიკა",
+        "add": [
+          "classics"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "ბიზნეს",
+        "add": [
+          "business"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "ფსიქოლოგ",
+        "add": [
+          "psychology"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "ისტორი",
+        "add": [
+          "history"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "პოეზი|ლექს",
+        "add": [
+          "poetry"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "დეტექტივ|თრილერ",
+        "add": [
+          "detective"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "ფენტეზი|ფანტასტ",
+        "add": [
+          "fantasy"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "ბიოგრაფ|მემუარ",
+        "add": [
+          "biography"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "კულინარ",
+        "add": [
+          "cooking"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "კომიქს",
+        "add": [
+          "comics"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "მეცნიერ",
+        "add": [
+          "science"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "ფილოსოფ",
+        "add": [
+          "philosophy"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "უცხო ენ",
+        "add": [
+          "english language"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "დღიური|კალენდარ|ბლოკნოტ",
+        "add": [
+          "stationery"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "აქსესუარ",
+        "add": [
+          "accessories"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "თამაშ",
+        "add": [
+          "games"
+        ]
+      },
+      {
+        "attribute": "genre",
+        "match": "პაზლ|ფაზლ",
+        "add": [
+          "puzzles"
+        ]
+      }
+    ],
+    "fallback": [
+      "other"
+    ],
+    "by_title": [
+      {
+        "match": "პაზლ|ფაზლ|[Pp]uzzle",
+        "add": [
+          "puzzles"
+        ]
+      }
+    ]
+  },
+  "notes": "Nuxt app: product pages are rendered on the server (price, stock text, details blocks), but listings, related items and the sitemap don't list products (the list loads from the shop's app API, which we don't use). So the recipe walks product numbers newest first (/product/<id> works without the slug); a number with no product shows a blank 'palitraL' page and is skipped. Stock is the text of <p class=\"in-stock\">: მარაგშია = in stock, არ არის მარაგში = out of stock. Items without a price (coming soon) are skipped."
+}

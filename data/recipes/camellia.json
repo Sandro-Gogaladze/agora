@@ -1,0 +1,30 @@
+{
+  "merchant_id": "camellia",
+  "website": "https://camellia.ge",
+  "fields": {
+    "title": [
+      "jsonld.name",
+      "og:title"
+    ]
+  },
+  "currency_default": "GEL",
+  "discovery": {
+    "sitemaps": [
+      "https://camellia.ge/sitemap_index.xml"
+    ],
+    "include": [
+      "^/en/product/"
+    ],
+    "exclude": []
+  },
+  "category": {
+    "base": [
+      "flowers"
+    ]
+  },
+  "notes": "WooCommerce with /en/ copies of every product; the recipe reads English. /tag/ and /size/ pages are not products. Only \"Dimensions\" (the bouquet height) is kept; \"Size\" is the option picker text.",
+  "vocab": "flowers",
+  "attributes": {
+    "Dimensions": "height"
+  }
+}

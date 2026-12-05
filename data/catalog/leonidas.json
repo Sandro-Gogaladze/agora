@@ -1,0 +1,2464 @@
+{
+  "merchant_id": "leonidas",
+  "imported_at": "2026-11-28T14:10:17.796Z",
+  "stats": {
+    "discovered": 1,
+    "imported": 70,
+    "skipped": 0,
+    "errors": 0
+  },
+  "products": [
+    {
+      "id": "leonidas:16154188382577",
+      "merchant_id": "leonidas",
+      "source_id": "16154188382577",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-ნაკრები",
+      "title": "საახალწლო ნაკრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_1.webp?v=1794767040",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/2_1_5431f59d-8a71-4803-b3cd-58a013855588.webp?v=1794767040"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit, liqueur",
+        "occasion": "new year"
+      },
+      "description": "საახალწლო შერეული შოკოლადის ნაკრები აერთიანებს რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვან გემოებს - კლასიკური პრალინეებიდან ხილის არომატებამდე. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ფორთოხლის, ალუბლისა და დრაკონის ხილის კრემები. 🍒 ლიქიორი",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16133408981361",
+      "merchant_id": "leonidas",
+      "source_id": "16133408981361",
+      "url": "https://www.belgianchocolate.ge/products/საშობაო-კალენდარი",
+      "title": "საშობაო კალენდარი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 185,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/k2_1.webp?v=1794167792",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/k1_1.webp?v=1794166582"
+      ],
+      "attributes": {
+        "kind": "pralines, advent calendar",
+        "chocolate": "milk, dark",
+        "occasion": "new year"
+      },
+      "description": "Leonidas-ის საშობაო კალენდარი 🎄🍫 24 დღე, 24 შოკოლადის სიურპრიზი! გაიხადეთ შობის მოლოდინი კიდევ უფრო სასიამოვნო Leonidas-ის Advent კალენდართა-თან ერთად! აღმოაჩინეთ ახალი შოკოლადის სიურპრიზი ყოველდღე და ისიამოვნეთ ნამდვილი ბელგიური შოკოლადის დაუვიწყარი გემოებით. ყოველი დღე პატარა დღესასწაულია, ყოველი შოკოლადი კი — განსაკუთრებული სიამოვნება. კალენდარი აერთიანებს Leonidas-ის კოლექციიდან შერჩეულ 24 განსხვავებულ პრალინეს - თეთრი, რძიანი და შავი შოკოლადის მრავალფეროვანი გემოებით. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16146227855729",
+      "merchant_id": "leonidas",
+      "source_id": "16146227855729",
+      "url": "https://www.belgianchocolate.ge/products/ნაძვის-ხის-ბურთი",
+      "title": "ნაძვის ხის ბურთი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 145,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1nadzwbe_1.webp?v=1794583226",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/nadzvweb2_1.webp?v=1794583226"
+      ],
+      "attributes": {
+        "kind": "pralines",
+        "chocolate": "milk, dark",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო ნაძვის ხის ბურთი – Christmas Ball Leonidas-ის საახალწლო ნაძვის ხის ბურთი აერთიანებს სპეციალურად საშობაო კოლექციისთვის შექმნილ 24 უგემრიელეს ბელგიურ პრალინეს. სადღესასწაულო შეფუთვაში წარმოდგენილია რძიანი და შავი შოკოლადის მრავალფეროვანი გემოები. 🍫 რძიანი შოკოლადის პრალინეები – შუშხუნა პრალინე, პრალინე ხრაშუნა ბისკვიტის ნატეხებით და პრალინე ნაზი ვანილის კრემით. 🍫 შავი შოკოლადის პრალინეები – კლასიკური შავი შოკოლადის პრალინე და პრალინე წაბლის კრემის დახვეწილი შიგთავსით. 🎁 იდეალური საახალწლო საჩუქარი – ელეგანტური ნაძვის ხის ბურთის ფორმის შეფუთვა და განსაკუთრებული ბელგიური შოკოლადი ა",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16146242896241",
+      "merchant_id": "leonidas",
+      "source_id": "16146242896241",
+      "url": "https://www.belgianchocolate.ge/products/🎄-საახალწლო-მეტალის-ბოქსი",
+      "title": "🎄 საახალწლო მეტალის ბოქსი - Noël Collection",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 125,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/cil2veb_1.webp?v=1794583828",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/veb_1_6d78c54e-2376-430e-9af6-f0f7136e22cc.webp?v=1794583828"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო მეტალის ბოქსი - Noël Collection. Leonidas-ის საახალწლო ნაძვის ხის ბურთი აერთიანებს სპეციალურად საშობაო კოლექციისთვის შექმნილ 24 უგემრიელეს ბელგიურ პრალინეს. სადღესასწაულო შეფუთვაში წარმოდგენილია რძიანი და შავი შოკოლადის მრავალფეროვანი გემოები. 🍫 რძიანი შოკოლადის პრალინეები – შუშხუნა პრალინე, პრალინე ხრაშუნა ბისკვიტის ნატეხებით და პრალინე ნაზი ვანილის კრემით. 🍫 შავი შოკოლადის პრალინეები – კლასიკური შავი შოკოლადის პრალინე და პრალინე წაბლის კრემის დახვეწილი შიგთავსით. 🎁 იდეალური საახალწლო საჩუქარი – ელეგანტური ნაძვის ხის ბურთის ფორმის შეფუთვა და განსაკუთრებული ბელგიური შოკოლადი ამ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16150257074545",
+      "merchant_id": "leonidas",
+      "source_id": "16150257074545",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-მეტალის-ბოქსი-noel-treasure",
+      "title": "საახალწლო მეტალის ბოქსი - Noël Treasure",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 305,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/2_1.webp?v=1794652462",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_1f71f8f9-f49b-4507-9554-2f364675d81c.webp?v=1794652462"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო მეტალის ბოქსი - Noël Treasure Leonidas-ის საახალწლო ნაძვის ხის ბურთი აერთიანებს სპეციალურად საშობაო კოლექციისთვის შექმნილ 48 უგემრიელეს ბელგიურ პრალინეს. სადღესასწაულო შეფუთვაში წარმოდგენილია რძიანი და შავი შოკოლადის მრავალფეროვანი გემოები. 🍫 რძიანი შოკოლადის პრალინეები – შუშხუნა პრალინე, პრალინე ხრაშუნა ბისკვიტის ნატეხებით და პრალინე ნაზი ვანილის კრემით. 🍫 შავი შოკოლადის პრალინეები – კლასიკური შავი შოკოლადის პრალინე და პრალინე წაბლის კრემის დახვეწილი შიგთავსით. 🎁 იდეალური საახალწლო საჩუქარი – ელეგანტური ნაძვის ხის ბურთის ფორმის შეფუთვა და განსაკუთრებული ბელგიური შოკოლადი ამ ნა",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16145807606129",
+      "merchant_id": "leonidas",
+      "source_id": "16145807606129",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-ნაძვის-ხე-შავი-შოკოლადი",
+      "title": "საახალწლო ნაძვის ხე - შავი შოკოლადი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 70,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_95ceeb63-5703-42b7-8458-94b68e756e2e.webp?v=1794571941"
+      ],
+      "attributes": {
+        "kind": "gift box, figure",
+        "chocolate": "milk, dark",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო ნაძის ხე - რძიანი შოკოლადი Leonidas-ის საახალწლო ფიგურები დამზადებულია ნაზი ბელგიური შავი შოკოლადისგან და იდეალურად ერგება სადღესასწაულო განწყობას. შეფუთვაში წარმოდგენილია 1 შოკოლადის ფიგურა, რომლებიც შობას კიდევ უფრო ტკბილსა და ჯადოსნურს გახდის. 🎁 იდეალური პატარა საჩუქარი – შესანიშნავი არჩევანია ბავშვებისა და შოკოლადის მოყვარულებისთვის, საახალწლო სასაჩუქრე ნაკრების შესავსებად ან უბრალოდ ტკბილი სადღესასწაულო განწყობის შესაქმნელად. წონა: 100 გრ.",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16145724965233",
+      "merchant_id": "leonidas",
+      "source_id": "16145724965233",
+      "url": "https://www.belgianchocolate.ge/products/საახაწლო-ნაძვის-ხე-რძიანი-შოკოლადი",
+      "title": "საახალწლო ნაძვის ხე - რძიანი შოკოლადი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 70,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_ef315545-2c24-4906-9052-39646851f285.webp?v=1794569766"
+      ],
+      "attributes": {
+        "kind": "gift box, figure",
+        "chocolate": "milk",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო ნაძის ხე - რძიანი შოკოლადი Leonidas-ის საახალწლო ფიგურები დამზადებულია ნაზი ბელგიური რძიანი შოკოლადისგან და იდეალურად ერგება სადღესასწაულო განწყობას. შეფუთვაში წარმოდგენილია 1 შოკოლადის ფიგურა, რომლებიც შობას კიდევ უფრო ტკბილსა და ჯადოსნურს გახდის. 🎁 იდეალური პატარა საჩუქარი – შესანიშნავი არჩევანია ბავშვებისა და შოკოლადის მოყვარულებისთვის, საახალწლო სასაჩუქრე ნაკრების შესავსებად ან უბრალოდ ტკბილი სადღესასწაულო განწყობის შესაქმნელად. წონა: 100 გრ.",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16145689903473",
+      "merchant_id": "leonidas",
+      "source_id": "16145689903473",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-ირემი-შავი-შოკოლადი",
+      "title": "საახალწლო ირემი - შავი შოკოლადი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/iremi-darkweb_1.webp?v=1794569030"
+      ],
+      "attributes": {
+        "kind": "gift box, figure",
+        "chocolate": "dark",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო ირემი - შავი შოკოლადი Leonidas-ის საახალწლოფიგურები დამზადებულია ნაზი ბელგიური შავი შოკოლადისგან და იდეალურად ერგება სადღესასწაულო განწყობას. შეფუთვაში წარმოდგენილია 1 შოკოლადის ფიგურა, რომლებიც შობას კიდევ უფრო ტკბილსა და ჯადოსნურს გახდის. 🎁 იდეალური პატარა საჩუქარი – შესანიშნავი არჩევანია ბავშვებისა და შოკოლადის მოყვარულებისთვის, საახალწლო სასაჩუქრე ნაკრების შესავსებად ან უბრალოდ ტკბილი სადღესასწაულო განწყობის შესაქმნელად. წონა: 50 გრ .",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16145228169585",
+      "merchant_id": "leonidas",
+      "source_id": "16145228169585",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-ირემი-რძიანი-შოკოლადი",
+      "title": "საახალწლო ირემი - რძიანი შოკოლადი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1.png?v=1794563070"
+      ],
+      "attributes": {
+        "kind": "gift box, figure",
+        "chocolate": "milk",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო ირემი - რძიანი შოკოლადი Leonidas-ის საახალწლო მინი ფიგურები დამზადებულია ნაზი ბელგიური რძიანი შოკოლადისგან და იდეალურად ერგება სადღესასწაულო განწყობას. შეფუთვაში წარმოდგენილია 1 შოკოლადის ფიგურა, რომლებიც შობას კიდევ უფრო ტკბილსა და ჯადოსნურს გახდის. 🎁 იდეალური პატარა საჩუქარი – შესანიშნავი არჩევანია ბავშვებისა და შოკოლადის მოყვარულებისთვის, საახალწლო სასაჩუქრე ნაკრების შესავსებად ან უბრალოდ ტკბილი სადღესასწაულო განწყობის შესაქმნელად. წონა: 50 გრ.",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16145186390385",
+      "merchant_id": "leonidas",
+      "source_id": "16145186390385",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-ფიგურები",
+      "title": "საახალწლო ფიგურები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_324ac22b-9a79-4b0a-8563-fd487dce4574.webp?v=1794561284"
+      ],
+      "attributes": {
+        "kind": "gift box, figure",
+        "chocolate": "milk",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო მინი ფიგურები – Christmas Mini Figures Leonidas-ის საახალწლო მინი ფიგურები დამზადებულია ნაზი ბელგიური რძიანი შოკოლადისგან და იდეალურად ერგება სადღესასწაულო განწყობას. შეფუთვაში წარმოდგენილია 1 შოკოლადის ფიგურა, რომლებიც შობას კიდევ უფრო ტკბილსა და ჯადოსნურს გახდის. 🎁 იდეალური პატარა საჩუქარი – შესანიშნავი არჩევანია ბავშვებისა და შოკოლადის მოყვარულებისთვის, საახალწლო სასაჩუქრე ნაკრების შესავსებად ან უბრალოდ ტკბილი სადღესასწაულო განწყობის შესაქმნელად. წონა: 25 გ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16145067147633",
+      "merchant_id": "leonidas",
+      "source_id": "16145067147633",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-მინი-ბოქსი-noel-mini",
+      "title": "საახალწლო მინი ბოქსი - Noël Mini",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 42,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_6ed575f0-ff22-47ce-9ab0-86731b7a5a57.webp?v=1794559766"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark",
+        "occasion": "new year"
+      },
+      "description": "🎄 საახალწლო მინი ბოქსი – Noël Mini Noël Mini აერთიანებს სპეციალურად საახალწლო კოლექციისთვის შექმნილ 10 უგემრიელეს პრალინეს. რძიანი და შავი ბელგიური შოკოლადის მრავალფეროვანი გემოები იდეალურია სადღესასწაულო განწყობის შესაქმნელად. 🍫 რძიანი შოკოლადის პრალინეები – შუშხუნა პრალინე, პრალინე ხრაშუნა ბისკვიტის ნატეხებით და პრალინე ნაზი ვანილის კრემით. 🍫 შავი შოკოლადის პრალინეები – კლასიკური შავი შოკოლადის პრალინე და პრალინე წაბლის კრემის დახვეწილი შიგთავსით. 🎁 იდეალური საახალწლო საჩუქარი – სადღესასწაულო შეფუთვა და განსაკუთრებული გემოები Noël Mini-ს შესანიშნავ არჩევანად აქცევს როგორც საჩუქრად, ისე ს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16144969662833",
+      "merchant_id": "leonidas",
+      "source_id": "16144969662833",
+      "url": "https://www.belgianchocolate.ge/products/საახალწლო-მინი-ბოქსი-saint-nicolas",
+      "title": "საახალწლო მინი ბოქსი - Saint Nicolas",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 36,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/w5_1.webp?v=1794558432"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit",
+        "occasion": "new year"
+      },
+      "description": "საახალწლო მინი ბოქსი - Saint Nicolas საახალწლო კოლექციის ეს ნაკრები აერთიანებს რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვან გემოებს - კლასიკური პრალინეებიდან ხილის არომატებამდე. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ფორთოხლის, ალუბლისა და დრ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16133439947121",
+      "merchant_id": "leonidas",
+      "source_id": "16133439947121",
+      "url": "https://www.belgianchocolate.ge/products/რძიანი-შოკოლადის-ლოლიპოპი-სანტა-კლაუსი",
+      "title": "რძიანი შოკოლადის ლოლიპოპი - სანტა კლაუსი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_f1598f1d-ad59-49fa-8fa3-74a7f80f71c1.webp?v=1794167401"
+      ],
+      "attributes": {
+        "kind": "gift box, figure",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit",
+        "occasion": "birthday"
+      },
+      "description": "რძიანი შოკოლადის დათუნია ლოლიპოპი - 30 გრ. 🍭🐻 Leonidas-ის საყვარელი სანტა კლაუსის ფორმის ლოლიპოპი, დამზადებული ნამდვილი ბელგიური რძიანი შოკოლადით - ნაზი, რძიანი შოკოლადის გემო მხიარულ და ორიგინალურ ფორმაში. დათუნიას ფერადი და სახალისო დიზაინი მას განსაკუთრებით მიმზიდველ საჩუქრად აქცევს ბავშვებისთვის იდეალურია დაბადების დღისთვის, პატარა სიურპრიზისთვის ან სასაჩუქრე ნაკრების გასაფორმებლად. 🎁✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. მახასიათებლები: 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16028392915313",
+      "merchant_id": "leonidas",
+      "source_id": "16028392915313",
+      "url": "https://www.belgianchocolate.ge/products/შავი-შოკოლადის-სპრედი",
+      "title": "შავი შოკოლადის კარაქი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 48,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_7f498c38-86d8-482e-9328-cb1780d71c97.webp?v=1790526793"
+      ],
+      "attributes": {
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "შავი შოკოლადის კარაქი - 300 გრ. Leonidas-ის ხარისხი ახლა ნაზი და კრემოვანი შავი შოკოლადის კარაქის სახით. 🍫 დამზადებულია კაკაოს კარაქით და პალმის ზეთის გარეშე , გამორჩეული შავი შოკოლადის ინტენსიური გემოთი და აბრეშუმისებრი ტექსტურით. იდეალურია საუზმისთვის, შუადღის ტკბილი პაუზისთვის ან უბრალოდ მაშინ, როცა ნამდვილი შოკოლადი მოგინდებათ. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილს) 🚫🌾 არ შეიცავს გლუტენს 🚫🥚 არ შეიცავს კვერცხს 🚫🧪 არ შეიცავს სულფიტებს 🚫🌱 არ შეიცავს სეზამს 🥕🌿 ვეგეტარიანული პროდუქტი",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16028398584177",
+      "merchant_id": "leonidas",
+      "source_id": "16028398584177",
+      "url": "https://www.belgianchocolate.ge/products/თხილის-სპრედი",
+      "title": "რძიანი შოკოლადის კარაქი თხილით",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 48,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_b3e837e3-fca3-4a8f-a507-3472102e291e.webp?v=1790526921"
+      ],
+      "attributes": {
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "რძიანი შოკოლადის კარაქი თხილით (30% თხილის შემცველობა) - 300 გრ. Leonidas-ის გამორჩეული ხარისხი ნაზ და კრემოვან შოკოლადის კარაქში. 🌰🍫 შოკოლადის კარაქი შეიცავს 30% თხილს, დამზადებულია კაკაოს კარაქით და პალმის ზეთის გარეშე . გამოირჩევა მდიდარი თხილის გემოთი და რბილი, აბრეშუმისებრი ტექსტურით. იდეალურია საუზმისთვის, შუადღის ტკბილი პაუზისთვის ან უბრალოდ მაშინ, როცა გემრიელი შოკოლადისა და თხილის კომბინაცია მოგინდებათ. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილს) 🚫🌾 არ შეიცავს გლუტენს 🚫🥚 არ შეიცავს კვერცხს 🚫🧪 არ შეიცავს სულფიტებს 🚫🌱 არ შეიცავს სეზამს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16028390359409",
+      "merchant_id": "leonidas",
+      "source_id": "16028390359409",
+      "url": "https://www.belgianchocolate.ge/products/ლოლიპოპი-პანდა",
+      "title": "ლოლიპოპი - პანდა",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_fe3d5959-b76c-4d0f-9ac3-a519f9aa793e.webp?v=1790525968"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit",
+        "occasion": "birthday"
+      },
+      "description": "რძიანი შოკოლადი ლოლიპოპი პანდა - 30 გრ. 🍭🐻 Leonidas-ის საყვარელი დათუნიას ფორმის ლოლიპოპი, დამზადებული ნამდვილი ბელგიური რძიანი შოკოლადით - ნაზი, რძიანი შოკოლადის გემო მხიარულ და ორიგინალურ ფორმაში. პანდას ფერადი და სახალისო დიზაინი მას განსაკუთრებით მიმზიდველ საჩუქრად აქცევს ბავშვებისთვის იდეალურია დაბადების დღისთვის, პატარა სიურპრიზისთვის ან სასაჩუქრე ნაკრების გასაფორმებლად. 🎁✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. მახასიათებლები: 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილს) 🚫🌰 არ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16028389900657",
+      "merchant_id": "leonidas",
+      "source_id": "16028389900657",
+      "url": "https://www.belgianchocolate.ge/products/ლოლიპოპი-უნიკორინი",
+      "title": "ლოლიპოპი - უნიკორინი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_16b4029c-22b0-469e-a8ac-98b8fa0d61d7.webp?v=1790525716"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit",
+        "occasion": "birthday"
+      },
+      "description": "რძიანი შოკოლადის ლოლიპოპი უნიკორნი - 30 გრ. 🍭🐻 Leonidas-ის საყვარელი დათუნიას ფორმის ლოლიპოპი, დამზადებული ნამდვილი ბელგიური რძიანი შოკოლადით - ნაზი, რძიანი შოკოლადის გემო მხიარულ და ორიგინალურ ფორმაში. უნიკორინის ფერადი და სახალისო დიზაინი მას განსაკუთრებით მიმზიდველ საჩუქრად აქცევს ბავშვებისთვის იდეალურია დაბადების დღისთვის, პატარა სიურპრიზისთვის ან სასაჩუქრე ნაკრების გასაფორმებლად. 🎁✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. მახასიათებლები: 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილს)",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16028389376369",
+      "merchant_id": "leonidas",
+      "source_id": "16028389376369",
+      "url": "https://www.belgianchocolate.ge/products/ლოლიპოპი-დინო",
+      "title": "ლოლიპოპი - დინო",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_ad9e4b58-fc41-469e-a67f-1ed7f0ebc6f3.webp?v=1790525617"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit",
+        "occasion": "birthday"
+      },
+      "description": "რძიანი შოკოლადის ლოლიპოპი დინო - 30 გრ. 🍭🐻 Leonidas-ის საყვარელი დათუნიას ფორმის ლოლიპოპი, დამზადებული ნამდვილი ბელგიური რძიანი შოკოლადით - ნაზი, რძიანი შოკოლადის გემო მხიარულ და ორიგინალურ ფორმაში. დინოს ფერადი და სახალისო დიზაინი მას განსაკუთრებით მიმზიდველ საჩუქრად აქცევს ბავშვებისთვის იდეალურია დაბადების დღისთვის, პატარა სიურპრიზისთვის ან სასაჩუქრე ნაკრების გასაფორმებლად. 🎁✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. მახასიათებლები: 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილს) 🚫🌰 არ ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:16028383052145",
+      "merchant_id": "leonidas",
+      "source_id": "16028383052145",
+      "url": "https://www.belgianchocolate.ge/products/შავი-შოკოლადის-ფილა-ჟოლოთი-100გრ",
+      "title": "შავი შოკოლადის ფილა ჟოლოთი, 100გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31.42,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1.webp?v=1790524058"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, raspberry, fruit"
+      },
+      "description": "შავი შოკოლადის ინტენსიური და მდიდარი გემო იდეალურად ერწყმის ჟოლოს სასიამოვნო მჟავიანობასა და ხილის არომატს. ეს დახვეწილი კომბინაცია ქმნის დაბალანსებულ, გამორჩეულ და დასამახსოვრებელ გემოს. ⚠️ ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 ალკოჰოლის გარეშე 🥜❌ არ შეიცავს მიწისთხილს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ სეზამის გარეშე",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15862886400369",
+      "merchant_id": "leonidas",
+      "source_id": "15862886400369",
+      "url": "https://www.belgianchocolate.ge/products/frozettes-გაყინული-პრალინე",
+      "title": "Frozette - გაყინული შოკოლადის პრალინე",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 75,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/ChatGPT-Image-Jun-18_-2026_-01_57_37-AM_1.webp?v=1781740734",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Frozette_red_orange.webp?v=1781715744",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Frozette_strawberry.webp?v=1781715744"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "flavours": "fruit"
+      },
+      "description": "Frozette 🍓🥭- ეს განსაკუთრებული კოლექცია შექმნილია მათთვის, ვისაც სურს შოკოლადის დაგემოვნება უფრო მსუბუქი, ხილის არომატებით სავსე და გამაგრილებელი ფორმით. Frozettes არის დახვეწილი პრალინეების კოლექცია ხილის ნაზი შიგთავსით, რომელიც საუკეთესოდ მიირთმევა კარგად გაციებულ ან გაყინულ მდგომარეობაში. თხელი შოკოლადის გარსის ქვეშ დაგხვდებათ ხილის არომატების კრემოვანი შიგთავსი, იდეალური არჩევანი ზაფხულის მზიანი დღეებისთვის. Frozettes მოთავსებულია სპეციალურად შექმნილ ელეგანტურ შეფუთვაში, რომელიც შეიცავს 16 ცალ პრალინეს . ყუთის დახვეწილი დიზაინი და პრაქტიკული ფორმა შექმნილია იმისთვის, რომ პროდუქტი მარტივა",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15501927907697",
+      "merchant_id": "leonidas",
+      "source_id": "15501927907697",
+      "url": "https://www.belgianchocolate.ge/products/cerise-dark-chocolate-cherry-liqueur",
+      "title": "მინი ნაკრები - შავი შოკოლადი ალუბლის ლიქიორით (100გრ.- 200გრ.)",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 34,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/ceriseweb1.webp?v=1775834107",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/cerisewbe2.webp?v=1775834106"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit, liqueur"
+      },
+      "description": "🍒 დააგემოვნეთ შავი შოკოლადისა და ალუბლის ლიქიორის დახვეწილი შერწყმა. ინტენსიური შავი შოკოლადის გარსში მოთავსებულია მთლიანი ალუბალი და არომატული ლიქიორის ნაზი კრემი. ხრაშუნა შოკოლადის, წვნიანი ალუბლისა და ლიქიორის ჰარმონიული კომბინაცია განსაკუთრებულ და დასამახსოვრებელ გემოს ქმნის. 🍫 დამზადებულია 100% სუფთა კაკაოს კარაქით და არ შეიცავს პალმის ზეთს. ⚠️ალერგენების შესახებ ინფორმაცია: 🍷 შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს 🌾❌ არ შეიცავს გლუტენს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ არ შეიცავს სეზამს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15501918536049",
+      "merchant_id": "leonidas",
+      "source_id": "15501918536049",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-mixed-100gr",
+      "title": "შავი შოკოლადის მინი ნაკრები (100–200 გრ.)",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 34,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/darkmix_1.webp?v=1775833051"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "dark",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, orange, raspberry, strawberry, fruit, liqueur"
+      },
+      "description": "🍫 შავი შოკოლადის ნაკრები Leonidas-ის კლასიკურ და განსხვავებულ გემოებს აერთიანებს და სპეციალურად შავი შოკოლადის მოყვარულებისთვისაა შექმნილი. ნაკრებში დაგხვდებათ შავი შოკოლადის მრავალფეროვანი არჩევანი: 🍫 კლასიკური გემოები - შავი შოკოლადის პლრალინე, ხრაშუნა შიგთავსის პრალინე, 72%-იანი შავი შოკოლადი და შავი შოკოლადის განაში, პრალინეები თხილითა და ნუშით. ☕ კრემოვანი და ხავერდოვანი გემოები: ყავა, კარამელი, მარილიანი კარამელი, ვანილის და ფისტის კრემი. 🍊 ხილის ნოტები - ლიმონის კრემი, ფორთოხალი, ჟოლოს კრემი და მარწყვისა და ბალზამიკოს გამორჩეული კომბინაცია. 🍒 ლიქიორის შიგთავსი: ალუბლის ლიქიორის კრემ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15494221496689",
+      "merchant_id": "leonidas",
+      "source_id": "15494221496689",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-gift-box-classic-m-gold-small",
+      "title": "შოკოლადის ნაკრები \"ალმა\"",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 75,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/small_1_1.webp?v=1775422121",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/small2_1.webp?v=1775422121",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/small_3_1.webp?v=1775421599"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit"
+      },
+      "description": "🎁 ეს დახვეწილი ოქროსფერი ბოქსი აერთიანებს Leonidas-ის კოლექციიდან შერჩეულ 9 განსხვავებულ პრალინეს - მრავალფეროვანი გემოებითა და შიგთავსებით. ელეგანტური და კომპაქტური შეფუთვა მას იდეალურ საჩუქრად აქცევს. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15494119555441",
+      "merchant_id": "leonidas",
+      "source_id": "15494119555441",
+      "url": "https://www.belgianchocolate.ge/products/reduced-in-sugar-ballotin",
+      "title": "შოკოლადის ნაკრები შემცირებული შაქრით",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/reduces_sugar_2.webp?v=1775833313",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/reduced_sugar_ballotin_1.webp?v=1775833313"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "შოკოლადის ნაკრები შემცირებული შაქრით ისიამოვნეთ დახვეწილი გემოთი, ახლა უკვე ნაკლები შაქრით. ჩვენი შერეული შოკოლადის ბალოტინის ყუთი შემცირებული შაქრის შემცველობით შექმნილია მათთვის, ვინც ეძებს სრულყოფილ გემოს ნაკლები შაქრით. თითოეული პრალაინი ნაზად არის დამტკბარი მალტიტოლით, რაც უზრუნველყოფს რბილ და სასიამოვნო სიტკბოს. ყუთში შედის შემდეგი 4 უნიკალური გემო: რძიანი შოკოლადის პრალაინი თხილის არომატით შავი შოკოლადის პრალაინი კაკაოს მარცვლებით შავი შოკოლადის პრალაინი ვანილის კრემით თეთრი შოკოლადის პრალაინი ხრაშუნა შიგთავსით შემადგენლობა: მალტიტოლი, კაკაოს კარაქი, თხილი, კაკაოს მასა, რძის ფხვნილი, ემ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15493813698929",
+      "merchant_id": "leonidas",
+      "source_id": "15493813698929",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-bar-noir-de-noir-75g",
+      "title": "Noir de noir – შავი შოკოლადის შევსებული ფილა, 75 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 19,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/noirdenoir_1.webp?v=1775398884"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "შავი შოკოლადის შევსებული ფილა შოკოლადის ფილა ინტენსიური განაშის შიგთავსით. მდიდარი და გამოკვეთილი შავი შოკოლადი ფარავს ინტენსიური შავი შოკოლადისგან დამზადებულ ნაზ განაშს. ეს ფილა ქმნის ღრმა, მდიდარ და ელეგანტურ გემოს, რომელიც იდეალურია ნამდვილი შოკოლადის მოყვარულებისთვის 🍫✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწის თხილს 🚫🥚 არ შეიცავს კვერცხს 🚫🧪 არ შეიცავს სულფიტებს 🚫🌱 არ შეიცავს სეზამს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15493800755569",
+      "merchant_id": "leonidas",
+      "source_id": "15493800755569",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-bar-hazelnut-praline-50g",
+      "title": "რძიანი შოკოლადის ბარი თხილის არომატით, 50გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.26,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/barmilkhazelnutweb.webp?v=1775397719"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "რძიანი შოკოლადის ბარი პრალინეს შიგთავსით და თხილის არომატით. დააგემოვნეთ ჩვენი რძიანი შოკოლადის ბარი - ნაზი რძიანი შოკოლადი ჰარმონიულად ერწყმის ნაზ პრალინეს შიგთავსს, რომელიც უმაღლესი ხარისხის მოხალული თხილით მზადდება. რძიანი შოკოლადის ნაზი გემო და მოხალული თხილის გამოკვეთილი არომატი ქმნის მდიდარ, დაბალანსებულ და დახვეწილ კომბინაციას - განსაკუთრებით მათთვის, ვისაც შოკოლადისა და თხილის კლასიკური შეხამება უყვარს. 🍫🌰 ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწის თხილ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15493799739761",
+      "merchant_id": "leonidas",
+      "source_id": "15493799739761",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-bar-praline-hazelnuts-50g",
+      "title": "შავი შოკოლადის ბარი თხილის არომატით, 50გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.26,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Bardarkhazelnut.webp?v=1775394630"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "შავი შოკოლადის ბარი პრალინეს შიგთავსით და თხილის არომატით. დააგემოვნეთ ჩვენი შავი შოკოლადის ბარი - ინტენსიური შავი შოკოლადი ჰარმონიულად ერწყმის ნაზ პრალინეს შიგთავსს, რომელიც უმაღლესი ხარისხის მოხალული თხილით მზადდება. შავი შოკოლადის ინტენსიური გემო და მოხალული თხილის გამოკვეთილი არომატი ქმნის მდიდარ, დაბალანსებულ და დახვეწილ კომბინაციას - განსაკუთრებით მათთვის, ვისაც შოკოლადისა და თხილის კლასიკური შეხამება უყვარს. 🍫🌰 ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწის ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15493798789489",
+      "merchant_id": "leonidas",
+      "source_id": "15493798789489",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-bar-coffee-praline-50g",
+      "title": "შავი შოკოლადის ბარი ყავის არომატით, 50გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.26,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Bardarkcoffee.webp?v=1775394033"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "dark",
+        "flavours": "hazelnut, coffee, fruit"
+      },
+      "description": "შავი შოკოლადის ბარი პრალინესა შიგთავსით და ყავის არომატით. დააგემოვნეთ ჩვენი შავი შოკოლადის ბარი - შავი შოკოლადი ჰარმონიულად ერწყმის ნაზ პრალინეს შიგთავსს და ყავის ინტენსიურ გემოს. შავი შოკოლადის ინტენსიური გემო და მოხალული ყავსი მარცვალი ქმნის მდიდარ, დაბალანსებულ და დახვეწილ კომბინაციას - განსაკუთრებით მათთვის, ვისაც ყავისა და თხილის კლასიკური შეხამება უყვარს. 🍫🌰 ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწის თხილს 🚫🥚 არ შეიცავს კვერცხს 🚫🧪 არ შეიცავს სულფიტებ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15465535242609",
+      "merchant_id": "leonidas",
+      "source_id": "15465535242609",
+      "url": "https://www.belgianchocolate.ge/products/orangette-set",
+      "title": "Orangette-ს ნაკრები (100გრ.- 200გრ.)",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Orangette1web_1.webp?v=1775833265",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/orangette2_1.webp?v=1775833265"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "dark",
+        "flavours": "hazelnut, caramel, fruit"
+      },
+      "description": "🍊 აღმოაჩინეთ Orangette - კარამელიზირებული ფორთოხლის ქერქისა და ინტენსიური შავი შოკოლადის დახვეწილი შერწყმა. ციტრუსის მსუბუქი სიტკბო და შავი შოკოლადის მდიდარი არომატი ქმნის ჰარმონიულ, ოდნავ პიკანტურ და დასამახსოვრებელ გემოს. 🎁 იდეალური არჩევანია როგორც საკუთარი თავის გასანებივრებლად, ისე ელეგანტურ საჩუქრად. ⚠️ ალერგენების შესახებ ინფორმაცია: პროდუქტი შეიცავს სოიას და შესაძლოა შეიცავდეს რძის კვალს. არ შეიცავს გლუტენს, კვერცხს, არაქისს, თხილეულს, სეზამს, სულფიტებსა და ალკოჰოლს.",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15421099802993",
+      "merchant_id": "leonidas",
+      "source_id": "15421099802993",
+      "url": "https://www.belgianchocolate.ge/products/dora-love-chocolate-box-limited-edition",
+      "title": "შოკოლადის ნაკრები \"დორა ჰართ\" - ლიმიტირებული კოლექცია",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 195,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Dora_love_1_web_1.webp?v=1775415498",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/dora_love_2__web_2.webp?v=1775415498"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit",
+        "occasion": "love"
+      },
+      "description": "🎁 ლიმიტირებული კოლექციის ბოქსი, გაფორმებული დახვეწილი გულის ფორმის დეტალებით აერთიანებს 24 ცალ რძიან, შავ და თეთრი შოკოლადის მრავალფეროვან პრალინეებს. 💝 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ფორთოხლის, ალუბლისა და დრაკონის ხილის კრემები. 🍒",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15421094625649",
+      "merchant_id": "leonidas",
+      "source_id": "15421094625649",
+      "url": "https://www.belgianchocolate.ge/products/jewellery-box✨",
+      "title": "ნაკრები \"სამკაულების ყუთი\" - ლიმიტირებული კოლექცია",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 295,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Jewelery_box_2_web.webp?v=1775403886",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Jewelery_box_4_web_4.webp?v=1775403886",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Jewelery_box__web_1.webp?v=1775403886",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Jewelry_box_web_3.webp?v=1775403886"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, coconut, fruit"
+      },
+      "description": "💎 ნამდვილი შოკოლადის საგანძური - ლიმიტირებული კოლექციის ბოქსი, რომელიც თავისი დიზაინით ელეგანტურ სამკაულების ზარდახშას მოგაგონებთ. ბოქსში შეხვდებით 30 განსხვავებულ პრალინეს Leonidas-ის კოლექციიდან, მრავალფეროვანი გემოებითა და შიგთავსებით. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის,",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15421080666481",
+      "merchant_id": "leonidas",
+      "source_id": "15421080666481",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-gift-metal-heart-box",
+      "title": "შოკოლადის ნაკრები \"ამორე ჰართი\" - ლიმიტირებული კოლექცია",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 79,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Heart_Heart_1.webp?v=1775415638",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Heart_heart_2.webp?v=1775415638"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "raspberry",
+        "occasion": "love"
+      },
+      "description": "ლიმიტირებული გულის კოლექცია ❤️ დახვეწილი გულის ფორმის ბოქსი, რომელშიც Leonidas-ის&nbsp;12 მხოლოდ გულის ფორმის პრალინე ერთიანდება. კოლექცია აერთიანებს კლასიკურ და ლიმიტირებული გამოშვების გულის პრალინეებს, განსხვავებული ფერებითა და გამორჩეული შიგთავსებით: 💗 ჟოლოს გული - ვარდისფერი კაკაოსგან დამზადებული პრალინე ჟოლოს კრემით 🤎 ვანილის გული - რძიანი შოკოლადი ვანილის ნაზი კრემით 🖤 შავი გული - შავი შოკოლადი ინტენსიური შავი შოკოლადის განაშით 🤍 თეთრი გული - თეთრი შოკოლადი ნაზი პრალინეს შიგთავსით 💜 ალუბლის გული - თეთრი შოკოლადი ალუბლის კრემით 💙 ლურჯი გული - თეთრი შოკოლადი ფორთოხლის კრემით 🎁 შენიშ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15389756424561",
+      "merchant_id": "leonidas",
+      "source_id": "15389756424561",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-lollipop-bear",
+      "title": "ლოლიპოპი - შავი შოკოლადის დათუნია",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Lolipop_dark_web.webp?v=1775835023"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit",
+        "occasion": "birthday"
+      },
+      "description": "შავი შოკოლადის დათუნია ლოლიპოპი — 30 გ 🍭🐻 Leonidas-ის საყვარელი დათუნიას ფორმის ლოლიპოპი, დამზადებული ნამდვილი ბელგიური შავი შოკოლადით - ინტენსიური შოკოლადის გემო მხიარულ და ორიგინალურ ფორმაში. დათუნიას ფერადი და სახალისო დიზაინი მას განსაკუთრებით მიმზიდველ საჩუქრად აქცევს ბავშვებისთვის - იდეალურია დაბადების დღისთვის, პატარა სიურპრიზისთვის ან სასაჩუქრე ნაკრების გასაფორმებლად. 🎁✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. მახასიათებლები: 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილს) 🚫🌰 არ ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15389751017841",
+      "merchant_id": "leonidas",
+      "source_id": "15389751017841",
+      "url": "https://www.belgianchocolate.ge/products/lollipop-bear-milk",
+      "title": "ლოლიპოპი - რძიანი შოკოლადის დათუნია",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/lollipop_milk_web.webp?v=1775835060"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit",
+        "occasion": "birthday"
+      },
+      "description": "რძიანი შოკოლადის დათუნია ლოლიპოპი - 30 გრ. 🍭🐻 Leonidas-ის საყვარელი დათუნიას ფორმის ლოლიპოპი, დამზადებული ნამდვილი ბელგიური რძიანი შოკოლადით - ნაზი, რძიანი შოკოლადის გემო მხიარულ და ორიგინალურ ფორმაში. დათუნიას ფერადი და სახალისო დიზაინი მას განსაკუთრებით მიმზიდველ საჩუქრად აქცევს ბავშვებისთვის იდეალურია დაბადების დღისთვის, პატარა სიურპრიზისთვის ან სასაჩუქრე ნაკრების გასაფორმებლად. 🎁✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. მახასიათებლები: 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს (მიწისთხილს) 🚫",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15367423164785",
+      "merchant_id": "leonidas",
+      "source_id": "15367423164785",
+      "url": "https://www.belgianchocolate.ge/products/ცხელი-შოკოლადი-stick-choco-latte",
+      "title": "ცხელი შოკოლადი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 18,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Hoto_chocolate_stick_1_web.webp?v=1775404310",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/hot_chocolate_stick_3_web_1.webp?v=1775404310",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/hot_chocolate_stick_2_web.webp?v=1775404310"
+      ],
+      "attributes": {
+        "kind": "gift box, hot chocolate",
+        "chocolate": "dark",
+        "flavours": "hazelnut, walnut, fruit"
+      },
+      "description": "აქციეთ საუზმე, შუადღის შესვენება ან უბრალოდ მყუდრო წუთები ნამდვილ შოკოლადის სიამოვნებად Leonidas-ის ცხელი შოკოლადით. 36 გრამიანი შავი შოკოლადი ჯოხზე შექმნილია იმისთვის, რომ ნელ-ნელა დადნეს ცხელ რძეში და შექმნას მდიდარი, ხავერდოვანი და ინტენსიური შოკოლადის სასმელი. უბრალოდ მოათავსეთ შოკოლადი ცხელ რძეში, მოურიეთ და რამდენიმე წუთში დატკბით ნამდვილი ბელგიური ცხელი შოკოლადით. ☕✨ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწისთხილს 🚫🌰 არ შეიცავს კაკალს 🚫🌾 არ შეიცავს გლუტენს 🚫🥛 არ შეიცავს რ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15351163388273",
+      "merchant_id": "leonidas",
+      "source_id": "15351163388273",
+      "url": "https://www.belgianchocolate.ge/products/pencils-72g",
+      "title": "შოკოლადის ფანქრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 28,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Pencils_web_1.webp?v=1775404117",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Gemini_Generated_Image_2uxkn2uxkn2uxkn2_1.webp?v=1775404117",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/51ovFvqjiBL._AC_UF894_1000_QL80__1.webp?v=1775404117"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "აღმოაჩინეთ Leonidas-ის მხიარული რძიანი შოკოლადის ფანქრები - ნაზი რძიანი შოკოლადი, დამზადებული 100% სუფთა კაკაოს კარაქით. 🎨 ფერადი შოკოლადის საფარი შეფერილია ბუნებრივი საღებავებით, ხოლო თითოეულ ყუთში დაგხვდებათ 8 რძიანი შოკოლადის ფანქარი. უგემრიელესი ბელგიური შოკოლადი და მხიარული, ფერადი დიზაინი ამ ნაკრებს ბავშვებისთვის ორიგინალურ და განსაკუთრებულ საჩუქრად აქცევს. 🎁✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 ალკოჰოლის გარეშე 🥜❌ არ შეიცავს მიწისთხილს 🌰❌ კაკლის გარეშე 🥚❌ არ შეიცავს კვერცხს ⚠️❌ არ შეიცავ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15351153164657",
+      "merchant_id": "leonidas",
+      "source_id": "15351153164657",
+      "url": "https://www.belgianchocolate.ge/products/leonidas-advent-calendar",
+      "title": "კალენდარი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 195,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/cal_1_1.webp?v=1765223630",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Gemini_Generated_Image_35d5wd35d5wd35d5_1.webp?v=1765223630"
+      ],
+      "attributes": {
+        "kind": "advent calendar",
+        "occasion": "new year"
+      },
+      "description": "შობა–ახალი წლის აღსანიშნავად, ლეონიდასმა შექმნა სათავგადასავლო კალენდარი, სავსე შოკოლადის ტკბილეულით! შეფუთვის მიღმა დაგხვდებათ 24 განსხვავებული გემო ! ყოველ დღე აღმოაჩენთ ახალ შოკოლადის სიურპრიზი. ამ წინასაახალწლო კალენდართან ერთად ყოველდღე შეგიძლიათ თავის განებივრება — ახალი წლის დადგომამდე!",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15351133471089",
+      "merchant_id": "leonidas",
+      "source_id": "15351133471089",
+      "url": "https://www.belgianchocolate.ge/products/leonidas-chocolate-holiday-set",
+      "title": "შოკოლადის საახალწლო ნაკრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 77.5,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/WhatsAppImage2025-12-08at18.59.25_1.webp?v=1765217340",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Gemini_Generated_Image_cfar9xcfar9xcfar_1.webp?v=1765217594",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Gemini_Generated_Image_e22nexe22nexe22n_1.webp?v=1765218076"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk",
+        "flavours": "caramel, fruit",
+        "occasion": "new year"
+      },
+      "description": "ბალოტენის შოკოლადების მიქს-ნაკრები ლეონიდასის ელეგენტური და კლასიკური გემოების სიმბოლოა. ეს კონკრეტული შეფუთვა აერთიანებს თეთრ, რძიან და შავ შოკოლადებს, რომლებიც დამზადებულია მხოლოდ 100% სუფთა კაკაოს კარაქისგან. ჩვენი არც ერთი შოკოლადი არ შეიცავს პალმის ზეთს. შეფუთვაში შეგხვდებათ შოკოლადის შიგთავსის მრავალფეროვანი არჩევანი - როგორც ბელგიური ნაზი შოკოლადის ან ხილის განაში, ხრაშუნა პრალინე; მადის აღმძვრელი კარამელი ან აბრეშუმივით ნაზი კარაქის კრემი. თითოეული გემო არის ნაზი სიამოვნების გამოცდილება, რომელიც საგულდაგულოდ შექმნილია Leonidas-ის შოკოლატიერების მიერ. შოკოლადი მზადდება მხოლოდ ბელგიაში, ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15342095237489",
+      "merchant_id": "leonidas",
+      "source_id": "15342095237489",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-tablet-salted-caramel",
+      "title": "რძიანი შოკოლადის ფილა მარილიანი კარამელით, 100გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31.42,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Salted_Caramel_web.webp?v=1775400922"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "milk",
+        "flavours": "hazelnut, caramel, fruit"
+      },
+      "description": "რძიანი შოკოლადის სიტკბო იდეალურად ერწყმის მარილიანი კარამელის გამოკვეთილ გემოსა და სასიამოვნო სიხრაშუნეს. ეს დახვეწილი კომბინაცია ქმნის მდიდარ, დაბალანსებულ და დაუვიწყარ გემოს. ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 ალკოჰოლის გარეშე 🥜❌ არ შეიცავს მიწისთხილს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ სეზამის გარეშე",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15342081048945",
+      "merchant_id": "leonidas",
+      "source_id": "15342081048945",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-tablet",
+      "title": "შავი შოკოლადის ფილა, 85% კაკაო, 100გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31.42,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Tablet_85_Dark.webp?v=1775401753"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის დახვეწილი შავი შოკოლადის ფილა 85% კაკაოს შემცველობით - ინტენსიური, ღრმა და გამოკვეთილი გემოთი. კაკაოს მაღალი შემცველობა ქმნის მდიდარ, სასიამოვნოდ მწარე და ოდნავ პიკანტურ გემოს, რომელიც განსაკუთრებით მოეწონებათ ნამდვილი შავი შოკოლადის მოყვარულებს. 🍫✨ საუკეთესო არჩევანი მათთვის, ვინც შოკოლადში ინტენსიურ გემოსა და კაკაოს ნამდვილ ხასიათს ეძებს. ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ არ შეიცავს სეზამს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15322321551729",
+      "merchant_id": "leonidas",
+      "source_id": "15322321551729",
+      "url": "https://www.belgianchocolate.ge/products/მარშმელოუს-ნაკრები-marshmallow-salted-caramel",
+      "title": "მარშმელოუს ნაკრები - მარილიანი კარამელით",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/marshmallow-saltedcaramel-web_1.webp?v=1775832232",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/saltedcaramel-wbe_1.webp?v=1775832232"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "dark",
+        "flavours": "hazelnut, caramel, fruit"
+      },
+      "description": "🍫 ამ შეფუთვაში დაგხვდებათ შავი შოკოლადით დაფარული მარშმელოუ მარილიანი კარამელით. აღმოაჩინეთ ტექსტურებისა და გემოების მოულოდნელი კომბინაცია: შავი შოკოლადის ხრაშუნა საფარი, ვანილის არომატით გამდიდრებული რბილი მარშმელოუ და გულში დამალული ნაზად მარილიანი კარამელის კრემი. ტკბილისა და მარილიანის ეს დახვეწილი შერწყმა განსაკუთრებულ და დასამახსოვრებელ გემოს ქმნის. 🍯✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს არაქისს 🚫🧪 არ შეიცავს სულფიტებს ❌🌱 არ არის ვეგეტარიანული",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15322272760177",
+      "merchant_id": "leonidas",
+      "source_id": "15322272760177",
+      "url": "https://www.belgianchocolate.ge/products/მარშმელოუს-ნაკრები-marshmallow-milk",
+      "title": "მარშმელოუს ნაკრები - ვანილის არომატით",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Marshmallow-vanila1.webp?v=1775832181",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Mashmallowvanila2-web.webp?v=1775832181"
+      ],
+      "attributes": {
+        "kind": "gift box",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "ამ შეფუთვაში შეხვდებით მარშმელოუს ვანილის არომატით და თხელი რძიანი შოკოლადის გარსით. ჰაეროვანი, ნაზი მარშმელოუ ვანილის მსუბუქი არომატით დაფარულია რძიანი შოკოლადის თხელი, ხრაშუნა ფენით. თავიდან იგრძნობთ ხრაშუნს, შემდეგ კი შეიგრძნობთ მარშმელოუს სირბილეს, რომელიც დაუვიწყარ გამოცდილებად იქცევა. 🍫✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწისთხილს 🚫🧪 არ შეიცავს სუფლიტებს ❌🌱 არ არის ვეგეტარიანული შოკოლადი მზადდება მხოლოდ ბელგიაში, უმაღლესი ხარისხის ინგრედიენტებისა და",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15264656818545",
+      "merchant_id": "leonidas",
+      "source_id": "15264656818545",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-mixed-100gr",
+      "title": "რძიანი შოკოლადის მინი ნაკრები (100გრ.- 200გრ.)",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 34,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/small_milk_1.webp?v=1775832389"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk",
+        "flavours": "hazelnut, almond, caramel, coffee, raspberry, coconut, fruit"
+      },
+      "description": "🍫 რძიანი შოკოლადის ნაკრები Leonidas-ის კლასიკურ და განსხვავებულ გემოებს აერთიანებს და სპეციალურად რძიანი შოკოლადის მოყვარულებისთვისაა შექმნილი. ნაკრებში დაგხვდებათ რძიანი შოკოლადის მრავალფეროვანი არჩევანი: 🍫 კლასიკური გემოები - რძიანი შოკოლადის პრალინეები, ხრაშუნა შიგთავსები, თხილის კრემი, კარამელის ნატეხები, თხილი და ნუში. ☕ ხავერდოვანი გემოები - ყავა, კარამელი, ვანილის კრემი და დარიჩინი. 🍌 ხილისა და ეგზოტიკური ნოტები - ბანანის, ქოქოსისა და ჟოლოს ნაზი კრემები. 🎁 შენიშვნა: ბოქსის შემადგენლობა შესაძლოა ფოტოზე წარმოდგენილისგან განსხვავდებოდეს. თუ გსურთ, პრალინეები თქვენი გემოვნებით შეარჩიოთ,",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15264650985841",
+      "merchant_id": "leonidas",
+      "source_id": "15264650985841",
+      "url": "https://www.belgianchocolate.ge/products/alcohol-chocolate-mixed-set-100g",
+      "title": "ლიქიორიანი შოკოლადების მინი ასორტი (100–200 გრ.)",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 35,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Pureliquires_1.webp?v=1775832745"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "dark",
+        "flavours": "liqueur"
+      },
+      "description": "აღმოაჩინეთ ინტენსიური შავი შოკოლადისა და სუფთა ლიქიორის დახვეწილი შერწყმა. ამ ნაკრებში დაგხვდებათ შავი შოკოლადის თხელი გარსით დაფარული პრალინეები, რომელთა გულშიც არომატული სუფთა ლიქიორია მოთავსებული. 🍸 ლიქიორების მრავალფეროვანი არჩევანი — Cointreau, Poire Williams-ის მსხლის ბრენდი, ვისკი, Curaçao, Amaretto, Limoncello, Saint James-ის რომი და ჯინი. შავი შოკოლადის ინტენსიური გემო და ლიქიორის მდიდარი არომატი ჰარმონიულად ერწყმის ერთმანეთს და განსაკუთრებულ, დასამახსოვრებელ გემოს ქმნის. 🎁 დახვეწილი საჩუქარია შოკოლადისა და პრემიუმ სასმელების მოყვარულებისთვის. ⚠️ ალერგენების შესახებ ინფორმაცია: პროდ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15264648135025",
+      "merchant_id": "leonidas",
+      "source_id": "15264648135025",
+      "url": "https://www.belgianchocolate.ge/products/white-chocolate-mixed-set-100g",
+      "title": "თეთრი შოკოლადის მინი ნაკრები (100გრ.- 200გრ.)",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/small_white_1.webp?v=1775832441"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "white",
+        "flavours": "hazelnut, pistachio, caramel, strawberry, fruit"
+      },
+      "description": "თეთრი შოკოლადის ნაკრები Leonidas-ის გამორჩეულ და განსაკუთრებულ გემოებს აერთიანებს და სპეციალურად თეთრი შოკოლადის მოყვარულებისთვისაა შექმნილი. ნაკრებში დაგხვდებათ თეთრი შოკოლადის მრავალფეროვანი არჩევანი: ✨ ლეგენდარული გემო - Leonidas-ის ცნობილი Manon თეთრი შოკოლადით და დარიჩინის არომატით. 🍮 კარამელისა და თხილის ნოტები - თეთრი შოკოლადის პრალინეები კარამელის არომატითა და კარამელიზებული თხილით. 💚 კრემოვანი შიგთავსი - ფისტის ნაზი და ხავერდოვანი კრემი. 🍓 ხილის გემოები - მარწყვისა და ეგზოტიკური დრაკონის ხილის კრემები. 🎁 შენიშვნა: ბოქსის შემადგენლობა შესაძლოა ფოტოზე წარმოდგენილისგან განსხვავდებოდე",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15264448184689",
+      "merchant_id": "leonidas",
+      "source_id": "15264448184689",
+      "url": "https://www.belgianchocolate.ge/products/leonidas-chocolate-holiday-set-100g",
+      "title": "შოკოლადის საახალწლო ნაკრები (100გრ.- 200გრ.)",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 32,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Gemini_Generated_Image_z9c7xez9c7xez9c7_1.webp?v=1765220308"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk",
+        "flavours": "caramel, fruit",
+        "occasion": "new year"
+      },
+      "description": "შოკოლადების მიქს-ნაკრები ლეონიდასის ელეგენტური და კლასიკური გემოების სიმბოლოა. ეს კონკრეტული შეფუთვა აერთიანებს თეთრ, რძიან და შავ შოკოლადებს, რომლებიც დამზადებულია მხოლოდ 100% სუფთა კაკაოს კარაქისგან. ჩვენი არც ერთი შოკოლადი არ შეიცავს პალმის ზეთს. შეფუთვაში შეგხვდებათ შოკოლადის შიგთავსის მრავალფეროვანი არჩევანი - როგორც ბელგიური ნაზი შოკოლადის ან ხილის განაში, ხრაშუნა პრალინე; მადის აღმძვრელი კარამელი ან აბრეშუმივით ნაზი კარაქის კრემი. თითოეული გემო არის ნაზი სიამოვნების გამოცდილება, რომელიც საგულდაგულოდ შექმნილია Leonidas-ის შოკოლატიერების მიერ. შოკოლადი მზადდება მხოლოდ ბელგიაში, უმაღლესი ხ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15261697442161",
+      "merchant_id": "leonidas",
+      "source_id": "15261697442161",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-set-classic-m-gold",
+      "title": "შოკოლადის ნაკრები \"ამელი\"- ოქროსფერი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 145,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Heritage_Gold_M_1.webp?v=1775415040",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Heritage_Gold_M_2.webp?v=1775415040",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Heritage_Gold_M_3.webp?v=1775415040"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit"
+      },
+      "description": "🎁დახვეწილი ოქროსფერი სასაჩუქრე ბოქსი, რომელშიც Leonidas-ის კოლექციიდან შერჩეული 20 განსხვავებული პრალინე ერთიანდება. ბოქსში შეგხვდებათ რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვანი გემოები და გამორჩეული შიგთავსები. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15261688824177",
+      "merchant_id": "leonidas",
+      "source_id": "15261688824177",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-set-classic-m",
+      "title": "შოკოლადის ნაკრები \"ამელი\" - ლურჯი",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 145,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/hertiage_M_blue_1.webp?v=1775415137",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Heritage_M_blue_2.webp?v=1775415137"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit"
+      },
+      "description": "🎁დახვეწილი ლურჯი სასაჩუქრე ბოქსი, რომელშიც Leonidas-ის კოლექციიდან შერჩეული 20 განსხვავებული პრალინე ერთიანდება. ბოქსში შეგხვდებათ რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვანი გემოები და გამორჩეული შიგთავსები. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15261686628721",
+      "merchant_id": "leonidas",
+      "source_id": "15261686628721",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-set-metal-classic-m",
+      "title": "შოკოლადის ნაკრები \"აურორა\"",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 95,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metalu_blue_1.webp?v=1775420549",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/metal_blue_2_web.webp?v=1775420549",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_blue_4_web.webp?v=1775415802",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_blue_3.webp?v=1775415802"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit"
+      },
+      "description": "🎁 დახვეწილი დიზაინის მეტალის ლურჯი სასაჩუქრე ბოქსი , რომელშიც Leonidas-ის კოლექციიდან შერჩეული დაახლოებით 14 განსხვავებული პრალინე ერთიანდება რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვანი გემოებით. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ფორთ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260017656177",
+      "merchant_id": "leonidas",
+      "source_id": "15260017656177",
+      "url": "https://www.belgianchocolate.ge/products/coconut-bar-dark-chocolate-80g",
+      "title": "ქოქოსის ფილა შავი შოკოლადით, 80 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 21.41,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Buce-coco-dark.webp?v=1775421262",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Shavi_qoq_1.webp?v=1775421262"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, coconut, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის შავი შოკოლადის ბარი - ნაზი ქოქოსის ფანტელები, მთლიანად დაფარული ინტენსიური შავი შოკოლადის ფენით. 🥥🍫 ქოქოსის მსუბუქი, ტროპიკული არომატი ჰარმონიულად ერწყმის შავი შოკოლადის ღრმა და გამოკვეთილ გემოს. განსხვავებული ტექსტურებისა და დაბალანსებული არომატების კომბინაცია ქმნის დახვეწილ შოკოლადის გამოცდილებას. იდეალური არჩევანი ქოქოსისა და ინტენსიური შავი შოკოლადის მოყვარულებისთვის. ✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს.",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260016738673",
+      "merchant_id": "leonidas",
+      "source_id": "15260016738673",
+      "url": "https://www.belgianchocolate.ge/products/coconut-bar-milk-chocolate-80g",
+      "title": "ქოქოსის ბარი რძიანი შოკოლადით, 80 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 21.41,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/BuceCocoMilk_1.webp?v=1772923059",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/qoqos_1.webp?v=1772923059",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/qoqos_2.webp?v=1772923059"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk",
+        "flavours": "hazelnut, coconut, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის რძიანი შოკოლადის ბარი - ნაზი ქოქოსის ფანტელები, მთლიანად დაფარული რძიანი შოკოლადის ფენით. 🥥🍫 ქოქოსის მსუბუქი, ტროპიკული არომატი იდეალურად ერწყმის რძიანი შოკოლადის ნაზ გემოს. განსხვავებული ტექსტურებისა და ჰარმონიული არომატების კომბინაცია თითოეულ ლუკმას განსაკუთრებულ სიამოვნებად აქცევს. იდეალური არჩევანი ქოქოსისა და რძიანი შოკოლადის მოყვარულებისთვის. ✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის პრალინეების ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს.",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260015231345",
+      "merchant_id": "leonidas",
+      "source_id": "15260015231345",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-bar-caramel-pieces-50g",
+      "title": "რძიანი შოკოლადის ბარი კარამელის ნატეხებით, 50 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 14.26,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Barmilkcaramel_50f66ece-d9e1-4ecc-a82e-53dfced3a336.webp?v=1775397686"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk",
+        "flavours": "hazelnut, caramel, fruit"
+      },
+      "description": "რძიანი შოკოლადის ბარი პრალინეს შიგთავსით და კარამელის ნატეხებით. დააგემოვნეთ ჩვენი რძიანი შოკოლადის ბარი - ნაზი რძიანი შოკოლადი ჰარმონიულად ერწყმის ნაზ პრალინეს შიგთავსს, რომელიც გამდიდრებულია კარამელის ნატეხებით. რძიანი შოკოლადის ნაზი გემო და კარამელი ქმნის მდიდარ, დაბალანსებულ და დახვეწილ კომბინაციას - განსაკუთრებით მათთვის, ვისაც შოკოლადისა და კარამელის კლასიკური შეხამება უყვარს. 🍫🌰 ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის პრალინეების ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწის თხილს 🚫🥚 არ შეიცავს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260012872049",
+      "merchant_id": "leonidas",
+      "source_id": "15260012872049",
+      "url": "https://www.belgianchocolate.ge/products/casaleo-white-chocolate-bar",
+      "title": "Casaleo – თეთრი შოკოლადის შევსებული ფილა, 75 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 19,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/casaleo_1_1.webp?v=1775398989",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/filled1_22.webp?v=1775398989"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines, bar",
+        "chocolate": "white",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "თეთრი შოკოლადის შევსებული ფილა ხრაშუნა პრალინეთი 🤍🍫 ნაზი თეთრი შოკოლადის შევსებული ფილა, რომლის შიგნითაც დაგხვდებათ რბილი, ხრაშუნა პრალინე - თეთრი შოკოლადისა და სასიამოვნო სიხრაშუნის იდეალური კომბინაცია. Casaleo თითოეულ ლუკმაში აერთიანებს თეთრი შოკოლადის სინაზესა და პრალინეს გამორჩეულ ტექსტურას - იდეალური არჩევანია დღის განმავლობაში პატარა ტკბილი სიამოვნებისთვის. ✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწის თხილს 🚫🥚 არ შეიცავს კვერცხს 🚫🧪 არ შეიცავს სულფიტებ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260011823473",
+      "merchant_id": "leonidas",
+      "source_id": "15260011823473",
+      "url": "https://www.belgianchocolate.ge/products/louise-milk-chocolate-bar-filling-75g",
+      "title": "Louise – რძიანი შოკოლადის ფილა პრალინეთი და კარამელის არომატით, 75 გრ",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 19,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/louise_1.webp?v=1775403399",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/filled2_3.webp?v=1775403399"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines, bar",
+        "chocolate": "milk",
+        "flavours": "hazelnut, caramel, fruit"
+      },
+      "description": "დააგემოვნეთ ჩვენი რძიანი შოკოლადის ფილა კარამელის არომატითა და რბილი პრალინეს შიგთავსით. ნაზი რძიანი შოკოლადის გარსში დაგხვდებათ რბილი, ხავერდოვანი პრალინე კარამელის გამორჩეული არომატით. რძიანი შოკოლადის სინაზე და კარამელის ნოტები ქმნის ჰარმონიულ, კრემისებრ და სასიამოვნოდ მდიდარ გემოს - იდეალურ არჩევანს რძიანი შოკოლადისა და კარამელის მოყვარულებისთვის. 🍫✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫🍷 არ შეიცავს ალკოჰოლს 🚫🥜 არ შეიცავს მიწის თხილს 🚫🥚 არ შეიცავს კვერცხს 🚫🧪 არ შეიცავს სულფიტებს 🚫🌱 არ შე",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260010611057",
+      "merchant_id": "leonidas",
+      "source_id": "15260010611057",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-tablet-caramel-feuilletine-100g",
+      "title": "შავი შოკოლადის ფილა კარამელისა ნატეხებით, 100 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 24.74,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Dark-Feuilletine-caramel__web.webp?v=1775399401"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, caramel, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის ინტენსიური შავი შოკოლადის ფილა ხრაშუნა კარამელის ნატეხებით . 🍫✨ შავი შოკოლადის ღრმა და გამოკვეთილი გემო ჰარმონიულად ერწყმის ოდნავ დამარილებული კარამელის სიტკბოსა და სასიამოვნო სიხრაშუნეს. შედეგად მიიღება ტკბილ-მწარე, დაბალანსებული და ტექსტურებით მდიდარი კომბინაცია, რომელიც თითოეულ ლუკმას განსაკუთრებულ სიამოვნებად აქცევს. იდეალური არჩევანი შავი შოკოლადისა და კარამელის კონტრასტული გემოების მოყვარულებისთვის. ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260010086769",
+      "merchant_id": "leonidas",
+      "source_id": "15260010086769",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-bar-with-nuts-100g",
+      "title": "რძიანი შოკოლადის ფილა თხილით, 100 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 24.74,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Milk_Hazelnut_web.webp?v=1775401015"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის ნაზი რძიანი შოკოლადის ფილა ხრაშუნა თხილის ნატეხებით . 🍫🌰 რძიანი შოკოლადის კრემისებრი და დახვეწილი გემო იდეალურად ერწყმის თხილის გამოკვეთილ არომატსა და სასიამოვნო სიხრაშუნეს. თითოეულ ლუკმაში იგრძნობთ შოკოლადის სინაზისა და ხრაშუნა თხილის ჰარმონიულ კომბინაციას. კლასიკური და გამორჩეული არჩევანი რძიანი შოკოლადისა და თხილის მოყვარულებისთვის. ✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ არ შეიცავს სეზამს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260005695857",
+      "merchant_id": "leonidas",
+      "source_id": "15260005695857",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-bar-orange-peel-100g",
+      "title": "შავი შოკოლადის ფილა ფორთოხლის კანით, 100 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 24.74,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Dark-Orange_Web.webp?v=1775401233"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის დახვეწილი შავი შოკოლადის ფილა ფორთოხლის კანის ნაჭრებით. 🍊🍫 ინტენსიური შავი შოკოლადის ღრმა გემო ჰარმონიულად ერწყმის ფორთოხლის ციტრუსოვან არომატსა და მსუბუქ სიტკბოს. ეს კლასიკური კომბინაცია ქმნის მდიდარ, დაბალანსებულ და გამორჩეულ გემოს, სადაც შოკოლადის სიმწარე და ფორთოხლის არომატული ნოტები იდეალურად ავსებს ერთმანეთს. დახვეწილი არჩევანი შავი შოკოლადისა და ციტრუსოვანი გემოების მოყვარულებისთვის. ✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260004516209",
+      "merchant_id": "leonidas",
+      "source_id": "15260004516209",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-tablet-salted-almonds",
+      "title": "რძიანი შოკოლადის ფილა მარილიანი ნუშით, 100 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 24.74,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Milk_SaltedAlmond_web_1.webp?v=1775400799"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "milk",
+        "flavours": "hazelnut, almond, caramel, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის ნაზი რძიანი შოკოლადის ფილა კარამელიზებული ნუშის ხრაშუნა ნატეხებითა და ზღვის მარილის მსუბუქი ნოტებით. 🍫🌰 რძიანი შოკოლადის კრემისებრი სიტკბო ჰარმონიულად ერწყმის კარამელიზებული ნუშის გამოკვეთილ არომატსა და ზღვის მარილის დახვეწილ აქცენტს. შედეგად მიიღება ტკბილისა და მარილიანის იდეალურად დაბალანსებული, ხრაშუნა კომბინაცია. გამორჩეული არჩევანი მათთვის, ვისაც კლასიკური რძიანი შოკოლადი განსხვავებული გემოსა და ტექსტურის აქცენტებით უყვარს. ✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიც",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260003631473",
+      "merchant_id": "leonidas",
+      "source_id": "15260003631473",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-bar-reduced-sugar-100g",
+      "title": "რძიანი შოკოლადის ფილა შემცირებული შაქრის შემცველობით, 100 გრ",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31.42,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Reduced_sugar_milk_web.webp?v=1775402067"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "milk",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "დააგემოვნეთ Leonidas-ის რძიანი შოკოლადის ფილა 83%-ით ნაკლები შაქრით , რომელიც 100 გრამზე მხოლოდ 8 გრამამდე შაქარს შეიცავს. რძიანი შოკოლადის ნაზი, კრემისებრი და საყვარელი გემო შენარჩუნებულია, შაქრის რაოდენობა კი მნიშვნელოვნად შემცირებული — იდეალური არჩევანი მათთვის, ვისაც სურს დატკბეს რძიანი შოკოლადით ნაკლები შაქრით, გემოზე კომპრომისის გარეშე. 8 გრ-მდე შაქარი 100 გრამზე - მეტი შოკოლადის სიამოვნება, ნაკლები შაქარი. ✨ ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს 🌾❌",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260002845041",
+      "merchant_id": "leonidas",
+      "source_id": "15260002845041",
+      "url": "https://www.belgianchocolate.ge/products/dark-chocolate-reduced-sugar-100g",
+      "title": "შავი შოკოლადი შემცირებული შაქრის შემცველობით, 100 გ",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31.42,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Reduced_Dark_web.webp?v=1775402341"
+      ],
+      "attributes": {
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit"
+      },
+      "description": "მდიდარი გემო – ნაკლები შაქარი, კომპრომისის გარეშე! დატკბით ამ გემრიელი შოკოლადის ფილით. მდიდარი და ნათელი გემო შენარჩუნებულია, მხოლოდ შაქრის შემცველობაა შემცირებული. იდეალური არჩევანია ყოველი შემთხვევისთვის – როცა გსურთ ტკბობა ჯანსაღად. ❌ არ არის ვეგეტარიანული 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს 🌾❌ არ შეიცავს გლუტენს 🥚❌ არ შეიცავს კვერცხს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ არ შეიცავს სეზამს ✅ არის ვეგეტარიანული",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260001403249",
+      "merchant_id": "leonidas",
+      "source_id": "15260001403249",
+      "url": "https://www.belgianchocolate.ge/products/vegan-chocolate-bar-rice-syrup-100g",
+      "title": "ვეგანური შოკოლადის ფილა ბრინჯის სიროფით, 100 გრ.",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31.42,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Vegan_Rice_Syrup_web.webp?v=1775402449"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "flavours": "hazelnut, fruit",
+        "occasion": "new year"
+      },
+      "description": "აღმოაჩინეთ Leonidas-ის ვეგანური შოკოლადის ფილა ბრინჯის სიროფით - დახვეწილი გემო მათთვის, ვინც მცენარეულ ალტერნატივას ეძებს. ნაზი ტექსტურა და დაბალანსებული სიტკბო ქმნის სასიამოვნო და მდიდარ შოკოლადის გემოს, რომლითაც შეგიძლიათ დატკბეთ ცხოველური წარმოშობის ინგრედიენტების გარეშე. ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს 🌾❌ არ შეიცავს გლუტენს 🥚❌ არ შეიცავს კვერცხს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ არ შეიცავს სეზამს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15260001304945",
+      "merchant_id": "leonidas",
+      "source_id": "15260001304945",
+      "url": "https://www.belgianchocolate.ge/products/vegan-dark-chocolate-bar-100g",
+      "title": "ვეგანური შავი შოკოლადის ფილა, 100 გ",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 31.42,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Vegan_Dark_Web_1.webp?v=1775402562"
+      ],
+      "attributes": {
+        "kind": "gift box, bar",
+        "chocolate": "dark",
+        "flavours": "hazelnut, fruit",
+        "occasion": "new year"
+      },
+      "description": "აღმოაჩინეთ Leonidas-ის ვეგანური შავი შოკოლადის ფილა - ინტენსიური და დახვეწილი გემო ნამდვილი შავი შოკოლადის მოყვარულებისთვის. კაკაოს მდიდარი არომატი, ღრმა და გამოკვეთილი გემო და სასიამოვნო ტექსტურა ქმნის შოკოლადის სრულყოფილ გამოცდილებას - ცხოველური წარმოშობის ინგრედიენტების გარეშე. ⚠️ალერგენების შესახებ ინფორმაცია: Leonidas-ის ასორტიმენტი შესაძლოა შეიცავდეს რძეს, სოიას, გლუტენსა და სხვადასხვა სახის თხილეულს. 🚫 არ შეიცავს ალკოჰოლს 🥜❌ არ შეიცავს მიწისთხილს 🌾❌ არ შეიცავს გლუტენს 🥚❌ არ შეიცავს კვერცხს ⚠️❌ არ შეიცავს სულფიტებს 🌱❌ არ შეიცავს სეზამს",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15259496513905",
+      "merchant_id": "leonidas",
+      "source_id": "15259496513905",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-set-dora",
+      "title": "შოკოლადის ნაკრები \"დორა\"",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 195,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/dora_1_web_1.webp?v=1775415366",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Dora_3.webp?v=1775415366"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit, liqueur"
+      },
+      "description": "🎁 ეს ბოქსი აერთიანებს 24 ცალ განსხვავებულ პრალინეს რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვანი გემოებითა და განსხვავებული შიგთავსებით. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ფორთოხლის, ალუბლისა და დრაკონის ხილის კრემები. 🍒 ლიქიორის პრალინ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15259481473393",
+      "merchant_id": "leonidas",
+      "source_id": "15259481473393",
+      "url": "https://www.belgianchocolate.ge/products/truffle-set",
+      "title": "ტრუფელების ნაკრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": false,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/trufel.webp?v=1758929128",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Truffe-Marc-de-champagne-coupee-BD.webp?v=1758929128",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/3590-Truffe-classique-coupee.webp?v=1758929128",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/3591-truffe-noire-coupee.webp?v=1758929128"
+      ],
+      "attributes": {
+        "kind": "gift box, truffles",
+        "chocolate": "milk, dark, white"
+      },
+      "description": "გაიზიარეთ ნამდვილი გურმანული სიამოვნება Leonidas-ის ექსკლუზიურ ტრიუფელის ნაკრებთან ერთად, რომელიც მოიცავს სამ დახვეწილ გემოს: Marc de Champagne, Classique და Noire. Marc de Champagne - ნაზი და გამომხატველი გემოების კომბინაცია. Leonidas-ის შოკოლატიერების მიერ შექმნილი ეს შედევრი წარმოადგენს თეთრი და რძიანი შოკოლადის განაშეს, რომელიც არომატიზებულია Marc de Champagne-ის შამპანის დისტილატით და დაფარულია თეთრი შოკოლადის ფხვნილით. შეიცავს ალკოჰოლს. Classique - კლასიკური ტრიუფელი — შავი და რძიანი შოკოლადის განაში, დაფარულია შავი შოკოლადის თხელ ფენით, რომელიც დაფარულია კაკაოს ფხვნილით. ეს არის მდიდარი",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15259477115249",
+      "merchant_id": "leonidas",
+      "source_id": "15259477115249",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-set-metal-heart",
+      "title": "შოკოლადის ნაკრები \"ამორე\"",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Heart_2.webp?v=1775422640",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Heart_1.webp?v=1775422640"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, fruit",
+        "occasion": "love"
+      },
+      "description": "სიყვარულით შერჩეული საჩუქარი განსაკუთრებული ადამიანისთვის. 💝 ელეგანტური გულის ფორმის მეტალის ბოქსი , რომელშიც Leonidas-ის კოლექციიდან შერჩეული 9 განსხვავებული პრალინე თავსდება. რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვანი გემოები თითოეულ ბოქსს პატარა შოკოლადის აღმოჩენად აქცევს. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours",
+          "occasion"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15259472429425",
+      "merchant_id": "leonidas",
+      "source_id": "15259472429425",
+      "url": "https://www.belgianchocolate.ge/products/white-chocolate-set",
+      "title": "თეთრი შოკოლადის ნაკრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotinwhite2-web_1.webp?v=1775831894",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotinwhite3web_1.webp?v=1775831894",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/white1web_1.webp?v=1775831894",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotinwhite4web.webp?v=1775831894"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "white",
+        "flavours": "hazelnut, pistachio, caramel, strawberry, fruit"
+      },
+      "description": "თეთრი შოკოლადის ნაკრები Leonidas-ის გამორჩეულ და განსაკუთრებულ გემოებს აერთიანებს და სპეციალურად თეთრი შოკოლადის მოყვარულებისთვისაა შექმნილი. ნაკრებში დაგხვდებათ თეთრი შოკოლადის მრავალფეროვანი არჩევანი: ✨ ლეგენდარული გემო - Leonidas-ის ცნობილი Manon თეთრი შოკოლადით და დარიჩინის არომატით. 🍮 კარამელისა და თხილის ნოტები - თეთრი შოკოლადის პრალინეები კარამელის არომატითა და კარამელიზებული თხილით. 💚 კრემოვანი შიგთავსი - ფისტის ნაზი და ხავერდოვანი კრემი. 🍓 ხილის გემოები - მარწყვისა და ეგზოტიკური დრაკონის ხილის კრემები. 🎁 შენიშვნა: ბოქსის შემადგენლობა შესაძლოა ფოტოზე წარმოდგენილისგან განსხვავდებოდე",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15257683165553",
+      "merchant_id": "leonidas",
+      "source_id": "15257683165553",
+      "url": "https://www.belgianchocolate.ge/products/chocolate-set-classic-m-metal",
+      "title": "შოკოლადის ნაკრები \"ელისე\"",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 220,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Godl_1_web.webp?v=1775415216",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Gold_2_web.webp?v=1775415216",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Gold_3.webp?v=1775415216"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit"
+      },
+      "description": "🎁ეს ელეგანტური ოქროსფერი მეტალის ბოქსი აერთიანებს Leonidas-ის კოლექციიდან შერჩეულ 30 განსხვავებულ პრალინეს - თეთრი, რძიანი და შავი შოკოლადის მრავალფეროვანი გემოებით. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ფორთოხლის, ალუბლისა და დრაკონის ხილის",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15257682641265",
+      "merchant_id": "leonidas",
+      "source_id": "15257682641265",
+      "url": "https://www.belgianchocolate.ge/products/milk-chocolate-set",
+      "title": "რძიანი შოკოლადის ნაკრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotinmilk1web_1.webp?v=1775831823",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotinmilk3web_1.webp?v=1775831823",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotinmilk2_1.webp?v=1775831823",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotinmilk4web_1.webp?v=1775831823"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk",
+        "flavours": "hazelnut, almond, caramel, coffee, raspberry, coconut, fruit"
+      },
+      "description": "🍫 რძიანი შოკოლადის ნაკრები Leonidas-ის კლასიკურ და განსხვავებულ გემოებს აერთიანებს და სპეციალურად რძიანი შოკოლადის მოყვარულებისთვისაა შექმნილი. ნაკრებში დაგხვდებათ რძიანი შოკოლადის მრავალფეროვანი არჩევანი: 🍫 კლასიკური გემოები - რძიანი შოკოლადის პრალინეები, ხრაშუნა შიგთავსები, თხილის კრემი, კარამელის ნატეხები, თხილი და ნუში. ☕ ხავერდოვანი გემოები - ყავა, კარამელი, ვანილის კრემი და დარიჩინი. 🍌 ხილისა და ეგზოტიკური ნოტები - ბანანის, ქოქოსისა და ჟოლოს ნაზი კრემები. 🎁 შენიშვნა: ბოქსის შემადგენლობა შესაძლოა ფოტოზე წარმოდგენილისგან განსხვავდებოდეს. თუ გსურთ, პრალინეები თქვენი გემოვნებით შეარჩიოთ,",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15257681658225",
+      "merchant_id": "leonidas",
+      "source_id": "15257681658225",
+      "url": "https://www.belgianchocolate.ge/products/black-chocolate-set",
+      "title": "შავი შოკოლადის ნაკრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotindark3-web_1.webp?v=1775831618",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/ballotindark2web_1.webp?v=1775831618",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotindarkweb1_1.webp?v=1775831618",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/ballotindark4-web_1.webp?v=1775831618"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "dark",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, orange, raspberry, strawberry, fruit, liqueur"
+      },
+      "description": "🍫 შავი შოკოლადის ნაკრები Leonidas-ის კლასიკურ და განსხვავებულ გემოებს აერთიანებს და სპეციალურად შავი შოკოლადის მოყვარულებისთვისაა შექმნილი. ნაკრებში დაგხვდებათ შავი შოკოლადის მრავალფეროვანი არჩევანი: 🍫 კლასიკური გემოები - შავი შოკოლადის პლრალინე, ხრაშუნა შიგთავსის პრალინე, 72%-იანი შავი შოკოლადი და შავი შოკოლადის განაში, პრალინეები თხილითა და ნუშით. ☕ კრემოვანი და ხავერდოვანი გემოები: ყავა, კარამელი, მარილიანი კარამელი, ვანილის და ფისტის კრემი. 🍊 ხილის ნოტები - ლიმონის კრემი, ფორთოხალი, ჟოლოს კრემი და მარწყვისა და ბალზამიკოს გამორჩეული კომბინაცია. 🍒 ლიქიორის შიგთავსი: ალუბლის ლიქიორის კრემ",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    },
+    {
+      "id": "leonidas:15257680281969",
+      "merchant_id": "leonidas",
+      "source_id": "15257680281969",
+      "url": "https://www.belgianchocolate.ge/products/mixed-chocolate-set",
+      "title": "შოკოლადის შერეული ნაკრები",
+      "brand": "Leonidas",
+      "category": [
+        "chocolate"
+      ],
+      "price": {
+        "amount": 85,
+        "currency": "GEL"
+      },
+      "in_stock": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotin_mix_web_1.webp?v=1775831996",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotin_mix_3_web_1.webp?v=1775831996",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotin_mix_2_web_1.webp?v=1775831996",
+        "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/balotin_mix_4_web_1.webp?v=1775831996"
+      ],
+      "attributes": {
+        "kind": "gift box, pralines",
+        "chocolate": "milk, dark, white",
+        "flavours": "hazelnut, almond, pistachio, caramel, coffee, raspberry, strawberry, coconut, fruit, liqueur"
+      },
+      "description": "შერეული შოკოლადის ნაკრები აერთიანებს რძიანი, შავი და თეთრი შოკოლადის მრავალფეროვან გემოებს - კლასიკური პრალინეებიდან ხილის არომატებამდე. 🍫 კლასიკური გემოები - შეფუთვაში შესაძლოა დაგხვდეთ რძიანი და შავი შოკოლადის კლასიკური პრალინეები, პრალინეები ხრაშუნა შიგთავსით, 72%-იანი შავი შოკოლადი, პრალინეები თხილით, ნუშით ან კარამელის ნატეხებით. ☕ ხავერდოვანი და არომატული შიგთავსები - კარამელი, მარილიანი კარამელი, ყავა, ვანილის კრემი, დარიჩინი და ფისტის კრემი. 🍓 ხილის მრავალფეროვანი გემოები - ქოქოსის, ბანანის, ჟოლოს, მარწყვის, ლიმონის, ფორთოხლის, ალუბლისა და დრაკონის ხილის კრემები. 🍒 ლიქიორის პრალინეე",
+      "source": {
+        "method": "feed",
+        "fetched_at": "2026-11-28T14:08:14.711Z",
+        "derived": [
+          "kind",
+          "chocolate",
+          "flavours"
+        ]
+      }
+    }
+  ]
+}
