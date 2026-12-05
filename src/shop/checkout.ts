@@ -201,9 +201,12 @@ function pickupQuote(pickup: NonNullable<Merchant["pickup"]>, index = 0): Delive
 // --- Arrival estimate, in Tbilisi time ------------------------------------------------------
 
 const TZ = "Asia/Tbilisi";
+// Made once: a formatter is costly to create, and a search under a mandate quotes delivery for
+// thousands of products (a new one per call took gigabytes and crashed small servers).
+const PARTS = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", weekday: "short", day: "numeric", month: "short", hourCycle: "h23" });
+const WEEKDAY = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short" });
 function tbilisiParts(d: Date) {
-  const f = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", weekday: "short", day: "numeric", month: "short", hourCycle: "h23" });
-  const parts = Object.fromEntries(f.formatToParts(d).map(p => [p.type, p.value]));
+  const parts = Object.fromEntries(PARTS.formatToParts(d).map(p => [p.type, p.value]));
   return { minutes: Number(parts.hour) * 60 + Number(parts.minute), label: `${parts.weekday} ${parts.day} ${parts.month}`, hm: `${parts.hour}:${parts.minute}` };
 }
 
@@ -230,7 +233,7 @@ function arrival(rule: DeliveryRule, now: Date): { label: string; earliest: Date
   if (days) {
     const workingDay = (n: number) => {
       const d = new Date(now);
-      while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); const wd = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short" }).format(d); if (wd !== "Sat" && wd !== "Sun") n--; }
+      while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); const wd = WEEKDAY.format(d); if (wd !== "Sat" && wd !== "Sun") n--; }
       return d;
     };
     const last = workingDay(Number(days[2] ?? days[1]) + (pastCutoff ? 1 : 0));

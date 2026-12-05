@@ -65,9 +65,17 @@ export const TOOLS = {
       const limit = am ? (am.kind === "task" ? am.max_total_gel : am.period?.max_gel) : undefined;
       // …and only what can be delivered there at a stated price, within the total with delivery.
       const area = am?.delivery_area || "Tbilisi", shop = new Map(ctx.merchants.map(m => [m.id, m]));
+      // One quote per shop and price, not per product: a mandate can cover thousands of products.
+      const quoted = new Map<string, boolean>();
       const payable = (p: Product) => {
-        const m = shop.get(p.merchant_id), q = m && quoteDelivery(m, area, 1, p.price.amount);
-        return !!q && q.cost_gel != null && !q.below_minimum_gel && p.price.amount + q.cost_gel <= (limit ?? Infinity) + 0.001;
+        const key = p.merchant_id + "|" + p.price.amount;
+        let ok = quoted.get(key);
+        if (ok === undefined) {
+          const m = shop.get(p.merchant_id), q = m && quoteDelivery(m, area, 1, p.price.amount);
+          ok = !!q && q.cost_gel != null && !q.below_minimum_gel && p.price.amount + q.cost_gel <= (limit ?? Infinity) + 0.001;
+          quoted.set(key, ok);
+        }
+        return ok;
       };
       const pool = am ? ctx.products.filter(p => am.payees.some(x => x.merchant_id === p.merchant_id) && am.categories.includes(mandateCategory(p, p.merchant_id)) && payable(p)) : ctx.products;
       const r = searchProducts(pool, limit && !(Number(a.max_price) < limit) ? { ...a, max_price: limit } : a);
