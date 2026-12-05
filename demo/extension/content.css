@@ -1,0 +1,24 @@
+/* Agora concept demo: the button on the shops' checkouts and the confirmation overlay.
+   Each site's look: 8000 Vintages (maroon pill buttons, Helvetica), extra.ge (purple, 8px corners). */
+.agora-x { --ax: #912d37; --ax-radius: 18px; --ax-font: "Helvetica Neue", Helvetica, Arial, sans-serif; margin: 12px 0 14px; font-family: var(--ax-font); }
+.agora-x--extra { --ax: #7a1dff; --ax-radius: 8px; --ax-font: AdapterGeorgianText-Bold, ui-sans-serif, system-ui, sans-serif; }
+.agora-x__btn { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; padding: 10px 16px; border-radius: var(--ax-radius); border: 1.5px solid var(--ax); background: #fff; color: var(--ax); font: 600 15px/1.2 var(--ax-font); cursor: pointer; transition: background .15s, color .15s; }
+.agora-x__btn:hover, .agora-x__btn:focus-visible { background: var(--ax); color: #fff; }
+.agora-x__btn:focus-visible { outline: 2px solid var(--ax); outline-offset: 2px; }
+.agora-x__btn span span { font-weight: 400; }
+.agora-x__mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #180637; color: #fff; font: 800 12px/1 system-ui, sans-serif; flex: none; }
+.agora-x__sub { margin-top: 6px; font: 400 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #6b6b6b; }
+.agora-x__tag { display: inline-block; font: 700 10px/1 system-ui, sans-serif; letter-spacing: .03em; padding: 3px 6px; border-radius: 4px; background: #fff3cd; color: #604400; vertical-align: 1px; }
+.agora-x--extra { margin-top: 10px; }
+
+.agora-ov { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: rgba(12, 8, 30, .55); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; animation: agora-in .2s ease-out; }
+.agora-ov__card { width: min(420px, calc(100vw - 32px)); background: #fff; color: #1c1933; border-radius: 18px; padding: 28px 24px 20px; text-align: center; box-shadow: 0 24px 80px rgba(0, 0, 0, .3); }
+.agora-ov__check { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: #83c63f; color: #fff; font: 700 34px/1 system-ui, sans-serif; }
+.agora-ov__check.no { background: #e46b61; }
+.agora-ov h2 { margin: 0 0 6px; font: 700 20px/1.2 system-ui, sans-serif; color: #1c1933; }
+.agora-ov p { margin: 4px 0; font-size: 13px; color: #55506e; }
+.agora-ov .agora-ov__amt { font-size: 17px; font-weight: 600; color: #1c1933; }
+.agora-ov__fine { margin-top: 12px !important; font-size: 11px !important; }
+.agora-ov__close { all: unset; box-sizing: border-box; margin-top: 16px; width: 100%; padding: 11px; border-radius: var(--ax-radius, 10px); background: var(--ax, #7161f5); color: #fff; font: 600 14px/1 system-ui, sans-serif; cursor: pointer; text-align: center; }
+@keyframes agora-in { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .agora-ov { animation: none; } }

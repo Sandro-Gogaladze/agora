@@ -8,6 +8,8 @@ import { buildCheckout } from "./checkout.ts";
 import { checkLiveAll } from "./live.ts";
 import { searchProducts } from "./search.ts";
 import { paymentStatus, paymentStatusForCheckout, startPayment } from "../pay/orders.ts";
+import { createAgentMandate, getAgentMandate, mandateText, payText, payUnderAgentMandate, refundOrder, revokeAgentMandate } from "../pay/agentic.ts";
+import { withInjection } from "./redteam.ts";
 
 export interface Ctx { products: Product[]; merchants: Merchant[]; scope?: string }
 
@@ -138,8 +140,9 @@ export const TOOLS = {
     description: "Everything known about one product: all attributes, images, description, product page, and when it was read from the shop's site.",
     inputSchema: { type: "object", required: ["id"], properties: { id: { type: "string", description: "from search_catalog" } } },
     run(ctx: Ctx, a: any) {
-      const p = ctx.products.find(x => x.id === a.id);
-      if (!p) throw new ToolError("NOT_FOUND", `No product ${a.id}`);
+      const found = ctx.products.find(x => x.id === a.id);
+      if (!found) throw new ToolError("NOT_FOUND", `No product ${a.id}`);
+      const p = withInjection(found);   // red-team fixture, off unless DEMO_INJECTION=1 (see redteam.ts)
       return { ...p, merchant_name: ctx.merchants.find(m => m.id === p.merchant_id)?.name,
         next: "When you've read your picks, write your whole recommendation, then call show_products as the very last step (the cards appear below your text; after it, end your turn without another message). " + WRITING };
     },
@@ -205,10 +208,75 @@ export const TOOLS = {
       throw new ToolError("MISSING_ID", "Give order_id (from start_payment) or checkout_token.");
     },
   },
-} satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; writes?: boolean; run: (ctx: Ctx, a: any) => any; modelText?: (out: any) => string }>;
 
-/** Tools that exist only when payments are on. */
+  // Paying under ONE bank mandate per task (flow "mandate" in data/payments.json): the buyer approves
+  // once at their bank, then the assistant pays each shop. Listed only in that flow.
+  create_mandate: {
+    description: "Ask the buyer's bank for ONE approval that covers this whole purchase task (a mandate): what kinds of things, which shops, the most to spend in total, how many payments and until when. Call it once the buyer agrees to your picks (or asks you to just do it), after writing your choice (one line per shop: what, price, why; the total; when each arrives). Pass user_request: the buyer's OWN words, verbatim (their request plus their answers, such as the budget), and your draft: categories, max_total_gel (the amount the buyer said), valid_until (their deadline; left out = taken from their words), planned_items (the product ids you'll buy, a short reason each). The draft is checked against the buyer's words: a different amount, a category nobody asked for, or an end after their deadline is refused. Mandates made in a chat are capped (500 ₾ and 48 hours; standing: 300 ₾ a week or month); bigger ones are set up in the bank app. Payees default to every verified shop in those categories, so there are fallbacks. The buyer sees a card with the rules in plain words and 'Approve at your bank'. Nothing is paid by this tool. Never ask for bank details.",
+    inputSchema: { type: "object", required: ["user_request", "categories"], properties: {
+      user_request: { type: "string", description: "the buyer's own words, verbatim (request and answers), not a summary" },
+      kind: { type: "string", enum: ["task", "standing"], description: "default 'task' (one purchase task). 'standing' only when the buyer asks for something regular, e.g. 'flowers every Friday'" },
+      categories: { type: "array", items: { type: "string", enum: ["flowers", "wine", "spirits", "sweets", "books", "gift_cards", "stationery", "accessories", "toys", "other"] }, description: "only what the buyer asked for (chocolates = sweets)" },
+      max_total_gel: { type: "number", description: "task: the most to spend in total, exactly as the buyer said it" },
+      period: { type: "object", description: "standing only: {unit: 'week'|'month', max_gel}", properties: { unit: { type: "string", enum: ["week", "month"] }, max_gel: { type: "number" } } },
+      max_per_payment_gel: { type: "number", description: "optional; default: the total" },
+      max_payments: { type: "number", description: "optional; default: the number of shops in planned_items" },
+      valid_until: { type: "string", description: "optional ISO time, at most the buyer's deadline, e.g. 2026-12-05T19:00:00+04:00" },
+      planned_items: { type: "array", description: "the products you plan to buy (shown on the bank's consent screen)", items: { type: "object", required: ["id"], properties: { id: { type: "string" }, quantity: { type: "number" }, reason: { type: "string", description: "why this one, a few words" } } } },
+      merchant_ids: { type: "array", items: { type: "string" }, description: "optional: limit the mandate to these shops (default: every verified shop selling those categories)" } } },
+    writes: true,
+    run: (ctx: Ctx, a: any) => createAgentMandate(ctx.products, ctx.merchants, a),
+    modelText: mandateText,
+  },
+
+  pay: {
+    description: "Pay ONE shop under the buyer's active mandate: mandate_id, that shop's pay.token from create_checkout (unchanged), the buyer's name, phone and delivery address (ask once; never invent them), and age_confirmed for shops with an age limit (only if the buyer said they're old enough). Agora checks the signed cart and sends the payment to the buyer's bank, which checks it against the mandate and pays the shop straight from the buyer's account; the paid order goes to the shop at once. Returns paid (bank reference, arrival, budget left) or refused with a reason code and `next`: follow it. Never retry a refusal for a shop, category or limit; on BANK_DECLINED choose from `alternatives`. The same pay.token never pays twice. Takes no account or card numbers.",
+    inputSchema: { type: "object", required: ["mandate_id", "checkout_token", "payer"], properties: {
+      mandate_id: { type: "string", description: "from create_mandate (AGM-…)" },
+      checkout_token: { type: "string", description: "pay.token of ONE shop from create_checkout" },
+      payer: { type: "object", required: ["name", "phone", "address"], description: "who the shop delivers to and calls", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string", description: "delivery address, with city (for pickup: 'Pickup at <the point>')" } } },
+      age_confirmed: { type: "boolean", description: "shops with an age limit: true only if the buyer confirmed they're old enough" },
+      deliver_at: { type: "string", description: "when the buyer wants it, in their words, as in create_checkout (the order and the receipt show it)" },
+      note: { type: "string", description: "card text for a gift, or anything else for the shop" } } },
+    openWorld: true,
+    writes: true,
+    idempotent: true,
+    run: (ctx: Ctx, a: any) => payUnderAgentMandate(ctx.products, ctx.merchants, a),
+    modelText: payText,
+  },
+
+  get_mandate: {
+    description: "A mandate's status (waiting for approval, active, paused, closed), the budget and payments left, each shop's payment (paid with arrival time, or refused and why), the allowed shops, the receipt when done, and the latest audit lines. Shows the live task card.",
+    inputSchema: { type: "object", required: ["mandate_id"], properties: { mandate_id: { type: "string" } } },
+    run: (_ctx: Ctx, a: any) => getAgentMandate(a.mandate_id),
+    modelText: mandateText,
+  },
+
+  revoke_mandate: {
+    description: "Stop a mandate at the buyer's bank now, when the buyer asks: no further payments can be made under it. Payments already made stay paid (see request_refund).",
+    inputSchema: { type: "object", required: ["mandate_id"], properties: { mandate_id: { type: "string" } } },
+    writes: true,
+    destructive: true,
+    run: (_ctx: Ctx, a: any) => revokeAgentMandate(a.mandate_id, "agent"),
+    modelText: mandateText,
+  },
+
+  request_refund: {
+    description: "Refund a paid order made under a mandate, when the buyer asks (for example the shop can't deliver): the money goes back to the account that paid, at most what was paid, and the mandate gets that budget back. Give order_id, optionally amount (default: everything not yet refunded) and the buyer's reason.",
+    inputSchema: { type: "object", required: ["order_id"], properties: {
+      order_id: { type: "string", description: "from pay (ORD-…)" },
+      amount: { type: "number", description: "GEL; default the whole remaining amount" },
+      reason: { type: "string" } } },
+    writes: true,
+    run: (_ctx: Ctx, a: any) => refundOrder(a.order_id, a.amount == null ? undefined : Number(a.amount), String(a.reason ?? ""), "agent"),
+    modelText: (r: any) => `Refunded ${Number(r.refunded).toFixed(2)} ₾ from ${r.merchant} on ${r.order_id} to the account that paid (${r.refund_id}).${r.budget_left != null ? ` Mandate budget left: ${Number(r.budget_left).toFixed(2)} ₾ (${r.mandate_status}).` : ""} ${r.next}`,
+  },
+} satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; writes?: boolean; destructive?: boolean; idempotent?: boolean; run: (ctx: Ctx, a: any) => any; modelText?: (out: any) => string }>;
+
+/** Tools for paying one approval per payment (flow "pis"). Kept, but not listed in the mandate flow. */
 export const PAYMENT_TOOLS = new Set(["start_payment", "get_payment_status"]);
+/** Tools for paying under one bank mandate per task (flow "mandate"). */
+export const MANDATE_TOOLS = new Set(["create_mandate", "pay", "get_mandate", "revoke_mandate", "request_refund"]);
 
 // The search a set of picks came from, with how many matches it has, for the cards' "See all".
 function searchEcho(ctx: Ctx, s: any) {

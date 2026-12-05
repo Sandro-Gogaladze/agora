@@ -10,6 +10,9 @@
 //   GET  /                 what this is and how to connect
 //   GET  /favicon.ico, /icon.png, /icon.svg, /apple-touch-icon.png   Agora's icon
 //   /pay/<order>[/done]    our payment pages: choose a bank, then the bank's approval; where the bank sends the buyer back
+//   /mandate/<id>[/done]   approving an agent-payment mandate: choose a bank, then its consent screen; where it sends the buyer back
+//   POST /agora/callbacks/bank   the bank's signed status callbacks
+//   /merchant/<id>, /agora/control, /demo   for recording the demo: a shop's Agora page, the control room, the storyboard (demo-site.ts)
 //   /sandbox-bank/…        the test bank for trying payments (only when data/payments.json is in sandbox mode)
 //
 // Buyers' tools only. The admin tools are not served here.
@@ -22,6 +25,8 @@ import { loadProfiles } from "../catalog/profiles.ts";
 import { handleBank } from "../pay/bank.ts";
 import { paymentsOn, setPublicBase } from "../pay/config.ts";
 import { handlePay } from "../pay/pages.ts";
+import { handleAgoraMandatePages } from "../pay/mandate-pages.ts";
+import { handleDemoSite } from "../pay/demo-site.ts";
 import { brandFile, ICON_LINKS } from "./brand.ts";
 
 const PORT = Number(process.env.PORT || 8787);
@@ -69,7 +74,7 @@ const server = createServer(async (req, res) => {
   if (req.method === "OPTIONS") return send(res, 204);
   // Payment approval links point back at whatever address this server was reached at.
   setPublicBase(baseUrl(req));
-  if (paymentsOn() && (await handlePay(req, res, url) || await handleBank(req, res, url))) return;
+  if (paymentsOn() && (await handlePay(req, res, url) || await handleAgoraMandatePages(req, res, url, () => readBody(req)) || await handleDemoSite(req, res, url, () => readBody(req)) || await handleBank(req, res, url))) return;
 
   const m = url.pathname.match(/^\/(?:m\/([a-z0-9-]+)\/)?mcp\/?$/);
   if (m) {

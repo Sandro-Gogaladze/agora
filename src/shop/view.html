@@ -136,6 +136,32 @@
   .paybox.no b { color: var(--no); }
   details summary { cursor: pointer; font-size: 12px; color: var(--muted); }
 
+  /* The task card: one approval at the bank, then the assistant pays each shop */
+  .task { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--tint); color: var(--muted); white-space: nowrap; }
+  .pill.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+  .pill.no { color: var(--no); background: color-mix(in srgb, var(--no) 10%, transparent); }
+  .pill.wait { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .pill.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+  .demo-tag { font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: #fff3cd; color: #604400; margin-left: 6px; vertical-align: 1px; }
+  .said { font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 8px; margin: 6px 0 10px; }
+  .rules { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 3px; }
+  .rules li { font-size: 13px; display: flex; gap: 7px; }
+  .rules li::before { content: "✓"; color: var(--ok); font-weight: 700; flex: none; }
+  .meter { height: 6px; border-radius: 6px; background: var(--tint); overflow: hidden; margin: 2px 0 4px; border: 1px solid var(--line); }
+  .meter span { display: block; height: 100%; background: var(--ok); transition: width .4s; }
+  .srow { display: grid; grid-template-columns: 20px 1fr auto; gap: 2px 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); }
+  .srow .ic { font-weight: 700; text-align: center; }
+  .srow.paid .ic { color: var(--ok); } .srow.refused .ic, .srow.declined .ic { color: var(--no); } .srow.planned .ic { color: var(--muted); }
+  .srow .amt { font-weight: 600; white-space: nowrap; }
+  .srow .why { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
+  .srow.refused .why b, .srow.declined .why b { color: var(--no); font-weight: 600; }
+  .approve { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--tint); }
+  .receipt { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+  .receipt b { color: var(--ok); }
+  .trail { margin: 6px 0 0; padding: 0; list-style: none; }
+  .trail li { font-size: 12px; color: var(--muted); padding: 2px 0; }
+
   /* Browse */
   .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
   .toolbar input, .toolbar select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; }
@@ -190,7 +216,7 @@
   // form: what the buyer typed in the checkout, by field key, shared by every shop (kept in memory only).
   // ship: per shop, delivery or pickup and how far along: { method, point, step, del, pickupPay, quoting }.
   // pay: each shop's payment by merchant id.
-  const S = { view: null, prev: null, layout: "cards", area: "Tbilisi", ageOk: {}, browse: null, busy: "", form: {}, ship: {}, pay: { orders: {}, error: "", errorShop: "" } };
+  const S = { view: null, prev: null, mandate: null, layout: "cards", area: "Tbilisi", ageOk: {}, browse: null, busy: "", form: {}, ship: {}, pay: { orders: {}, error: "", errorShop: "" } };
 
   // ---------- basket (kept in this view; shared with the other card views when the browser allows) ----------
   const KEY = "georgian-shops-basket";
@@ -595,7 +621,7 @@
         sumRow(way, cost === 0 ? "Free" : cost === null ? "Shop will confirm" : cost === undefined ? "…" : gel(cost)),
         sumRow("Total" + (cost == null ? " (without delivery)" : ""), gel(sub + (cost || 0)), "total")),
       miss.length ? el("div", { className: "small missing", textContent: "To continue, fill in: " + miss.join(", ") + "." })
-        : el("button", { className: "btn primary", disabled: !!s.quoting || busy, textContent: busy ? "One moment…" : "Continue to payment →", onclick: () => toPayment(c) }),
+        : el("button", { className: "btn primary", disabled: !!s.quoting || busy, textContent: busy ? "One moment…" : c.pay && c.pay.method === "mandate" ? "Continue →" : "Continue to payment →", onclick: () => toPayment(c) }),
     ];
   }
 
@@ -639,6 +665,7 @@
   const plainReason = (po) => String(po.reason || po.status).replace(/\s*\([A-Z]{2}\d{2}\)/, "");
 
   function paySection(c, d, gated, openAll, host) {
+    if (c.pay.method === "mandate") return mandatePayBox(c, gated, openAll, host);
     const po = S.pay.orders[c.merchant_id];
     if (po && po.status === "paid") return paidBox(po);
     const busy = S.busy === "pay:" + c.merchant_id;
@@ -712,7 +739,8 @@
       const pk = c.pickup && c.pickup.pay;
       const tries = [[c.fulfilment === "pickup" ? "pickup" : "delivery", c.pay], ["pickup", pk && (!c.pay || pk.token !== c.pay.token) ? pk : null]];
       for (const [method, p] of tries) {
-        if (!p || !p.token || S.pay.orders[c.merchant_id]) continue;
+        // Under a mandate the assistant pays (the task card follows it): nothing to recover here.
+        if (!p || !p.token || p.method === "mandate" || S.pay.orders[c.merchant_id]) continue;
         try {
           const r = parse(await app.callServerTool({ name: "get_payment_status", arguments: { checkout_token: p.token } }));
           if (r && !r.error && r.order_id && !S.pay.orders[c.merchant_id]) { Object.assign(ship(c), { method, step: "pay" }); setPay(r); }
@@ -751,6 +779,115 @@
         po.status === "awaiting_approval" ? waitingBox(po, true)
           : po.status === "paid" ? paidBox(po)
           : el("div", { className: "paybox no" }, el("b", { textContent: "Not paid" }), el("div", { className: "small", textContent: plainReason(po) + ". Nothing left your account." }))),
+    ];
+  }
+
+  // ---------- the task card: approve once at the bank, then the assistant pays each shop ----------
+  // In the mandate flow the checkout card doesn't pay: the assistant does, under the buyer's bank mandate.
+  function mandatePayBox(c, gated, openAll, host) {
+    return el("div", {},
+      el("div", { className: "paybox" },
+        el("b", { textContent: "Your assistant pays this under your mandate" }),
+        el("div", { className: "small", style: "margin-top:2px", textContent: "You approve once at your bank, for the whole task. Then " + gel(c.pay.amount) + " goes straight to " + c.merchant + "; your bank checks the shop, the amount and your limits." + (c.pay.sandbox ? " Demo bank: no real money." : "") }),
+        gated ? el("div", { className: "small", style: "margin-top:4px", textContent: "Tick the box above to confirm your age." }) : null),
+      el("div", { className: "links", style: "justify-content:flex-start;gap:2px 14px" },
+        el("button", { className: "link", disabled: gated, textContent: "Or buy on " + (host || c.merchant) + " yourself ↗", onclick: openAll })));
+  }
+
+  const MANDATE_PILL = { awaiting_bank: ["Approve at your bank", "wait"], awaiting_authorisation: ["Waiting for your bank", "wait"], active: ["Approved", "ok"], paused: ["Paused", "warn"], completed: ["Done", "ok"], revoked: ["Stopped", "no"], expired: ["Ended", "no"], rejected: ["Declined", "no"] };
+  const waitingMandate = (m) => m.status === "awaiting_bank" || m.status === "awaiting_authorisation";
+  const openMandate = (m) => waitingMandate(m) || m.status === "active" || m.status === "paused";
+  const announcedKey = (id) => "agora-mandate-approved:" + id;
+
+  function setMandate(m) {
+    const before = S.mandate && S.mandate.mandate_id === m.mandate_id ? S.mandate : null;
+    // Keep what only this card knows: where it came from, whether the bank page was opened, a pending "stop?".
+    S.mandate = { ...m, origin: before ? before.origin : m.origin, audit: m.audit || (before && before.audit),
+      opened: !!(before && before.opened), announced: !!(before && before.announced), confirmRevoke: !!(before && before.confirmRevoke && before.status === m.status) };
+    // The buyer approved at the bank: tell the assistant to go ahead, once (from the card the mandate was created in).
+    if (before && waitingMandate(before) && m.status === "active") announceApproved(S.mandate);
+    if (before && before.status !== m.status && m.status !== "active" && can.context())
+      app.updateModelContext({ content: [{ type: "text", text: "Mandate " + m.mandate_id + " is now " + m.status_text + "." }] }).catch(() => {});
+    if (openMandate(m) && !m.receipt) followMandate(m.mandate_id); else stopMandate();
+    if (S.view && S.view.kind === "mandate") draw();
+  }
+
+  function announceApproved(m) {
+    let done = false;
+    try { done = !!localStorage.getItem(announcedKey(m.mandate_id)); localStorage.setItem(announcedKey(m.mandate_id), "1"); } catch {}
+    if (done || m.origin !== "create") return;
+    if (can.message()) { m.announced = true; ask("Approved at my bank, go ahead"); }
+    else if (can.context()) app.updateModelContext({ content: [{ type: "text", text: "The buyer approved mandate " + m.mandate_id + " at their bank: it's active. Pay each shop now." }] }).catch(() => {});
+  }
+
+  let mfollow = null;
+  function followMandate(id) {
+    if (!can.tools() || (mfollow && mfollow.id === id)) return;
+    stopMandate();
+    const started = Date.now();
+    const tick = async () => {
+      const m = S.mandate;
+      if (!m || m.mandate_id !== id || !openMandate(m) || Date.now() - started > 30 * 60_000) return stopMandate();
+      try { const r = parse(await app.callServerTool({ name: "get_mandate", arguments: { mandate_id: id } })); if (r && r.mandate && !r.error) setMandate(r); } catch {}
+    };
+    mfollow = { id, tick, timer: setInterval(tick, 2500) };
+  }
+  function stopMandate() { if (mfollow) { clearInterval(mfollow.timer); mfollow = null; } }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && mfollow) mfollow.tick(); });
+
+  async function revokeFromCard(m) {
+    if (!m.confirmRevoke) { m.confirmRevoke = true; return draw(); }
+    S.busy = "revoke"; draw();
+    try { const r = parse(await app.callServerTool({ name: "revoke_mandate", arguments: { mandate_id: m.mandate_id } })); S.busy = ""; if (r && r.mandate) setMandate(r); else draw(); }
+    catch { S.busy = ""; draw(); }
+  }
+
+  function shopRow(r) {
+    const icon = { paid: "✓", refused: "✗", declined: "✗", planned: "○" }[r.state] || "•";
+    const what = (r.items || r.planned || []).join(", ");
+    const why = r.state === "paid"
+      ? [r.replaces ? "Instead of " + r.replaces : "", what, r.arrives ? "arrives " + r.arrives : "", r.refunded ? "refunded " + gel(r.refunded) : ""].filter(Boolean).join(" · ")
+      : r.state === "planned" ? [what, r.reason].filter(Boolean).join(" · ") : null;
+    return el("div", { className: "srow " + r.state },
+      el("span", { className: "ic", textContent: icon }),
+      el("b", { textContent: r.merchant }),
+      el("span", { className: "amt", textContent: r.state === "paid" ? gel(r.amount) : r.state === "planned" ? "≈ " + gel(r.planned_gel) : r.state === "declined" ? "Declined" : "Blocked" }),
+      why != null ? el("div", { className: "why", textContent: why })
+        : el("div", { className: "why" }, el("b", { textContent: r.state === "declined" ? "Your bank declined it" : "Your bank blocked it" }), ": " + plainReason({ reason: r.reason || r.code }) + (r.switched_to ? " → bought at " + r.switched_to + " instead" : "")));
+  }
+
+  function mandateView(m) {
+    const [word, tone] = MANDATE_PILL[m.status] || [m.status, ""];
+    const pct = m.budget.limit ? Math.min(100, Math.round(m.budget.spent / m.budget.limit * 100)) : 0;
+    const busy = S.busy === "revoke";
+    return [
+      el("div", { className: "head" },
+        el("div", {},
+          el("div", { className: "h-title" }, waitingMandate(m) ? "Approve once at your bank" : "Your shopping task", m.sandbox ? el("span", { className: "demo-tag", textContent: "DEMO" }) : null),
+          el("div", { className: "h-sub", textContent: (m.bank ? m.bank + (m.bank_mandate_id ? " · mandate " + m.bank_mandate_id : "") : "Agora · " + m.mandate_id) })),
+        el("span", { className: "pill " + tone, textContent: word })),
+      el("div", { className: "task" },
+        m.user_request ? el("div", { className: "said", textContent: "You asked: “" + m.user_request + "”" }) : null,
+        el("ul", { className: "rules" }, ...m.rules.map((t) => el("li", { textContent: t }))),
+        el("div", { className: "sum" }, el("span", { className: "small", textContent: "Spent " + gel(m.budget.spent) + " of " + gel(m.budget.limit) }), el("span", { className: "small", textContent: m.payments.used + " of " + m.payments.max + " payments" })),
+        el("div", { className: "meter" }, el("span", { style: "width:" + pct + "%" })),
+        ...(m.shops || []).map(shopRow),
+        waitingMandate(m) ? el("div", { className: "approve" },
+          el("div", { className: "small", style: "margin-bottom:8px", textContent: "Your bank shows these rules and you confirm with Face ID. Then your assistant pays each shop, with no more approvals. You can pause or stop it in your bank app any time." + (m.sandbox ? " Demo bank: Face ID is simulated, no real money." : "") }),
+          el("div", { className: "shop-actions", style: "margin-top:0" },
+            el("button", { className: "btn primary", textContent: "Approve at your bank ↗", onclick: () => { m.opened = true; open(m.approve_url); draw(); } }),
+            m.opened ? el("span", { className: "small", style: "align-self:center" }, el("span", { className: "spin" }), "This card updates when you've approved.") : null)) : null,
+        m.status === "active" && !m.receipt ? el("div", { className: "small", style: "margin-top:8px", textContent: m.announced || (m.shops || []).some((r) => r.state !== "planned") ? "Approved. Your assistant is paying each shop now." : "Approved. Tell your assistant to go ahead." }) : null,
+        m.status === "paused" ? el("div", { className: "live no", style: "margin-top:8px", textContent: "Paused in your bank app: nothing can be paid until you resume it there." }) : null,
+        m.receipt ? el("div", { className: "receipt" },
+          el("b", { textContent: (m.receipt.closed && m.receipt.paid_gel === 0 ? "Nothing paid" : "✓ Paid " + gel(m.receipt.paid_gel)) + (m.receipt.arrivals.length ? " to " + m.receipt.arrivals.length + " shop" + (m.receipt.arrivals.length === 1 ? "" : "s") : "") }),
+          ...m.receipt.arrivals.map((a) => el("div", { className: "small", textContent: a.merchant + ": arrives " + a.arrives + " · " + a.order_id })),
+          el("div", { className: "small", style: "margin-top:4px", textContent: m.receipt.closed ? "The mandate is closed: " + m.receipt.status_text + "." : gel(m.receipt.left_gel) + " of the budget wasn't used." })) : null,
+        el("div", { className: "links" },
+          m.bank_app_url && !waitingMandate(m) ? el("button", { className: "link", textContent: "Open your bank app ↗", onclick: () => open(m.bank_app_url) }) : null,
+          openMandate(m) && !waitingMandate(m) && can.tools() ? el("button", { className: "link", style: m.confirmRevoke ? "color:var(--no)" : "", disabled: busy, textContent: busy ? "Stopping…" : m.confirmRevoke ? "Yes, stop it: no more payments" : "Stop this mandate", onclick: () => revokeFromCard(m) }) : null),
+        m.audit && m.audit.length ? el("details", { style: "margin-top:6px" }, el("summary", { textContent: "What happened (audit log)" }),
+          el("ul", { className: "trail" }, ...m.audit.map((e) => el("li", { textContent: time(e.at) + " · " + e.actor + " · " + e.text })))) : null),
     ];
   }
 
@@ -856,6 +993,7 @@
     else if (v.kind === "browse") parts = browseView();
     else if (v.kind === "product") parts = productView(v.data);
     else if (v.kind === "payment") parts = paymentView(v.data);
+    else if (v.kind === "mandate") parts = S.mandate ? mandateView(S.mandate) : [];
     else parts = [];
     parts.push(flashMsg ? el("div", { className: "small", style: "margin:8px 2px;color:var(--accent)", textContent: flashMsg }) : null, v && (v.kind === "picks" || v.kind === "browse" || v.kind === "product") ? basketBar() : null);
     root.replaceChildren(...parts.filter(Boolean));
@@ -868,6 +1006,12 @@
     if (!d) return go({ kind: "message", text: "Nothing to show." });
     if (d.error) return go({ kind: "message", text: d.message || "Something went wrong." });
     if (d.payment && d.order_id) { S.prev = null; S.view = { kind: "payment", data: d }; return setPay(d); }
+    if (d.mandate && d.mandate_id) {
+      S.prev = null; S.view = { kind: "mandate" };
+      // Reloaded after the approval: don't post "go ahead" again.
+      try { if (d.status !== "awaiting_bank" && d.status !== "awaiting_authorisation") localStorage.setItem(announcedKey(d.mandate_id), "1"); } catch {}
+      return setMandate(d);
+    }
     if (Array.isArray(d.checkouts)) return startCheckout(d, false);
     if (Array.isArray(d.results)) {
       if (!d.results.length) return go({ kind: "message", text: "No matching products." });
@@ -899,7 +1043,7 @@
   };
   app.ontoolinput = (params) => {
     const a = (params && params.arguments) || {};
-    go({ kind: "message", spin: true, text: a.checkout_token ? "Asking your bank to start the payment…" : a.order_id ? "Checking the payment…" : a.items ? "Checking prices and stock on the shops' own sites…" : "Getting your picks ready…" });
+    go({ kind: "message", spin: true, text: a.user_request ? "Preparing the request for your bank…" : a.mandate_id ? "Checking your mandate…" : a.checkout_token ? "Asking your bank to start the payment…" : a.order_id ? "Checking the payment…" : a.items ? "Checking prices and stock on the shops' own sites…" : "Getting your picks ready…" });
   };
   app.ontoolresult = showResult;
   app.onhostcontextchanged = applyTheme;

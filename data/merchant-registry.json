@@ -1,0 +1,262 @@
+{
+  "about": "Who can be paid under a bank mandate. The shops, names, sectors and legal details are real: legal_name and registration_number are copied from each shop's own site (source), and left out where the site doesn't publish them. Only the payment side is sandbox: iban (test bank code ZZ), checks and agreement_signed are simulated for the demo (test: true). No shop has signed anything with Agora.",
+  "checks_meaning": {
+    "registry": "the legal entity was found in the business registry",
+    "iban_holder_match": "the bank confirmed the IBAN belongs to that legal entity",
+    "website_link": "the website is shown in the registry or on the shop's own legal page"
+  },
+  "shops": [
+    {
+      "merchant_id": "8000vintages",
+      "name": "8000 Vintages",
+      "legal_name": "LLC Georgian Wine Cooperation",
+      "source": "https://8000vintages.ge/privacy/?sl=en",
+      "sector": "wine",
+      "iban": "GE64ZZ2573238877319662",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "biblusi",
+      "name": "Biblusi",
+      "legal_name": "შპს „ბიბლუსი“",
+      "registration_number": "205254892",
+      "source": "https://biblusi.ge/terms",
+      "sector": "books",
+      "iban": "GE60ZZ2986940142138406",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "flowerstore",
+      "name": "FlowerStore.ge",
+      "sector": "flowers",
+      "iban": "GE78ZZ2403041133471678",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "amelie",
+      "name": "Amelie",
+      "legal_name": "LTD NEW FLOWERS",
+      "registration_number": "400286061",
+      "source": "https://amelie.ge/terms",
+      "sector": "flowers",
+      "iban": "GE92ZZ2517279090115512",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "montago",
+      "name": "Monta&Go",
+      "legal_name": "შპს „მონტაგო 2024“",
+      "registration_number": "405700549",
+      "source": "https://montago.ge/rules/",
+      "sector": "flowers",
+      "iban": "GE27ZZ2143147652181829",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "songflowers",
+      "name": "Songflowers",
+      "sector": "flowers",
+      "iban": "GE60ZZ2736186072848799",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "camellia",
+      "name": "Camellia",
+      "sector": "flowers",
+      "iban": "GE07ZZ2579640208128552",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "lilat",
+      "name": "Lilat Flowers",
+      "legal_form": "individual entrepreneur",
+      "source": "https://www.lilatflowers.ge/delivery-and-payment/",
+      "note": "A person's own name and personal number; not copied here.",
+      "sector": "flowers",
+      "iban": "GE44ZZ2661477713747648",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "orbeliani",
+      "name": "Wine Store Orbeliani",
+      "sector": "wine",
+      "iban": "GE43ZZ2292897982136771",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "wineland",
+      "name": "Wineland",
+      "legal_name": "Qnari Group LLC",
+      "registration_number": "405639821",
+      "source": "https://wineland.ge/terms",
+      "sector": "wine",
+      "iban": "GE37ZZ2093973730010205",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "winedelivery",
+      "name": "WineDelivery.ge",
+      "legal_name": "LLC Wine Delivery",
+      "source": "https://www.winedelivery.ge/faq",
+      "sector": "wine",
+      "iban": "GE19ZZ2702060496095912",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "alcozon",
+      "name": "Alcozon",
+      "legal_name": "LLC ALCOZON",
+      "source": "https://alcozon.ge/policies/contact-information",
+      "sector": "wine",
+      "iban": "GE83ZZ2033513921010638",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "leonidas",
+      "name": "Leonidas Georgia",
+      "legal_name": "შპს „გოლდენ პარალაინ“",
+      "registration_number": "400363209",
+      "source": "https://www.belgianchocolate.ge/pages/terms-and-conditions",
+      "sector": "sweets",
+      "iban": "GE34ZZ2047496150757484",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "chocola",
+      "name": "Chocola",
+      "sector": "sweets",
+      "iban": "GE85ZZ2643193690769242",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "sulakauri",
+      "name": "Sulakauri Publishing",
+      "legal_name": "შპს „ბაკურ სულაკაურის გამომცემლობა“",
+      "registration_number": "204931164",
+      "source": "https://sulakauri.ge/tsesebi-da-pirobebi/",
+      "sector": "books",
+      "iban": "GE23ZZ2031192264723545",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "parnasi",
+      "name": "Parnasi",
+      "note": "The shop's pages refused our reader (403), so nothing was read.",
+      "sector": "books",
+      "iban": "GE29ZZ2633018344652958",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    },
+    {
+      "merchant_id": "palitral",
+      "name": "Palitra L",
+      "legal_name": "შპს „გამომცემლობა პალიტრა L“",
+      "registration_number": "205236369",
+      "source": "https://palitral.ge/terms",
+      "sector": "books",
+      "iban": "GE70ZZ2833462511150516",
+      "checks": {
+        "registry": true,
+        "iban_holder_match": true,
+        "website_link": true
+      },
+      "agreement_signed": true,
+      "test": true
+    }
+  ]
+}

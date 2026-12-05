@@ -3,6 +3,7 @@
 //   GET  /pay/<order>        choose your bank (skipped when only one is connected), then on to the bank
 //   POST /pay/<order>        start the payment at the chosen bank and go to its approval page
 //   GET  /pay/<order>/done   where the bank sends the buyer back: paid or not, then back to the chat
+//   /mandate/<id>[/done]     the same for an agent-payment mandate (mandate-pages.ts)
 // startPaymentServer() serves these and the test bank on localhost for local (stdio) servers.
 
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -13,6 +14,8 @@ import { banks } from "./banks.ts";
 import { paymentsConfig, setPublicBase } from "./config.ts";
 import { beginBankPayment, orderById, refresh } from "./orders.ts";
 import type { Order } from "./store.ts";
+import { handleAgoraMandatePages } from "./mandate-pages.ts";
+import { handleDemoSite } from "./demo-site.ts";
 
 const gel = (n: number) => n.toFixed(2) + " ₾";
 const testMode = () => paymentsConfig().mode === "sandbox";
@@ -104,6 +107,8 @@ export function startPaymentServer(port: number) {
   const srv = createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://x");
     if (await handlePay(req, res, url)) return;
+    if (await handleAgoraMandatePages(req, res, url, () => readBody(req))) return;
+    if (await handleDemoSite(req, res, url, () => readBody(req))) return;
     if (await handleBank(req, res, url)) return;
     redirect(res, "/sandbox-bank", 302);
   });

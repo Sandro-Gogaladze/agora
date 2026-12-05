@@ -6,7 +6,8 @@
 import type { CheckoutField, DeliveryRule, Merchant, PickupPoint, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
 import { checkLiveAll, type LiveCheck } from "./live.ts";
-import { merchantAccount, paymentsConfig, paymentsOn } from "../pay/config.ts";
+import { mandateFlow, merchantAccount, paymentsConfig, paymentsOn } from "../pay/config.ts";
+import { mandateCategory } from "../pay/registry.ts";
 import { formatIban } from "../pay/iban.ts";
 import { signCheckout } from "../pay/orders.ts";
 
@@ -262,18 +263,26 @@ function whatsappDraft(m: Merchant, lines: { title: string; quantity: number; un
 
 // A shop can be paid when the whole amount is known: delivery priced, and above the shop's minimum.
 // The token signs exactly this order; start_payment only accepts it unchanged.
-function payOption(mid: string, m: Merchant | undefined, items: { id: string; quantity: number; unit_price: { amount: number } }[], delivery: DeliveryQuote | null) {
+function payOption(mid: string, m: Merchant | undefined, items: { id: string; quantity: number; unit_price: { amount: number }; category?: string; live?: { checked_at?: string; status?: string } }[], delivery: DeliveryQuote | null, checkedAt?: string) {
   if (!m) return { available: false, reason: "Unknown shop" };
   if (!delivery) return { available: false, reason: "Choose a delivery city first" };
   if (delivery.cost_gel == null) return { available: false, reason: "The shop confirms the delivery cost first; pay on their site" };
   if (delivery.below_minimum_gel) return { available: false, reason: `Below the shop's minimum for delivery: add ${delivery.below_minimum_gel.toFixed(2)} ₾ more` };
   const subtotal = round(items.reduce((s, i) => s + i.unit_price.amount * i.quantity, 0));
   const total = round(subtotal + delivery.cost_gel);
-  const signed = signCheckout(mid, items.map(i => ({ id: i.id, quantity: i.quantity, unit: i.unit_price.amount })), delivery.cost_gel, total);
+  // When every item was confirmed on the shop's live page, the latest of those checks.
+  const live = items.map(i => i.live?.status === "confirmed" || i.live?.status === "price_changed" ? i.live.checked_at ?? checkedAt : undefined);
+  const verifiedLiveAt = live.every(Boolean) ? live.sort().at(-1) : undefined;
+  const way = delivery.method === "pickup" ? delivery.area : `Delivery: ${delivery.area}`;
+  const signed = signCheckout(mid, items.map(i => ({ id: i.id, quantity: i.quantity, unit: i.unit_price.amount, category: i.category })), delivery.cost_gel, total,
+    { verified_live_at: verifiedLiveAt, arrives: delivery.arrives ?? delivery.eta, way });
   const payee = merchantAccount(mid, m.name);
+  const mandate = mandateFlow();
   return {
-    available: true, method: "bank_app", amount: total, currency: "GEL", token: signed.token, expires_at: signed.expires_at,
+    available: true, method: mandate ? "mandate" : "bank_app", amount: total, currency: "GEL", token: signed.token, expires_at: signed.expires_at,
     payee: { name: payee.holder, iban: formatIban(payee.iban) },
+    ...(verifiedLiveAt ? { verified_live_at: verifiedLiveAt } : {}),
+    ...(mandate ? { categories: [...new Set(items.map(i => i.category).filter(Boolean))] } : {}),
     ...(paymentsConfig().mode === "sandbox" ? { sandbox: true } : {}),
   };
 }
@@ -321,6 +330,8 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       const quantity = qty.get(p.id)!;
       return {
         id: p.id, title: p.title, quantity,
+        // The category Agora declares to the bank for this item under a mandate (signed into pay.token).
+        category: mandateCategory(p, mid),
         unit_price: { amount: unit, currency: p.price.currency },
         line_total: round(unit * quantity),
         url: p.url, image: p.images[0],
@@ -337,8 +348,9 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
     const draft = m ? whatsappDraft(m, items.map(i => ({ title: i.title, quantity: i.quantity, unit: i.unit_price.amount, url: i.url })), subtotal, a, pickingUp ? delivery!.point : undefined) : undefined;
     // The payment for what was asked, and, where the shop offers pickup, one for collecting it instead,
     // so the order card can switch to pickup without preparing the order again.
-    const pay = paymentsOn() ? payOption(mid, m, items, delivery) : undefined;
-    const pickupPay = paymentsOn() && pickup ? (pickingUp ? pay : payOption(mid, m, items, pickupQuote(pickup))) : undefined;
+    const checkedAt = verify ? now.toISOString() : undefined;
+    const pay = paymentsOn() ? payOption(mid, m, items, delivery, checkedAt) : undefined;
+    const pickupPay = paymentsOn() && pickup ? (pickingUp ? pay : payOption(mid, m, items, pickupQuote(pickup), checkedAt)) : undefined;
     return {
       merchant_id: mid, merchant: m?.name ?? mid, website: m?.website,
       status: "requires_escalation",   // the buyer finishes on the shop's own site
@@ -382,6 +394,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       checkouts.some(c => (c.delivery.free_delivery_gap_gel ?? Infinity) <= 60) ? "Free delivery is within 60 ₾ for at least one shop (free_delivery_gap_gel): you may suggest one more item to reach it." : "",
       checkouts.some(c => c.delivery.below_minimum_gel) ? "At least one shop won't deliver an order this small (below_minimum_gel): say so, and suggest adding items or picking up." : "",
       checkouts.some(c => c.age_restricted) ? "At least one shop has an age limit (age_restricted): the buyer confirms their age; never buy for someone under it." : "",
+      checkouts.some(c => (c as any).pay?.available) && mandateFlow() ? "Each shop with pay.available can be paid under the buyer's bank mandate: call pay with the mandate_id, that shop's pay.token, and the buyer's name, phone and delivery address (ask; never invent them); age_confirmed for alcohol. If there's no active mandate yet, call create_mandate first." :
       checkouts.some(c => (c as any).pay?.available) ? "Each shop with pay.available can be paid from the buyer's bank app right in the order card" + (paymentsConfig().mode === "sandbox" ? " (TEST MODE: a test bank, no real money)" : "") + ". If the buyer asks you to pay instead, call start_payment per shop with its pay.token and their name, phone and delivery address (ask; never invent them); for pickup, call create_checkout with fulfilment 'pickup' first and give 'Pickup at <the point>' as the address." : "",
     ].filter(Boolean).join(" "),
   };
