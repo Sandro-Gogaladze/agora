@@ -52,6 +52,7 @@ Example: `/witeli/witelimshrali/shilda-rustaveli-saperavi-2023-qvevri/?sl=en`
 - The cart is `/checkout-cart/`. Add-to-cart is a POST form on the product page (`dispatch[checkout.add..<id>]`, `product_data[<id>][amount]`).
 - **For now:** hand the buyer the product page.
 - **To check, with the shop's OK:** whether a GET link can pre-fill the cart (`index.php?dispatch=checkout.add&product_data[<id>][product_id]=<id>&product_data[<id>][amount]=1`). Don't test this against the live shop without asking.
+- **The checkout page** (seen 5 Dec 2026, as a guest) is `/checkout-checkout/`, CS-Cart's four steps `#step_one` to `#step_four`. Step four is "Billing Options" (`data-ct-checkout="billing_options"`); its payment methods only appear after the guest e-mail step. The order total sits next to "Total cost"; the item count reads "N Product(s)". The demo extension (`demo/extension/`) anchors its button there. The cart page's own script throws a console error (`reading 'push'`); it isn't ours.
 
 ## Open questions
 

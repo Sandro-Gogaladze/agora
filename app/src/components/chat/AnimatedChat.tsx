@@ -1,60 +1,53 @@
 "use client";
 
-import { ArrowUp, Check, Lock, Pause, Play } from "lucide-react";
+import { ArrowUp, Check, Pause, Play } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { Fragment, useEffect, useRef, useState } from "react";
+import { ShopLogo } from "@/components/product/ShopLogo";
 import { heroStory } from "@/content/scenarios";
 import { getProduct, getShop } from "@/content/shops";
 import { fmt, t } from "@/i18n";
 import { cn } from "@/lib/cn";
-import {
-  ActionButton,
-  AgeGate,
-  BasketBar,
-  CheckoutHead,
-  Choice,
-  gel,
-  LineItem,
-  MockField,
-  PaidBox,
-  PickCard,
-  PicksHead,
-  ShopBox,
-  Sums,
-  Tap,
-  UsedAgora,
-  WidgetHeader,
-} from "./AgoraWidget";
+import { ActionButton, gel, PickCard, PicksHead, Tap, UsedAgora, WidgetHeader } from "./AgoraWidget";
 import { AgoraGlyph, ChatFrame, UserBubble } from "./ChatParts";
 
 /*
- * Hero demo: one conversation, from the question to a paid order, as it looks in the assistant
- * today. The buyer asks; the assistant answers and shows Agora's cards; the buyer adds the top pick
- * to the basket, continues to checkout, chooses delivery, the shop's details fill in, continues to
- * payment and pays in their bank; the card then shows the order as paid. A pointer presses each
- * button. The dots under the chat jump between stages; reduced motion shows one still frame.
+ * Hero demo: one conversation, from the question to three paid orders. The buyer asks; the
+ * assistant answers with picks from three shops and asks for one approval (a mandate: a total,
+ * kinds of goods, verified shops, a time limit); the buyer approves once at their bank with Face ID;
+ * the assistant then pays each shop, straight to its account, and the card shows all three paid.
+ * A pointer presses each button. The dots under the chat jump between stages; reduced motion
+ * shows one still frame.
  */
 
-const STAGES = ["typing", "sent", "searching", "reply", "cards", "added", "checkout", "form", "pay", "bank", "confirm", "complete", "paid", "out"] as const;
+const STAGES = ["typing", "sent", "searching", "reply", "cards", "task", "bank", "faceid", "approved", "pay1", "pay2", "pay3", "paid", "out"] as const;
 type Stage = (typeof STAGES)[number];
 const DURATION: Partial<Record<Stage, number>> = {
-  sent: 500, searching: 1400, cards: 2100, added: 1900, checkout: 1900, form: 2600, pay: 2100, bank: 1900, confirm: 1700, complete: 1500, paid: 4200, out: 450,
+  sent: 500, searching: 1400, cards: 2400, task: 2900, bank: 2600, faceid: 1900, approved: 1000, pay1: 850, pay2: 850, pay3: 850, paid: 4800, out: 450,
 };
 /** Stages that end with the demo pressing a button, and how long before the end it starts. */
-const TAPS = new Set<Stage>(["cards", "added", "checkout", "form", "pay", "bank", "confirm"]);
+const TAPS = new Set<Stage>(["task", "bank"]);
 const TAP_MS = 700;
 /** The dots under the chat, and the stage each one shows. */
 const MARKS: [keyof typeof t.chat.widget.stages, Stage][] = [
-  ["ask", "typing"], ["picks", "cards"], ["basket", "added"], ["checkout", "checkout"], ["payment", "pay"], ["paid", "paid"],
+  ["ask", "typing"], ["picks", "cards"], ["approve", "task"], ["bank", "bank"], ["paid", "paid"],
 ];
-/** The still frame for reduced motion: the picks, with the top pick in the basket. */
-const STILL: Stage = "added";
+/** The still frame for reduced motion: everything paid. */
+const STILL: Stage = "paid";
 
 const W = t.chat.widget;
+const M = t.chat.mandate;
 const at = (s: Stage) => STAGES.indexOf(s);
 
+const s = heroStory;
+const orders = s.mandate.orders.map((o) => {
+  const product = getProduct(o.productId);
+  return { ...o, product, shop: getShop(product.shopId), amount: Math.round((product.price + o.deliveryGel) * 100) / 100 };
+});
+const planned = orders.reduce((n, o) => n + o.amount, 0);
+
 /** The answer split into plain and **bold** parts, so it can appear letter by letter. */
-const parts = heroStory.reply
+const parts = s.reply
   .split(/\*\*(.+?)\*\*/g)
   .map((text, i, all) => ({ text, bold: i % 2 === 1, start: all.slice(0, i).reduce((n, x) => n + x.length, 0) }));
 const replyLength = parts.reduce((n, p) => n + p.text.length, 0);
@@ -75,6 +68,181 @@ function Streamed({ count }: { count: number }) {
   );
 }
 
+/** How many of the orders are paid at this stage (0–3). */
+function paidCount(stage: Stage) {
+  if (at(stage) >= at("paid")) return orders.length;
+  if (stage === "pay3") return 2;
+  if (stage === "pay2") return 1;
+  return 0;
+}
+
+/** The mandate card: the rules, one row per shop, the budget, and where things stand. */
+function MandateCard({ stage, pressed }: { stage: Stage; pressed: boolean }) {
+  const approved = at(stage) >= at("approved");
+  const paid = paidCount(stage);
+  const paying = stage === "pay1" ? 0 : stage === "pay2" ? 1 : stage === "pay3" ? 2 : -1;
+  const spent = orders.slice(0, paid).reduce((n, o) => n + o.amount, 0);
+  const done = paid === orders.length;
+  const status = done ? M.usedUp : approved ? M.active : M.pending;
+  const rules = [
+    fmt(M.rules.total, { max: gel(s.mandate.maxGel), n: s.mandate.maxPayments }),
+    fmt(M.rules.kinds, { kinds: s.mandate.categories }),
+    M.rules.shops,
+    fmt(M.rules.until, { until: s.mandate.until }),
+  ];
+  return (
+    <div className="rounded-[12px] border border-line bg-surface p-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-[13px] font-semibold text-fg">{approved ? M.yours : M.title}</p>
+          {!approved && <p className="text-[11px] text-fg-muted">{M.sub}</p>}
+        </div>
+        <span
+          className={cn(
+            "shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold",
+            done ? "bg-surface-3 text-fg-muted" : approved ? "bg-[color-mix(in_srgb,var(--pos)_14%,transparent)] text-pos" : "bg-[color-mix(in_srgb,var(--info)_14%,transparent)] text-info",
+          )}
+        >
+          {status}
+        </span>
+      </div>
+
+      {!approved && (
+        <ul className="mt-2 grid gap-1 text-[11px] text-fg">
+          {rules.map((r) => (
+            <li key={r} className="flex gap-1.5">
+              <Check aria-hidden className="mt-0.5 size-3 shrink-0 text-info" strokeWidth={3} />
+              {r}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <ul className="mt-2.5 divide-y divide-line rounded-[10px] border border-line">
+        {orders.map((o, k) => (
+          <li key={o.orderId} className="flex items-center gap-2 px-2.5 py-1.5">
+            <ShopLogo shop={o.shop} className="size-6 shrink-0 rounded-full" />
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-1.5 text-[11.5px] font-semibold text-fg">
+                <span className="truncate">{o.shop.name}</span>
+                {o.ageLimit && <span className="rounded-[4px] border border-line-strong px-1 text-[9px] font-bold text-fg-muted">{M.ageLimit}</span>}
+              </span>
+              <span className="block truncate text-[10.5px] text-fg-muted">
+                {o.product.name} · {fmt(M.withDelivery, { fee: gel(o.deliveryGel) })}
+              </span>
+            </span>
+            <span className="shrink-0 text-right text-[11.5px] tabular-nums">
+              {k < paid ? (
+                <span className="flex items-center gap-1 font-semibold text-pos">
+                  <Check aria-hidden className="size-3" strokeWidth={3} />
+                  {gel(o.amount)}
+                </span>
+              ) : k === paying ? (
+                <span className="flex items-center gap-1.5 text-fg-muted">
+                  <span className="size-2.5 animate-spin rounded-full border-2 border-line-strong border-t-fg motion-reduce:animate-none" />
+                  {M.paying}
+                </span>
+              ) : (
+                <span className="font-semibold text-fg">{gel(o.amount)}</span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {approved && (
+        <div className="mt-2.5">
+          <div className="h-1.5 overflow-hidden rounded-full bg-surface-3">
+            <span className="block h-full rounded-full bg-pos transition-[width] duration-500" style={{ width: `${(spent / s.mandate.maxGel) * 100}%` }} />
+          </div>
+          <p className="mt-1 text-[10.5px] text-fg-muted tabular-nums">
+            {fmt(M.spent, { spent: gel(spent), max: gel(s.mandate.maxGel), left: gel(s.mandate.maxGel - spent) })}
+          </p>
+        </div>
+      )}
+
+      {stage === "task" && (
+        <Tap on={pressed} className="mt-2.5">
+          <ActionButton full>
+            {M.approve} · {gel(planned)}
+          </ActionButton>
+        </Tap>
+      )}
+      {(stage === "bank" || stage === "faceid") && (
+        <p className="mt-2.5 flex items-center gap-2 rounded-[10px] border border-line px-3 py-2 text-[11.5px] text-fg">
+          <span className="size-3 shrink-0 animate-spin rounded-full border-2 border-line-strong border-t-fg motion-reduce:animate-none" />
+          {fmt(M.waiting, { bank: s.mandate.bank })}
+        </p>
+      )}
+      {approved && (
+        <p className={cn("mt-2 text-[10.5px]", done ? "font-semibold text-pos" : "text-fg-muted")}>
+          {done ? M.done : fmt(M.approved, { bank: s.mandate.bank, ref: s.mandate.ref })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The bank's consent sheet (the demo bank, in TBC's style), then Face ID. */
+function BankSheet({ stage, pressed }: { stage: Stage; pressed: boolean }) {
+  const B = M.bank;
+  const rules = [
+    fmt(M.rules.total, { max: gel(s.mandate.maxGel), n: s.mandate.maxPayments }),
+    fmt(M.rules.kinds, { kinds: s.mandate.categories }),
+    M.rules.shops,
+    fmt(M.rules.until, { until: s.mandate.until }),
+    B.stop,
+  ];
+  return (
+    <>
+      <div className="flex items-center gap-2 bg-[#192529] px-3 py-2 text-white">
+        <span aria-hidden className="size-3.5 rotate-45 rounded-[3px] bg-[#00adee]" />
+        <span className="text-[11.5px] font-semibold">
+          {s.mandate.bank} · {B.title}
+        </span>
+        <span className="ml-auto rounded-[4px] bg-[#fff3cd] px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-[#604400] uppercase">{M.demo}</span>
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={stage} className="p-4" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.25 }}>
+          {stage === "bank" ? (
+            <>
+              <p className="text-[15px] font-bold">{B.ask}</p>
+              <p className="mt-0.5 text-[10.5px] text-neutral-500">{B.who}</p>
+              <p className="mt-3 text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">{B.rules}</p>
+              <ul className="mt-1.5 divide-y divide-neutral-200 rounded-[8px] border border-neutral-200 text-[11px]">
+                {rules.map((r) => (
+                  <li key={r} className="flex gap-1.5 px-2.5 py-1.5">
+                    <span aria-hidden className="font-bold text-[#00adee]">
+                      ✓
+                    </span>
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2.5 flex justify-between text-[11px]">
+                <span className="text-neutral-500">{B.from}</span>
+                <span className="font-medium">{s.mandate.account}</span>
+              </p>
+              <Tap on={pressed} className="mt-3">
+                <span className="flex h-9 items-center justify-center rounded-[6px] bg-[#00adee] text-[12.5px] font-semibold text-white">{B.confirm}</span>
+              </Tap>
+            </>
+          ) : (
+            <div className="flex flex-col items-center py-5 text-center">
+              <svg viewBox="0 0 64 64" className="size-16 text-neutral-900" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" aria-hidden>
+                <path d="M6 20V12a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8" />
+                <path d="M22 24v5M42 24v5M32 26v12h-3M24 44c4.5 4 11.5 4 16 0" className="animate-pulse motion-reduce:animate-none" />
+              </svg>
+              <p className="mt-3 text-[14px] font-semibold">{B.faceId}</p>
+              <p className="mt-0.5 text-[11px] text-neutral-500">{B.checking}</p>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </>
+  );
+}
+
 export function AnimatedChat({ className }: { className?: string }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -87,7 +255,6 @@ export function AnimatedChat({ className }: { className?: string }) {
   const [replied, setReplied] = useState(0);
   const [tapping, setTapping] = useState(false);
 
-  const s = heroStory;
   const still = !!reduced;
   const current: Stage = still ? (picked ?? STILL) : stage;
   const i = at(current);
@@ -129,7 +296,7 @@ export function AnimatedChat({ className }: { className?: string }) {
       timers.forEach(clearTimeout);
       timers = [];
     };
-  }, [still, paused, inView, stage, typed, replied, s.prompt.length]);
+  }, [still, paused, inView, stage, typed, replied]);
 
   // Like a chat app, keep the newest part of the conversation in view.
   useEffect(() => {
@@ -141,12 +308,7 @@ export function AnimatedChat({ className }: { className?: string }) {
   }, [current, still, replyDone]);
 
   const press = (st: Stage) => tapping && !still && current === st;
-  const top = s.picks[0];
-  const product = getProduct(top.productId);
-  const shop = getShop(product.shopId);
-  const total = product.price + s.checkout.deliveryGel;
-  const view = i <= at("added") ? "picks" : i <= at("form") ? "checkout" : "pay";
-  const bankOpen = current === "bank" || current === "confirm" || current === "complete";
+  const bankOpen = current === "bank" || current === "faceid";
 
   return (
     <div ref={ref} className={cn("relative", className)}>
@@ -208,7 +370,7 @@ export function AnimatedChat({ className }: { className?: string }) {
         }
       >
         <p className="sr-only">
-          {t.chat.sampleConversation}: {s.prompt} — {heroStory.reply.replace(/\*\*/g, "")} {t.chat.heroFlow}
+          {t.chat.sampleConversation}: {s.prompt} — {s.reply.replace(/\*\*/g, "")} {t.chat.heroFlow}
         </p>
         <motion.div
           ref={scroller}
@@ -232,108 +394,31 @@ export function AnimatedChat({ className }: { className?: string }) {
             {i >= at("cards") && (
               <motion.div className="flex flex-col gap-3" initial={still ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
                 <WidgetHeader />
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={view}
-                    className="flex flex-col gap-3"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {view === "picks" && (
-                      <>
-                        <PicksHead title={s.picksTitle} total={s.total} />
-                        <ul className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0">
-                          {s.picks.map((p, k) => (
-                            <motion.li
-                              key={p.productId}
-                              className="w-[142px] shrink-0 sm:w-auto"
-                              initial={still ? false : { opacity: 0, y: 12 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.4, delay: still ? 0 : k * 0.12 }}
-                            >
-                              <PickCard productId={p.productId} reason={p.reason} top={k === 0} qty={k === 0 && i >= at("added") ? 1 : 0} pressed={k === 0 && press("cards")} />
-                            </motion.li>
-                          ))}
-                        </ul>
-                        {i >= at("added") && (
-                          <motion.div initial={still ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-                            <BasketBar count={1} total={product.price} shop={shop.name} pressed={press("added")} />
-                          </motion.div>
-                        )}
-                      </>
-                    )}
-
-                    {view === "checkout" && (
-                      <>
-                        <CheckoutHead />
-                        <ShopBox name={shop.name} count={1}>
-                          <LineItem productId={product.id} />
-                          <p className="mt-2.5 text-[12px] font-semibold text-fg">{W.how}</p>
-                          <div className="mt-1.5 grid grid-cols-2 gap-2">
-                            <Choice title={W.delivery} sub={`${gel(s.checkout.deliveryGel)} · ${W.arrives}`} on={i >= at("form")} pressed={press("checkout")} />
-                            <Choice title={W.pickup} sub={W.pickupNone} disabled />
-                          </div>
-                          {i >= at("form") && (
-                            <>
-                              <div className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5">
-                                {s.checkout.fields.map((f, k) => (
-                                  <MockField key={f.label} label={f.label} value={f.value} wide={f.wide} delay={still ? 0 : k * 120} />
-                                ))}
-                              </div>
-                              <Sums
-                                rows={[[W.itemsLabel, gel(product.price)], [`${W.delivery} · ${W.arrives}`, gel(s.checkout.deliveryGel)]]}
-                                total={[W.total, gel(total)]}
-                              />
-                              <Tap on={press("form")} className="mt-2.5">
-                                <ActionButton full>{W.toPayment}</ActionButton>
-                              </Tap>
-                            </>
-                          )}
-                        </ShopBox>
-                      </>
-                    )}
-
-                    {view === "pay" && (
-                      <>
-                        <CheckoutHead />
-                        <ShopBox name={shop.name} count={1}>
-                          <LineItem productId={product.id} />
-                          <div className="mt-2.5 flex items-start justify-between gap-2 rounded-[9px] bg-surface-3/70 px-2.5 py-2">
-                            <span className="min-w-0">
-                              <span className="block text-[12px] font-semibold text-fg">{W.delivery}</span>
-                              <span className="block truncate text-[10.5px] text-fg-muted">{s.checkout.address}</span>
-                            </span>
-                            {current === "pay" && <span className="text-[11px] text-info">{W.change}</span>}
-                          </div>
-                          <Sums rows={[[W.itemsLabel, gel(product.price)], [W.delivery, gel(s.checkout.deliveryGel)]]} total={[W.total, gel(total)]} />
-                          <AgeGate shop={shop.name} />
-                          {current === "pay" && (
-                            <Tap on={press("pay")} className="mt-2.5 w-fit">
-                              <ActionButton>{fmt(W.pay, { amount: gel(total) })}</ActionButton>
-                            </Tap>
-                          )}
-                          {bankOpen && (
-                            <p className="mt-2.5 flex items-center gap-2 rounded-[10px] border border-line bg-surface px-3 py-2.5 text-[11.5px] text-fg">
-                              <span className="size-3 shrink-0 animate-spin rounded-full border-2 border-line-strong border-t-fg motion-reduce:animate-none" />
-                              {fmt(W.waiting, { amount: gel(total) })}
-                            </p>
-                          )}
-                          {current === "paid" && (
-                            <PaidBox amount={total} shop={shop.name} meta={`${s.checkout.paidAt} · order ${s.checkout.orderId}`} />
-                          )}
-                        </ShopBox>
-                      </>
-                    )}
+                <PicksHead title={s.picksTitle} />
+                <ul className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0">
+                  {s.picks.map((p, k) => (
+                    <motion.li
+                      key={p.productId}
+                      className="w-[142px] shrink-0 sm:w-auto"
+                      initial={still ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: still ? 0 : k * 0.12 }}
+                    >
+                      <PickCard productId={p.productId} reason={p.reason} planned={i >= at("task")} />
+                    </motion.li>
+                  ))}
+                </ul>
+                {i >= at("task") && (
+                  <motion.div initial={still ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+                    <MandateCard stage={current} pressed={press("task")} />
                   </motion.div>
-                </AnimatePresence>
+                )}
               </motion.div>
             )}
           </div>
         </motion.div>
 
-        {/* The bank's page, opened by "Pay with your bank app" */}
+        {/* The bank's consent, opened by "Approve at your bank" */}
         <AnimatePresence>
           {bankOpen && (
             <motion.div
@@ -356,80 +441,7 @@ export function AnimatedChat({ className }: { className?: string }) {
               exit={{ opacity: 0, y: 30 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="flex items-center gap-2 border-b border-neutral-200 bg-neutral-100 px-3 py-2">
-                <span className="flex gap-1">
-                  <span className="size-2 rounded-full bg-neutral-300" />
-                  <span className="size-2 rounded-full bg-neutral-300" />
-                </span>
-                <span className="flex flex-1 items-center gap-1.5 truncate rounded-[6px] bg-white px-2 py-0.5 text-[10.5px] text-neutral-500">
-                  <Lock className="size-2.5 shrink-0" />…/pay/{s.checkout.orderId}
-                </span>
-              </div>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={current}
-                  className="p-4"
-                  initial={{ opacity: 0, x: 12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -12 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  {current === "bank" && (
-                    <>
-                      <p className="text-[11px] text-neutral-500">{W.bank.amount}</p>
-                      <p className="mt-1 text-[26px] leading-none font-light tabular-nums">{gel(total)}</p>
-                      <p className="mt-1.5 text-[11px] text-neutral-500">{fmt(W.bank.to, { shop: shop.name, order: s.checkout.orderId })}</p>
-                      <p className="mt-4 text-[11px] text-neutral-500">{W.bank.choose}</p>
-                      <div className="mt-1.5 grid grid-cols-2 gap-2">
-                        <span className="flex items-center justify-between rounded-[10px] border-2 border-[#6b5ce7] px-2.5 py-2 text-[12px] font-semibold">
-                          Bank of Georgia
-                          <span className="flex size-4 items-center justify-center rounded-full bg-[#6b5ce7] text-white">
-                            <Check className="size-2.5" strokeWidth={3.5} />
-                          </span>
-                        </span>
-                        <span className="flex items-center rounded-[10px] border border-neutral-200 px-2.5 py-2 text-[12px] font-semibold">TBC Bank</span>
-                      </div>
-                      <Tap on={press("bank")} className="mt-3">
-                        <span className="flex h-9 items-center justify-center rounded-[10px] bg-[#6b5ce7] text-[12.5px] font-semibold text-white">{W.bank.pay}</span>
-                      </Tap>
-                    </>
-                  )}
-                  {current === "confirm" && (
-                    <>
-                      <p className="text-[15px] font-bold">{W.bank.transfer}</p>
-                      <dl className="mt-3 divide-y divide-neutral-200 rounded-[10px] border border-neutral-200 text-[11.5px]">
-                        {[
-                          [W.bank.account, s.checkout.account],
-                          [W.bank.creditor, shop.name],
-                          [W.bank.amount, gel(total)],
-                        ].map(([a, b]) => (
-                          <div key={a} className="flex justify-between gap-2 px-3 py-2">
-                            <dt className="text-neutral-500">{a}</dt>
-                            <dd className="truncate font-medium tabular-nums">{b}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                      <Tap on={press("confirm")} className="mt-3">
-                        <span className="flex h-9 items-center justify-center rounded-[10px] bg-[#ee7a33] text-[12.5px] font-semibold tracking-wide text-white uppercase">
-                          {W.bank.confirm}
-                        </span>
-                      </Tap>
-                    </>
-                  )}
-                  {current === "complete" && (
-                    <div className="flex flex-col items-center py-4 text-center">
-                      <span className="flex size-14 items-center justify-center rounded-full bg-[#8bc34a] text-white">
-                        <Check className="size-7" strokeWidth={3} />
-                      </span>
-                      <p className="mt-4 text-[16px] font-bold">{W.bank.complete}</p>
-                      <p className="mt-1 text-[12px] text-neutral-500">
-                        {gel(total)} · {shop.name}
-                      </p>
-                      <p className="mt-2 text-[12px] text-neutral-500">{W.bank.back}</p>
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
+              <BankSheet stage={current} pressed={press("bank")} />
             </motion.div>
           )}
         </AnimatePresence>

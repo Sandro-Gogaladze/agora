@@ -14,14 +14,18 @@
 //   POST /sandbox-bank/reset                             start over with the original balances
 //   POST /sandbox-bank/v1/payments/domestic              start a payment (JSON; TPP-Redirect-URI header)
 //   GET  /sandbox-bank/v1/payments/domestic/<id>[/status]
+//   /sandbox-bank/mandates/<id>, /sandbox-bank/app…         agent-payment mandates: consent and the bank app (mandate-pages.ts)
+//   /sandbox-bank/v1/agentic-mandates…                    their JSON API (mandates.ts)
 
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomBytes, randomUUID } from "node:crypto";
 import { buyerAccounts, paymentsConfig, publicBase } from "./config.ts";
 import { isValidIban, normalIban } from "./iban.ts";
-import { load, update, type Payment, type State } from "./store.ts";
+import { emptyState, load, update, type Payment, type State } from "./store.ts";
 import { accountPage, approvalPage, homePage, notFoundPage, resultPage, type BankPageContext } from "./bank-pages.ts";
 import { demoApproval } from "./demo-pages.ts";
+import { handleMandateApi } from "./mandates.ts";
+import { handleMandateScreens } from "./mandate-pages.ts";
 
 export const TEST_CODE = "123456";
 const round = (n: number) => Math.round(n * 100) / 100;
@@ -140,6 +144,9 @@ function testAccounts() {
   return buyerAccounts().map(b => ({ ...b, balance: s.accounts[b.iban]?.balance ?? b.balance }));
 }
 
+/** Start over: original balances, and no payments, orders or mandates (Agora's included: they share the file). */
+export function resetSandbox() { update(s => { Object.assign(s, emptyState()); seed(s); }); }
+
 // ---------- HTTP ----------
 
 export function readBody(req: IncomingMessage): Promise<string> {
@@ -151,7 +158,7 @@ export function readBody(req: IncomingMessage): Promise<string> {
   });
 }
 
-export const html = (res: ServerResponse, status: number, body: string) => { res.writeHead(status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY", "referrer-policy": "no-referrer" }); res.end(body); };
+export const html = (res: ServerResponse, status: number, body: string) => { res.writeHead(status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "SAMEORIGIN", "referrer-policy": "no-referrer" }); res.end(body); };
 const json = (res: ServerResponse, status: number, body: unknown) => { res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(body)); };
 export const redirect = (res: ServerResponse, to: string, status = 303) => { res.writeHead(status, { location: to, "cache-control": "no-store" }); res.end(); };
 
@@ -165,7 +172,14 @@ export async function handleBank(req: IncomingMessage, res: ServerResponse, url:
       html(res, 200, homePage(ctx(), testAccounts(), Object.entries(s.accounts).filter(([, a]) => a.kind === "merchant")));
       return true;
     }
-    if (path === "/sandbox-bank/reset" && req.method === "POST") { update(s => { s.accounts = {}; s.payments = {}; s.orders = {}; s.transactions = []; seed(s); }); redirect(res, "/sandbox-bank"); return true; }
+    if (path === "/sandbox-bank/reset" && req.method === "POST") {
+      const back = new URLSearchParams(await readBody(req)).get("back");
+      resetSandbox();
+      redirect(res, back && back.startsWith("/sandbox-bank") ? back : "/sandbox-bank"); return true;
+    }
+    // Agent-payment mandates: the consent screens and the bank app (mandate-pages.ts), and the JSON API (mandates.ts).
+    if (await handleMandateScreens(req, res, url, path, () => readBody(req))) return true;
+    if (await handleMandateApi(req, res, path, () => readBody(req))) return true;
 
     let m = path.match(/^\/sandbox-bank\/pay\/([0-9a-f-]{36})$/);
     if (m) {

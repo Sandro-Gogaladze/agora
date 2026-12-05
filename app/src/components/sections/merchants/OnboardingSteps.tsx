@@ -154,7 +154,7 @@ const mocks = [PasteMock, ImportMock, LiveMock, RefreshMock];
 export function OnboardingSteps() {
   const { ref, ms } = useRowClock();
   return (
-    <ol ref={ref} className="mt-10 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+    <ol ref={ref} className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
       {t.merchants.onboarding.steps.map((s, i) => {
         const Mock = mocks[i];
         return (

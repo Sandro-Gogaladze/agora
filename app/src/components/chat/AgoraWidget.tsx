@@ -87,6 +87,7 @@ export function PickCard({
   top,
   qty = 0,
   pressed,
+  planned,
   className,
 }: {
   productId: string;
@@ -94,12 +95,14 @@ export function PickCard({
   top?: boolean;
   qty?: number;
   pressed?: boolean;
+  /** Part of the assistant's plan, to be paid under the buyer's mandate: no basket button. */
+  planned?: boolean;
   className?: string;
 }) {
   const p = getProduct(productId);
   const shop = getShop(p.shopId);
   return (
-    <article className={cn("flex h-full min-w-0 flex-col overflow-hidden rounded-[12px] border bg-surface-2", qty ? "border-info-line" : "border-line", className)}>
+    <article className={cn("flex h-full min-w-0 flex-col overflow-hidden rounded-[12px] border bg-surface-2", qty || planned ? "border-info-line" : "border-line", className)}>
       <div className="relative aspect-[5/4] overflow-hidden bg-white">
         <ProductImage product={p} />
         {top && <span className="absolute top-1.5 left-1.5 rounded-[6px] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-neutral-900 shadow-sm">{R.topPick}</span>}
@@ -109,6 +112,12 @@ export function PickCard({
         <h4 className="line-clamp-2 text-[12px] leading-snug font-semibold text-fg">{p.name}</h4>
         <p className="truncate text-[10.5px] text-fg-muted">{shop.name} ↗</p>
         <p className="mt-auto pt-1.5 text-[13px] font-bold text-fg tabular-nums">{formatPrice(p.price, shop.currency)}</p>
+        {planned ? (
+          <span className="mt-1.5 flex h-8 items-center justify-center gap-1 rounded-[9px] border border-info-line text-[11.5px] font-semibold text-info">
+            <Check aria-hidden className="size-3" strokeWidth={3} />
+            {t.chat.mandate.planned}
+          </span>
+        ) : (
         <Tap on={pressed} className="mt-1.5">
           {qty ? (
             <span className="flex h-8 items-center justify-between rounded-[9px] border border-info-line px-2.5 text-[11.5px] font-semibold text-fg">
@@ -120,6 +129,7 @@ export function PickCard({
             <span className="flex h-8 items-center justify-center rounded-[9px] border border-line-strong text-[11.5px] font-semibold text-fg">{R.addToBasket}</span>
           )}
         </Tap>
+        )}
       </div>
     </article>
   );

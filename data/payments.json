@@ -1,15 +1,22 @@
 {
   "mode": "sandbox",
-  "about": "Demo payments only: the BOG and TBC visual flows use the same built-in test bank and made-up accounts. No real bank is contacted, no credentials are requested, and no real money moves.",
+  "flow": "mandate",
+  "about": "Demo payments only: the BOG and TBC visual flows use the same built-in test bank and made-up accounts. No real bank is contacted, no credentials are requested, and no real money moves. flow 'mandate': the buyer approves one task mandate at their bank and the assistant pays each shop under it; flow 'pis': the buyer approves every payment.",
   "bank": { "name": "Sandbox Bank", "code": "ZZ" },
   "banks": [
     { "id": "bog-demo", "kind": "sandbox", "name": "Bank of Georgia · demo", "test": true },
     { "id": "tbc-demo", "kind": "sandbox", "name": "TBC Bank · demo", "test": true }
   ],
   "expiry_minutes": 15,
+  "mandates": {
+    "initiator": { "id": "agora", "name": "Agora", "registration": "SBX-PISP-0001" },
+    "chat_caps": { "task_max_gel": 500, "task_max_hours": 48, "standing_max_gel_per_period": 300 },
+    "approval_minutes": 30
+  },
   "test_buyers": [
-    { "name": "Test buyer Nino", "account": "1000000000000001", "balance_gel": 2500, "note": "enough money for any order" },
-    { "name": "Test buyer Giorgi", "account": "1000000000000002", "balance_gel": 30, "note": "low balance: try a payment that fails" }
+    { "name": "Test buyer Nino", "account": "1000000000000001", "balance_gel": 2500, "birth_year": 1991, "note": "enough money for any order" },
+    { "name": "Test buyer Giorgi", "account": "1000000000000002", "balance_gel": 30, "birth_year": 1994, "note": "low balance: try a payment that fails" },
+    { "name": "Test buyer Luka", "account": "1000000000000003", "balance_gel": 400, "birth_year": 2010, "note": "under 18: the bank won't verify age for wine" }
   ],
   "merchants": {}
 }

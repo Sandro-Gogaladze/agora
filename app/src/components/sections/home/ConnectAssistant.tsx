@@ -22,7 +22,7 @@ export function ConnectAssistant() {
 
   return (
     <Section id="connect" labelledBy="connect-title" className="border-t border-line">
-      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <SectionHeader id="connect-title" eyebrow={t.home.connect.eyebrow} title={t.home.connect.title} lead={t.home.connect.lead} />
         <Reveal className="w-full lg:w-[420px]">
           <p className="mb-2 flex items-center gap-2 text-[12px] font-normal text-fg-muted">

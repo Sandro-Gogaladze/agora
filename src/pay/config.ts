@@ -3,7 +3,7 @@
 // A real provider (a licensed payment-initiation provider, or a gateway such as Flitt) would be
 // another mode with the same order flow (orders.ts); only the bank side changes.
 
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CACHE, DATA } from "../lib/paths.ts";
@@ -21,10 +21,17 @@ export interface BankConfig {
 
 export interface PaymentsConfig {
   mode: "sandbox" | "off";
+  /** "mandate": one approval per task, then the assistant pays each shop (start_payment is hidden). "pis": the buyer approves every payment. */
+  flow?: "mandate" | "pis";
+  mandates?: {
+    initiator: { id: string; name: string; registration?: string };
+    chat_caps: { task_max_gel: number; task_max_hours: number; standing_max_gel_per_period: number };
+    approval_minutes: number;
+  };
   bank: { name: string; code: string };
   banks: BankConfig[];
   expiry_minutes: number;
-  test_buyers: { name: string; account: string; balance_gel: number; note?: string }[];
+  test_buyers: { name: string; account: string; balance_gel: number; birth_year?: number; note?: string }[];
   merchants: Record<string, { iban: string; holder?: string }>;
 }
 
@@ -42,6 +49,15 @@ export function paymentsConfig(): PaymentsConfig {
   return (cached = c);
 }
 export const paymentsOn = () => paymentsConfig().mode === "sandbox";
+/** Paying under one bank mandate per task (the assistant pays each shop) instead of one approval per payment. */
+export const mandateFlow = () => paymentsOn() && paymentsConfig().flow === "mandate";
+
+const DEFAULT_MANDATES: NonNullable<PaymentsConfig["mandates"]> = {
+  initiator: { id: "agora", name: "Agora" },
+  chat_caps: { task_max_gel: 500, task_max_hours: 48, standing_max_gel_per_period: 300 },
+  approval_minutes: 30,
+};
+export const mandatesConfig = () => ({ ...DEFAULT_MANDATES, ...(paymentsConfig().mandates ?? {}) });
 
 /** The shop's account at the test bank: a fixed one from data/payments.json, or a stable one derived from its id. */
 export function merchantAccount(merchantId: string, merchantName: string): { iban: string; holder: string } {
@@ -53,7 +69,7 @@ export function merchantAccount(merchantId: string, merchantName: string): { iba
 }
 
 export const buyerAccounts = () =>
-  paymentsConfig().test_buyers.map(b => ({ name: b.name, iban: georgianIban(paymentsConfig().bank.code, b.account), balance: b.balance_gel, note: b.note }));
+  paymentsConfig().test_buyers.map(b => ({ name: b.name, iban: georgianIban(paymentsConfig().bank.code, b.account), balance: b.balance_gel, note: b.note, birth_year: b.birth_year }));
 
 // Where the bank's pages live: PUBLIC_URL if set, otherwise the address the HTTP server was reached at
 // (Cloud Run), or the local bank server started next to a stdio server.
@@ -72,4 +88,9 @@ export function signingKey(): Buffer {
     if (!existsSync(file)) { mkdirSync(dir, { recursive: true }); writeFileSync(file, randomBytes(32).toString("hex"), { mode: 0o600 }); }
     return (key = Buffer.from(readFileSync(file, "utf8").trim()));
   } catch { return (key = randomBytes(32)); }
+}
+
+/** Key the bank signs its callbacks to Agora with (HMAC). Exchanged at onboarding in real life; derived here. */
+export function callbackKey(): Buffer {
+  return createHmac("sha256", signingKey()).update("bank-callback").digest();
 }

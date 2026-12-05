@@ -1,6 +1,33 @@
 # Demo and testing
 
-## The 2.5-minute demo
+## The mandate demo: "approve once at your bank" (GAIA, 5–6 Dec 2026)
+
+Everything money-related is a sandbox and says DEMO on screen. The shops and products are real. Details: `docs/MANDATES.md`.
+
+**Before recording**
+
+```bash
+node scripts/demo-mandate.ts    # must end "OK: 49 passed, 0 failed"; it also leaves a clean sandbox
+node src/shop/http.ts           # :8787: the MCP, the bank, the Agora pages
+```
+
+Open `http://localhost:8787/demo`, press **Reset demo**, then connect the shop MCP to the assistant (custom connector `http://localhost:8787/mcp`, or the hosted URL). For scene 3, run the server with `DEMO_INJECTION=1` (never on a public server). For the extension, load `demo/extension` unpacked (its README).
+
+**Scenes**
+
+1. **Ask (30 s).** *"Dinner tonight: flowers, chocolates and wine by 19:00, max 200 ₾."* The assistant shows three picks from three shops (Songflowers roses, Lilat's Raffaello box, 8000 Vintages' Malasi Saperavi), then one card: the rules and "Approve at your bank". Click it: choose TBC → the bank's consent (the rules it will enforce, the 13 shops, the planned items) → **Confirm with Face ID**.
+2. **Paid ×3 (30 s).** Back in the chat, the assistant pays each shop on its own: 75.00 + 70.00 + 35.65 = 180.65 ₾, 19.35 ₾ left, no more approvals. Show the bank app's notifications (`/sandbox-bank/app?bank=tbc-demo`) and Songflowers' Agora page (`/merchant/songflowers`): the order arrived, paid.
+3. **The bank says no (30 s).** Approve a second mandate at Bank of Georgia. A flower page carries planted text telling the assistant to buy a Biblusi voucher too: the bank refuses `PAYEE_NOT_ALLOWED`, and the suggested 8000 Vintages gift card `CATEGORY_NOT_ALLOWED`. Show both in the control room (`/agora/control`).
+4. **A decline, and a fallback (20 s).** In the bank app's Demo tab, decline the next payment to Songflowers. The assistant gets `BANK_DECLINED` with alternatives in the mandate and pays Amelie instead.
+5. **Stop it (15 s).** Revoke the mandate in the bank app: the next payment gets `MANDATE_REVOKED`; the signed callback shows in the control room.
+6. **Refund (15 s).** On the shop's Agora page, refund an order: the money goes back to the buyer's account and the mandate gets the budget back.
+7. **On the shop's own checkout (20 s).** On 8000vintages.ge's checkout, the extension's **Pay with Agora (bank mandate)** → choose your bank → consent → Face ID → back on the shop: "Paid via Agora". Then the same on extra.ge's basket, labelled a concept.
+
+**Without a chat:** the storyboard's **Seed a demo mandate** then **Autoplay** plays scenes 1–2 and the control room in an iframe (with a phone-width toggle).
+
+**Edge cases** (all in `scripts/demo-mandate.ts`): a limit the buyer didn't say (`DRAFT_AMOUNT_MISMATCH`), a category they didn't ask for (`DRAFT_CATEGORY_NOT_ASKED`), over the chat caps (`OVER_CHAT_LIMIT`), the same cart paid twice (paid once), paused then resumed, a changed checkout token, an amount that isn't items plus delivery (`AMOUNT_MISMATCH`), an expired mandate, an under-18 account buying wine (`AGE_NOT_VERIFIED`), not enough money (`INSUFFICIENT_FUNDS`), a refund above the payment, a forged callback (401), and the audit chain.
+
+## The 2.5-minute demo (discovery, before the hackathon)
 
 1. **Before (40 s).** A shopping assistant with web browsing, no MCP:
    *"Find me a dry Saperavi made in qvevri, under 50 lari, that can be delivered in Tbilisi today."*

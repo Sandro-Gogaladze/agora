@@ -2,6 +2,7 @@ import { ArrowRight, Check, Radar, Store } from "lucide-react";
 import { ChatScreen } from "@/components/chat/ChatScreen";
 import { AgoraGlyph } from "@/components/chat/ChatParts";
 import { FAQ } from "@/components/faq/FAQ";
+import { CheckoutPay } from "@/components/sections/merchants/CheckoutPay";
 import { MerchantForm } from "@/components/sections/merchants/MerchantForm";
 import { MerchantHeroVisual } from "@/components/sections/merchants/MerchantHeroVisual";
 import { OnboardingSteps } from "@/components/sections/merchants/OnboardingSteps";
@@ -19,7 +20,8 @@ const benefitIcons = [Radar, Store];
 
 /**
  * The merchants' half of the page, set on its own warmer background so it reads as a separate part:
- * the pitch, onboarding, how buyers see the shop, reports, pricing, the sign-up form and FAQ.
+ * the pitch, onboarding, how buyers see the shop, paying on the shop's own checkout, reports, pricing,
+ * the sign-up form and FAQ.
  * "Book a call" and "See pricing" appear once, at the top; the form is the call to action.
  */
 export function MerchantZone() {
@@ -111,6 +113,9 @@ export function MerchantZone() {
           </Reveal>
         </div>
       </Section>
+
+      {/* Pay with Agora on the shop's own checkout */}
+      <CheckoutPay />
 
       {/* What you get + reports */}
       <Section id="reports" labelledBy="benefits-title" className="border-t border-line">

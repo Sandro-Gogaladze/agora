@@ -1,6 +1,13 @@
 # Payments: paying a shop from the buyer's bank account (open banking)
 
-**Status (28 Nov 2026):** the payment flow uses two visual demos, one based on Bank of Georgia and one on TBC. Both use the same built-in **test bank** and made-up accounts; no real bank is contacted, no money moves, and no order is sent to the shop. The NextGenPSD2 client has only been tested against the built-in test bank.
+**Status (5 Dec 2026):** two flows, chosen by `"flow"` in `data/payments.json`:
+
+- **`"mandate"` (the default):** the buyer approves **one mandate per task** at their bank (shops, categories, limits, an end time), and the assistant pays each shop under it. See **`docs/MANDATES.md`**.
+- **`"pis"`:** the buyer approves **every payment** at their bank, one shop at a time. This page describes it; it is also the fallback for a bank that can't do one mandate for many shops.
+
+Both use two visual demos, one based on Bank of Georgia and one on TBC, over the same built-in **test bank** with made-up accounts: no real bank is contacted and no money moves. In the pis flow, no order is sent to the shop. In the mandate flow, a paid order goes to the shop's Agora page (`/merchant/<id>`), not to the shop itself. The NextGenPSD2 client has only been tested against the built-in test bank.
+
+The rest of this page is the pis flow:
 
 ```
 Order card in the chat: "Pay 75.00 ₾ with your bank app"      (or the assistant calls start_payment)
@@ -60,6 +67,7 @@ Interbank payments become instant once Georgia's **instant payment system** runs
 | `src/pay/psd2.ts` | NextGenPSD2 payment-initiation client (redirect approach) for real banks |
 | `src/pay/bank.ts` | The test bank's logic and routes; `bank-pages.ts` its look (replace this file for a new design) |
 | `src/pay/config.ts`, `store.ts`, `iban.ts` | Settings from `data/payments.json`, storage (`.cache/pay/sandbox.json`), IBAN checks |
+| `src/pay/mandates.ts`, `agentic.ts`, `mandate-pages.ts`, `registry.ts`, `audit.ts` | Agent payments under one bank mandate: the bank's policy engine and API, Agora's tools, the consent and bank-app screens, who can be paid, the hash-chained audit log (`docs/MANDATES.md`) |
 
 **Rules it enforces:** the amount comes only from the signed token (a changed token is refused); name, phone and address are required (the assistant must ask, never invent); alcohol shops need `age_confirmed`; one order per checkout (a retry returns the same order, a new one only after a failure); orders expire after 15 minutes unapproved; the test bank only redirects back to this server.
 
@@ -70,6 +78,7 @@ The BOG and TBC previews both use "Sandbox Bank", bank code **ZZ** (no real Geor
 |---|---|---|---|
 | Test buyer Nino | GE20 ZZ10 0000 0000 0000 01 | 2,500.00 ₾ | pay any order |
 | Test buyer Giorgi | GE90 ZZ10 0000 0000 0000 02 | 30.00 ₾ | see a payment fail (not enough money) |
+| Test buyer Luka | GE63 ZZ10 0000 0000 0000 03 | 400.00 ₾ | under 18: the bank won't verify age for wine under a mandate |
 | Each shop | derived from its id, e.g. Alcozon GE83 ZZ20 3351 3921 0106 38 | starts at 0 | see the money and the order arrive |
 
 Pages: `/sandbox-bank` (accounts, "Start over"), `/pay/<order>` (shared bank selector), `/sandbox-bank/pay/<id>` (demo approval), `/sandbox-bank/accounts/<iban>`. JSON: `POST /sandbox-bank/v1/payments/domestic` (honours `TPP-Redirect-URI`), `GET …/<id>[/status]`.

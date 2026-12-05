@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- Test host for the product view (an MCP App), without a chat client.
      Plays the host side of the MCP Apps protocol for its scenarios (5 wines with reasons, flowers in the compare layout,
-     a 3-shop checkout with bank payments, and a payment the assistant starts, when the test bank is on), proxies the
+     a 3-shop checkout with bank payments, and a payment the assistant starts, when the test bank is on; in the mandate
+     flow, the task card and a checkout the assistant pays), proxies the
      view's tool calls to a shop server, and logs messages, context updates and links (approval links: open them yourself).
        PORT=8787 node src/shop/http.ts
        cd scripts && python3 -m http.server 8765      then open http://localhost:8765/view-harness.html
@@ -35,6 +36,15 @@ if (tools.includes("start_payment")) {
   const co = JSON.parse((await rpc("tools/call", { name: "create_checkout", arguments: { items: [{ id: books[0] }], delivery_area: "Tbilisi", verify: false } })).content[0].text);
   const token = co.checkouts?.[0]?.pay?.token;
   if (token) scenarios.push({ label: "start_payment — the assistant starts a bank payment (test bank)", tool: "start_payment", args: { checkout_token: token, payer: { name: "Test Buyer", phone: "555000000", address: "Test street 1, Tbilisi" } } });
+}
+// Mandate flow (data/payments.json "flow": "mandate"): the task card; approve in the bank page it opens.
+if (tools.includes("create_mandate")) {
+  const lilat = (await search({ merchant_id: "lilat", query: "roses", max_price: 120, limit: 1 }))[0];
+  const wine = (await search({ merchant_id: "8000vintages", query: "saperavi", max_price: 60, limit: 1 }))[0];
+  scenarios.push({ label: "create_mandate — approve once at the bank, then the assistant pays (test bank)", tool: "create_mandate", args: {
+    user_request: "Send roses to my mum in Tbilisi tomorrow and a bottle of Saperavi for dad. Up to 200 lari in total.", categories: ["flowers", "wine"], max_total_gel: 200,
+    planned_items: [{ id: lilat, reason: "for mum" }, { id: wine, reason: "for dad" }] } });
+  scenarios.push({ label: "create_checkout — under a mandate (the assistant pays)", tool: "create_checkout", args: { items: [{ id: lilat }], delivery_area: "Tbilisi", verify: false } });
 }
 for (const s of scenarios) {
   const result = await rpc("tools/call", { name: s.tool, arguments: s.args });

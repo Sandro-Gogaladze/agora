@@ -163,26 +163,29 @@ export type Scenario = {
 };
 
 /**
- * The hero animation: one conversation from question to paid order, as it looks in the
- * assistant today (answer, product cards, basket, checkout, bank payment).
+ * The hero animation: one conversation from the question to three paid orders, as it looks in the
+ * assistant (answer, product cards, the mandate to approve, the bank, the payments).
  */
 export type HeroStory = {
   chatTitle: string;
   prompt: string;
-  /** The answer, with **bold** for the top pick. */
+  /** The answer, with **bold** for the picks. */
   reply: string;
   picksTitle: string;
-  /** All matches for the search, for "See all N". */
-  total: number;
   picks: { productId: string; reason: string }[];
-  /** The order: the top pick, delivered. */
-  checkout: {
-    deliveryGel: number;
-    fields: { label: string; value: string; wide?: boolean }[];
-    address: string;
-    orderId: string;
+  /** The one approval at the bank, and the payments the assistant makes under it. */
+  mandate: {
+    maxGel: number;
+    maxPayments: number;
+    /** What the bank allows, in words: "flowers, sweets and wine". */
+    categories: string;
+    until: string;
+    bank: string;
+    ref: string;
     account: string;
     paidAt: string;
+    /** One order per pick, in the same order: the shop's delivery fee and the order number. */
+    orders: { productId: string; deliveryGel: number; orderId: string; ageLimit?: boolean }[];
   };
 };
 

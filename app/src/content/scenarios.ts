@@ -19,36 +19,37 @@
 import type { HeroStory, Scenario } from "./types";
 
 /**
- * The hero animation. Products, prices, delivery and the age limit are 8000 Vintages' own
- * (Tbilisi: 4.90 ₾, 1–2 hours). "206" is the number of in-stock amber qvevri wines between
- * 40 and 80 ₾ across Agora's shops. The buyer's details and the order number are made up.
+ * The hero animation: the dinner story of the demo (docs/DEMO.md), with the same real products.
+ * Prices and delivery are the shops' own: Songflowers 10 ₾ (same day if ordered before 14:00),
+ * Lilat Flowers 15 ₾ (from 60 minutes), 8000 Vintages 4.90 ₾ in Tbilisi (1–2 hours, 18+).
+ * With delivery: 75 + 70 + 35.65 = 180.65 ₾. The buyer, the mandate and order numbers and the
+ * time are made up; the bank is the sandbox (demo) bank.
  */
 export const heroStory: HeroStory = {
-  chatTitle: "Amber wine gift",
-  prompt: "An amber wine as a gift for a colleague, around 60 ₾. Something special.",
+  chatTitle: "Dinner tonight",
+  prompt: "Dinner tonight: flowers, chocolates and a red wine, delivered in Vake by 19:00. Max 200 ₾.",
   reply:
-    "For something special, I'd pick **Binekhi Mtsvane Qvevri 2014** (63 ₾, 8000 Vintages): an amber wine made in qvevri, from the 2014 vintage, so it feels like a real gift. Two options for less are below, and the top pick can arrive in Tbilisi in 1–2 hours.",
-  picksTitle: "Amber wine gifts, around 60 ₾",
-  total: 206,
+    "A dinner set from three shops, **180.65 ₾ with delivery**: red roses from **Songflowers** (65 ₾), a Raffaello gift box from **Lilat Flowers** (55 ₾) and **Malasi Saperavi 2022**, a dry red from Kakheti, from 8000 Vintages (30.75 ₾). Ordered now, all three reach Vake today. Approve once at your bank and I'll pay each shop.",
+  picksTitle: "Dinner tonight, from three shops",
   picks: [
-    { productId: "8000vintages-4868403010028", reason: "Aged amber, a real gift" },
-    { productId: "alcozon-8524444762266", reason: "Classic qvevri, great value" },
-    { productId: "alcozon-15495144439962", reason: "Lowest price of the three" },
+    { productId: "songflowers-31062", reason: "Red roses for the table" },
+    { productId: "lilat-sas-001", reason: "Raffaello in a gift box" },
+    { productId: "8000vintages-3003404", reason: "A dry Saperavi for dinner" },
   ],
-  checkout: {
-    deliveryGel: 4.9,
-    fields: [
-      { label: "First name", value: "Nino" },
-      { label: "Last name", value: "Beridze" },
-      { label: "Phone", value: "+995 555 12 34 56" },
-      { label: "Email", value: "nino@example.com" },
-      { label: "City", value: "Tbilisi" },
-      { label: "Street address", value: "12 Chavchavadze Ave" },
+  mandate: {
+    maxGel: 200,
+    maxPayments: 3,
+    categories: "flowers, sweets and wine",
+    until: "today 19:00",
+    bank: "TBC Bank",
+    ref: "TBC-AG-2613",
+    account: "Nino · ••0001",
+    paidAt: "11:42",
+    orders: [
+      { productId: "songflowers-31062", deliveryGel: 10, orderId: "ORD-345E7AA7" },
+      { productId: "lilat-sas-001", deliveryGel: 15, orderId: "ORD-32164DD9" },
+      { productId: "8000vintages-3003404", deliveryGel: 4.9, orderId: "ORD-54F2A3BD", ageLimit: true },
     ],
-    address: "12 Chavchavadze Ave, Tbilisi",
-    orderId: "ORD-7F3A21C4",
-    account: "Nino Beridze · ••0001",
-    paidAt: "19:42",
   },
 };
 

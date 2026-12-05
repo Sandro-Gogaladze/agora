@@ -1,12 +1,13 @@
 "use client";
 
+import { ScanFace } from "lucide-react";
 import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { ActionButton, Tap, WidgetHeader } from "@/components/chat/AgoraWidget";
+import { WidgetHeader } from "@/components/chat/AgoraWidget";
 import { AgoraGlyph } from "@/components/chat/ChatParts";
 import { ProductImage } from "@/components/product/ProductImage";
 import { ShopLogo } from "@/components/product/ShopLogo";
-import { howItWorksProductId } from "@/content/scenarios";
+import { heroStory, howItWorksProductId } from "@/content/scenarios";
 import { diagramShopIds, getProduct, getShop } from "@/content/shops";
 import { fmt, t } from "@/i18n";
 import { cn } from "@/lib/cn";
@@ -33,26 +34,6 @@ function useInViewClock(end: number) {
 }
 
 const frame = "relative h-48 overflow-hidden rounded-[16px] border border-line bg-bg";
-
-export function AskVisual() {
-  const text = t.home.how.visual.prompt;
-  const { ref, ms } = useInViewClock(4000);
-  const shown = text.slice(0, Math.max(0, Math.floor((ms - 300) / 45)));
-  const done = shown.length >= text.length;
-  return (
-    <div ref={ref} className={cn(frame, "flex flex-col justify-end gap-2.5 p-4")} aria-hidden>
-      <span className="h-2 w-2/5 rounded-full bg-fg-subtle/15" />
-      <span className="h-2 w-3/5 rounded-full bg-fg-subtle/15" />
-      <div className="mt-2 flex items-center gap-2 rounded-[12px] border border-line-strong bg-surface px-3 py-2.5 text-[13px] text-fg">
-        <span className="min-h-5 flex-1">
-          {shown}
-          {!done && <span className="animate-caret ml-px inline-block h-3.5 w-px translate-y-0.5 bg-fg" />}
-        </span>
-        <span className={cn("size-6 rounded-[7px] transition-colors duration-300", done ? "bg-btn" : "bg-surface-3")} />
-      </div>
-    </div>
-  );
-}
 
 export function SearchVisual() {
   const { ref, ms } = useInViewClock(3500);
@@ -109,18 +90,16 @@ export function SearchVisual() {
   );
 }
 
-/** Step 3: ordering right in the chat. Delivery is chosen, then the pointer pays with the bank app. */
-export function BuyVisual() {
-  const { ref, ms } = useInViewClock(3600);
+/** Step 2: one item from the order, delivery chosen for the buyer's district, price and stock checked on the shop's site. */
+export function OrderVisual() {
+  const { ref, ms } = useInViewClock(2600);
   const v = t.home.how.visual;
   const product = getProduct(howItWorksProductId);
   const shop = getShop(product.shopId);
   // FlowerStore.ge prices Tbilisi delivery by district: Vake is 15 ₾.
   const delivery = 15;
-  const total = formatPrice(product.price + delivery, shop.currency);
   const chosen = ms > 900;
-  const pressing = ms > 1700 && ms < 2500;
-  const paid = ms > 2500;
+  const checked = ms > 1800;
   return (
     <div ref={ref} className={cn(frame, "flex flex-col gap-2 p-3")} aria-hidden>
       <WidgetHeader className="text-[10.5px]" />
@@ -140,15 +119,57 @@ export function BuyVisual() {
         </span>
         <span className="rounded-[8px] border border-line px-2 py-1 text-[11px] text-fg-muted">{v.pickup}</span>
       </div>
-      {paid ? (
-        <span className="mt-auto flex h-8 items-center justify-center rounded-[9px] border border-pos-line text-[11.5px] font-semibold text-pos">
-          {fmt(v.paid, { amount: total })}
-        </span>
-      ) : (
-        <Tap on={pressing} className="mt-auto">
-          <ActionButton full>{fmt(v.pay, { amount: total })}</ActionButton>
-        </Tap>
-      )}
+      <span className={cn("mt-auto flex h-8 items-center justify-center rounded-[9px] border text-[11.5px] font-semibold transition-colors duration-300", checked ? "border-pos-line text-pos" : "border-line text-fg-subtle")}>
+        {v.checked}
+      </span>
+    </div>
+  );
+}
+
+/** Step 3: one approval at the bank (Face ID), then each shop paid in turn. */
+export function PayVisual() {
+  const { ref, ms } = useInViewClock(4200);
+  const v = t.home.how.visual;
+  const m = heroStory.mandate;
+  const rows = m.orders.map((o) => {
+    const product = getProduct(o.productId);
+    return { id: o.orderId, shop: getShop(product.shopId), amount: product.price + o.deliveryGel };
+  });
+  const scanning = ms > 1000 && ms < 1900;
+  const approved = ms >= 1900;
+  const paid = approved ? Math.min(rows.length, Math.floor((ms - 1900) / 550) + 1) : 0;
+  return (
+    <div ref={ref} className={cn(frame, "flex flex-col gap-2 p-3")} aria-hidden>
+      <span
+        className={cn(
+          "flex h-8 items-center justify-center gap-1.5 rounded-[9px] text-[11.5px] font-semibold transition-colors duration-300",
+          approved ? "border border-pos-line text-pos" : scanning ? "border border-info text-info" : "bg-btn text-on-btn",
+        )}
+      >
+        {scanning ? (
+          <>
+            <ScanFace className="size-3.5 animate-pulse motion-reduce:animate-none" />
+            {v.faceId}
+          </>
+        ) : (
+          fmt(v.approve, { max: formatPrice(m.maxGel, rows[0].shop.currency, { whole: true }), n: rows.length })
+        )}
+      </span>
+      <ul className="flex flex-col gap-1.5">
+        {rows.map((r, i) => (
+          <li key={r.id} className="flex items-center gap-2 rounded-[9px] border border-line px-2 py-1.5">
+            <ShopLogo shop={r.shop} className="size-5 rounded-full border-0" />
+            <span className="min-w-0 flex-1 truncate text-[11px] text-fg">{r.shop.name}</span>
+            <span className={cn("text-[11px] tabular-nums transition-colors duration-300", i < paid ? "font-semibold text-pos" : "text-fg-muted")}>
+              {i < paid ? `✓ ${v.paid} ` : ""}
+              {formatPrice(r.amount, r.shop.currency)}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <span className={cn("mt-auto text-center text-[11px] transition-opacity duration-300", paid === rows.length ? "text-pos opacity-100" : "opacity-0")}>
+        {fmt(v.allPaid, { n: rows.length })}
+      </span>
     </div>
   );
 }

@@ -1,11 +1,12 @@
-import { Check } from "lucide-react";
+import { Check, Scale } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { priceFactors, priceRange, PRICING_CURRENCY, pricingIncludes } from "@/content/pricing";
-import { fmt, t } from "@/i18n";
+import { priceTiers, PRICING_CURRENCY, pricingIncludes } from "@/content/pricing";
+import { t } from "@/i18n";
+import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
 
-/** One price range for merchants (no fixed plans): what sets the price, and what's always included. */
+/** Three tiers by catalog size, what every merchant gets, and the promise about ranking. */
 export function PricingSection() {
   const p = t.pricing;
   const money = (n: number) => formatPrice(n, PRICING_CURRENCY, { whole: true });
@@ -13,44 +14,47 @@ export function PricingSection() {
     <Section id="pricing" labelledBy="pricing-title" className="border-t border-line">
       <SectionHeader id="pricing-title" eyebrow={p.eyebrow} title={p.title} lead={p.lead} align="center" className="mx-auto" />
 
-      <Reveal className="mx-auto mt-12 max-w-4xl">
-        <div className="overflow-hidden rounded-[28px] border border-accent-line bg-surface shadow-[0_0_0_4px_var(--accent-soft)]">
-          <div className="grid md:grid-cols-2">
-            <div className="border-b border-line p-7 sm:p-9 md:border-r md:border-b-0">
-              <p className="text-[14px] font-medium text-fg-muted">{p.planLabel}</p>
-              <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="type-figure text-[3.25rem] leading-none text-fg sm:text-[4rem]">
-                  {fmt(p.range, { min: money(priceRange.min), max: money(priceRange.max) })}
-                </span>
-                <span className="text-[15px] text-fg-muted">{p.perMonth}</span>
-              </p>
-              <p className="type-body mt-4 text-fg-muted">{p.rangeNote}</p>
+      <ul className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
+        {priceTiers.map((tier, i) => (
+          <Reveal
+            as="li"
+            key={tier.id}
+            delay={i * 0.06}
+            className={cn(
+              "flex flex-col rounded-[24px] border bg-surface p-6 sm:p-7",
+              tier.featured ? "border-accent-line shadow-[0_0_0_4px_var(--accent-soft)]" : "border-line",
+            )}
+          >
+            <p className="text-[14px] font-medium text-fg">{tier.name}</p>
+            <p className="mt-1 text-[13px] text-fg-muted">{tier.products}</p>
+            <p className="mt-5 flex items-baseline gap-1.5">
+              <span className="type-figure text-[3rem] leading-none text-fg">{money(tier.price)}</span>
+              <span className="text-[14px] text-fg-muted">{p.perMonth}</span>
+            </p>
+            <p className="type-body mt-4 text-fg-muted">{tier.body}</p>
+          </Reveal>
+        ))}
+      </ul>
 
-              <h3 className="mt-8 text-[15px] font-medium text-fg">{p.factorsTitle}</h3>
-              <ul className="mt-3 flex flex-col gap-3">
-                {priceFactors.map((f) => (
-                  <li key={f.title} className="type-body">
-                    <span className="text-fg">{f.title}: </span>
-                    <span className="text-fg-muted">{f.body}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col p-7 sm:p-9">
-              <h3 className="text-[15px] font-medium text-fg">{p.includesTitle}</h3>
-              <ul className="mt-4 flex flex-col gap-3">
-                {pricingIncludes.map((x) => (
-                  <li key={x} className="type-body flex items-start gap-2.5 text-fg-muted">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 md:mt-auto md:pt-8">
-                <p className="rounded-[14px] border border-line bg-bg/50 px-4 py-3 text-[13px] leading-relaxed text-fg-muted">{p.agreed}</p>
-              </div>
-            </div>
+      <Reveal className="mx-auto mt-4 max-w-5xl">
+        <div className="grid gap-6 rounded-[24px] border border-line bg-surface p-6 sm:p-7 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-10">
+          <div>
+            <h3 className="text-[15px] font-medium text-fg">{p.includesTitle}</h3>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {pricingIncludes.map((x) => (
+                <li key={x} className="type-body flex items-start gap-2.5 text-fg-muted">
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className="flex gap-3 rounded-[14px] border border-accent-line bg-bg/50 px-4 py-3 text-[13.5px] leading-relaxed text-fg">
+              <Scale aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+              {p.ranking}
+            </p>
+            <p className="rounded-[14px] border border-line bg-bg/50 px-4 py-3 text-[13px] leading-relaxed text-fg-muted">{p.agreed}</p>
           </div>
         </div>
         <p className="mt-5 text-center text-[13px] text-fg-subtle">{p.shoppersFree}</p>

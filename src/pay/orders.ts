@@ -18,18 +18,25 @@ const TOKEN_MINUTES = 30;
 const b64 = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 const minutes = (n: number) => new Date(Date.now() + n * 60_000).toISOString();
 
-interface TokenBody { v: 1; m: string; i: [string, number, number][]; d: number; t: number; x: number }
+/**
+ * The signed cart (in AP2 terms, Agora's cart mandate for one shop): merchant, items [id, quantity,
+ * unit price, mandate category], delivery, total, expiry; and, when known, when the items were
+ * checked on the shop's live page (l), the arrival estimate (a) and the delivery way (w).
+ */
+export interface TokenBody { v: 1; m: string; i: [string, number, number, string?][]; d: number; t: number; x: number; l?: string; a?: string; w?: string }
 
 /** Signs one shop's order as shown to the buyer. */
-export function signCheckout(merchantId: string, items: { id: string; quantity: number; unit: number }[], delivery: number, total: number): { token: string; expires_at: string } {
+export function signCheckout(merchantId: string, items: { id: string; quantity: number; unit: number; category?: string }[], delivery: number, total: number, extra: { verified_live_at?: string; arrives?: string; way?: string } = {}): { token: string; expires_at: string } {
   const x = Math.floor(Date.now() / 1000) + TOKEN_MINUTES * 60;
-  const body: TokenBody = { v: 1, m: merchantId, i: items.map(i => [i.id, i.quantity, i.unit]), d: delivery, t: total, x };
+  const body: TokenBody = { v: 1, m: merchantId, i: items.map(i => i.category ? [i.id, i.quantity, i.unit, i.category] : [i.id, i.quantity, i.unit]), d: delivery, t: total, x,
+    ...(extra.verified_live_at ? { l: extra.verified_live_at } : {}), ...(extra.arrives ? { a: extra.arrives } : {}), ...(extra.way ? { w: extra.way } : {}) };
   const payload = b64(JSON.stringify(body));
   const sig = b64(createHmac("sha256", signingKey()).update(payload).digest());
   return { token: `${payload}.${sig}`, expires_at: new Date(x * 1000).toISOString() };
 }
 
-function readToken(token: string): TokenBody {
+/** Checks a checkout token's signature and expiry and returns what it signs. */
+export function readToken(token: string): TokenBody {
   const [payload, sig] = String(token ?? "").split(".");
   const want = createHmac("sha256", signingKey()).update(payload ?? "").digest();
   let got: Buffer;
