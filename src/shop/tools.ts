@@ -4,11 +4,13 @@
 
 import type { Merchant, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
-import { buildCheckout } from "./checkout.ts";
+import { buildCheckout, quoteDelivery } from "./checkout.ts";
 import { checkLiveAll } from "./live.ts";
 import { searchProducts } from "./search.ts";
 import { paymentStatus, paymentStatusForCheckout, startPayment } from "../pay/orders.ts";
-import { createAgentMandate, getAgentMandate, mandateText, payText, payUnderAgentMandate, refundOrder, revokeAgentMandate } from "../pay/agentic.ts";
+import { createAgentMandate, findAgoraMandate, getAgentMandate, mandateText, payText, payUnderAgentMandate, refundOrder, revokeAgentMandate } from "../pay/agentic.ts";
+import { isVerified, mandateCategory, registryEntry } from "../pay/registry.ts";
+import { bestPick, bestPickText, buyText, buyUnderMandate } from "./buy.ts";
 import { withInjection } from "./redteam.ts";
 
 export interface Ctx { products: Product[]; merchants: Merchant[]; scope?: string }
@@ -53,9 +55,21 @@ export const TOOLS = {
       in_stock_only: { type: "boolean", description: "default true" },
       sort: { type: "string", enum: ["relevance", "price_low", "price_high", "vintage_old", "vintage_new"], description: "default relevance; vintage_* only for products that have a vintage" },
       limit: { type: "number", description: "default 10, max 30" },
-      offset: { type: "number", description: "skip this many results, for the next page" } } },
+      offset: { type: "number", description: "skip this many results, for the next page" },
+      mandate_id: { type: "string", description: "after the buyer approved a mandate: only products it can pay for (its shops and categories, within its total)" } } },
     run(ctx: Ctx, a: any) {
-      const r = searchProducts(ctx.products, a);
+      const am = a.mandate_id ? findAgoraMandate(a.mandate_id) : undefined;
+      if (a.mandate_id && !am) throw new ToolError("NOT_FOUND", `No mandate ${a.mandate_id}.`);
+      // Under a mandate: only what it can pay for (its shops and categories, at most its total).
+      const limit = am ? (am.kind === "task" ? am.max_total_gel : am.period?.max_gel) : undefined;
+      // …and only what can be delivered there at a stated price, within the total with delivery.
+      const area = am?.delivery_area || "Tbilisi", shop = new Map(ctx.merchants.map(m => [m.id, m]));
+      const payable = (p: Product) => {
+        const m = shop.get(p.merchant_id), q = m && quoteDelivery(m, area, 1, p.price.amount);
+        return !!q && q.cost_gel != null && !q.below_minimum_gel && p.price.amount + q.cost_gel <= (limit ?? Infinity) + 0.001;
+      };
+      const pool = am ? ctx.products.filter(p => am.payees.some(x => x.merchant_id === p.merchant_id) && am.categories.includes(mandateCategory(p, p.merchant_id)) && payable(p)) : ctx.products;
+      const r = searchProducts(pool, limit && !(Number(a.max_price) < limit) ? { ...a, max_price: limit } : a);
       const inStockOnly = a.in_stock_only !== false;
       // Nothing found: say why it might be, so the assistant can retry well instead of guessing.
       const searched = ctx.merchants.filter(m => !a.merchant_id || m.id === a.merchant_id);
@@ -212,7 +226,7 @@ export const TOOLS = {
   // Paying under ONE bank mandate per task (flow "mandate" in data/payments.json): the buyer approves
   // once at their bank, then the assistant pays each shop. Listed only in that flow.
   create_mandate: {
-    description: "Ask the buyer's bank for ONE approval that covers this whole purchase task (a mandate): what kinds of things, which shops, the most to spend in total, how many payments and until when. Call it once the buyer agrees to your picks (or asks you to just do it), after writing your choice (one line per shop: what, price, why; the total; when each arrives). Pass user_request: the buyer's OWN words, verbatim (their request plus their answers, such as the budget), and your draft: categories, max_total_gel (the amount the buyer said), valid_until (their deadline; left out = taken from their words), planned_items (the product ids you'll buy, a short reason each). The draft is checked against the buyer's words: a different amount, a category nobody asked for, or an end after their deadline is refused. Mandates made in a chat are capped (500 ₾ and 48 hours; standing: 300 ₾ a week or month); bigger ones are set up in the bank app. Payees default to every verified shop in those categories, so there are fallbacks. The buyer sees a card with the rules in plain words and 'Approve at your bank'. Nothing is paid by this tool. Never ask for bank details.",
+    description: "Ask the buyer's bank for ONE approval that covers this whole purchase task (a mandate, like a commercial variable recurring payment consent): what kinds of things, which shops, the most to spend in total and per payment, how many payments and until when. Call it FIRST, as soon as the buyer asks you to buy or get something, before searching: one short line before it, nothing else. Pass user_request: the buyer's OWN words, verbatim (their request plus their answers, such as the budget), and your draft: categories, max_total_gel (the amount the buyer said), valid_until (their deadline; left out = taken from their words), delivery_area (where they want it, if they said). The draft is checked against the buyer's words: a different amount, a category nobody asked for, or an end after their deadline is refused. Mandates made in a chat are capped (500 ₾ and 48 hours; standing: 300 ₾ a week or month); bigger ones are set up in the bank app. Payees default to every verified shop in those categories. The buyer sees a card with the mandate's fields and their bank; they approve with Face ID at the bank, and the card then posts 'Approved at my bank' by itself. Nothing is paid by this tool. Never ask for bank details.",
     inputSchema: { type: "object", required: ["user_request", "categories"], properties: {
       user_request: { type: "string", description: "the buyer's own words, verbatim (request and answers), not a summary" },
       kind: { type: "string", enum: ["task", "standing"], description: "default 'task' (one purchase task). 'standing' only when the buyer asks for something regular, e.g. 'flowers every Friday'" },
@@ -222,10 +236,11 @@ export const TOOLS = {
       max_per_payment_gel: { type: "number", description: "optional; default: the total" },
       max_payments: { type: "number", description: "optional; default: the number of shops in planned_items" },
       valid_until: { type: "string", description: "optional ISO time, at most the buyer's deadline, e.g. 2026-12-05T19:00:00+04:00" },
-      planned_items: { type: "array", description: "the products you plan to buy (shown on the bank's consent screen)", items: { type: "object", required: ["id"], properties: { id: { type: "string" }, quantity: { type: "number" }, reason: { type: "string", description: "why this one, a few words" } } } },
-      merchant_ids: { type: "array", items: { type: "string" }, description: "optional: limit the mandate to these shops (default: every verified shop selling those categories)" } } },
+      planned_items: { type: "array", description: "optional, usually left out (the mandate comes before the search): products already chosen, shown on the bank's consent screen", items: { type: "object", required: ["id"], properties: { id: { type: "string" }, quantity: { type: "number" }, reason: { type: "string", description: "why this one, a few words" } } } },
+      merchant_ids: { type: "array", items: { type: "string" }, description: "optional: limit the mandate to these shops (default: every verified shop selling those categories)" },
+      delivery_area: { type: "string", description: "where the buyer wants it delivered (city or Tbilisi district), only if they said; default Tbilisi" } } },
     writes: true,
-    run: (ctx: Ctx, a: any) => createAgentMandate(ctx.products, ctx.merchants, a),
+    run: (ctx: Ctx, a: any) => createAgentMandate(ctx.products, ctx.merchants, Array.isArray(a?.merchant_ids) && a.merchant_ids.length ? a : { ...a, merchant_ids: payableShops(ctx, a?.delivery_area) }),
     modelText: mandateText,
   },
 
@@ -243,6 +258,33 @@ export const TOOLS = {
     idempotent: true,
     run: (ctx: Ctx, a: any) => payUnderAgentMandate(ctx.products, ctx.merchants, a),
     modelText: payText,
+  },
+
+  show_best_pick: {
+    description: "After show_products, under an approved mandate: show the ONE pick you choose to buy as a card that stands out ('my choice'), with a short reason, its price with delivery and whether it fits the mandate. Then, in the same reply, call buy for it.",
+    inputSchema: { type: "object", required: ["product_id", "reason"], properties: {
+      product_id: { type: "string", description: "the pick you choose, from your show_products picks" },
+      reason: { type: "string", description: "why this one, in one or two short sentences, in the buyer's language and plain words" },
+      mandate_id: { type: "string", description: "the approved mandate (AGM-…)" } } },
+    run: (ctx: Ctx, a: any) => bestPick(ctx.products, ctx.merchants, a),
+    modelText: bestPickText,
+  },
+
+  buy: {
+    description: "Buy ONE product under the buyer's approved mandate, in one step, with no further questions: it prices delivery to the buyer's area (from the mandate, or deliver_to), checks price and stock on the shop's own site, and pays the shop under the mandate. The buyer's bank checks the payment against the mandate (shop, category, limits, payments left, time, age for alcohol) and pays the shop straight from the buyer's account; the paid order goes to the shop. The card shows each check turning green, then 'Paid'. Delivery goes to the address the buyer gave, else to the demo profile of the account that approved. Returns paid or refused (the failed check and `next`: follow it). The same product is never paid twice under one mandate.",
+    inputSchema: { type: "object", required: ["mandate_id", "product_id"], properties: {
+      mandate_id: { type: "string", description: "from create_mandate (AGM-…), once the buyer approved it" },
+      product_id: { type: "string", description: "the product to buy (your best pick)" },
+      quantity: { type: "number", description: "default 1" },
+      deliver_to: { type: "object", description: "only what the buyer said: name, phone, address, area (city or Tbilisi district). Never invent; left out = the account's profile", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string" }, area: { type: "string" } } },
+      deliver_at: { type: "string", description: "when the buyer wants it, in their words; default: the mandate's deadline" },
+      note: { type: "string", description: "card text for a gift, or a note for the shop" },
+      verify: { type: "boolean", description: "default true: re-read the product page on the shop's site first" } } },
+    openWorld: true,
+    writes: true,
+    idempotent: true,
+    run: (ctx: Ctx, a: any) => buyUnderMandate(ctx.products, ctx.merchants, a),
+    modelText: buyText,
   },
 
   get_mandate: {
@@ -276,7 +318,15 @@ export const TOOLS = {
 /** Tools for paying one approval per payment (flow "pis"). Kept, but not listed in the mandate flow. */
 export const PAYMENT_TOOLS = new Set(["start_payment", "get_payment_status"]);
 /** Tools for paying under one bank mandate per task (flow "mandate"). */
-export const MANDATE_TOOLS = new Set(["create_mandate", "pay", "get_mandate", "revoke_mandate", "request_refund"]);
+export const MANDATE_TOOLS = new Set(["create_mandate", "show_best_pick", "buy", "pay", "get_mandate", "revoke_mandate", "request_refund"]);
+
+/** Verified shops that state a delivery price for the buyer's area: the only ones a mandate can pay. */
+function payableShops(ctx: Ctx, area?: string) {
+  const where = String(area || "Tbilisi");
+  const ids = ctx.merchants.filter(m => isVerified(registryEntry(m.id)) && quoteDelivery(m, where, 1, 50)?.cost_gel != null).map(m => m.id);
+  if (!ids.length) throw new ToolError("NO_DELIVERY", `No verified shop states a delivery price for ${where}, so nothing could be paid there under a mandate. Ask the buyer for another place (or pickup on the shop's own site).`);
+  return ids;
+}
 
 // The search a set of picks came from, with how many matches it has, for the cards' "See all".
 function searchEcho(ctx: Ctx, s: any) {

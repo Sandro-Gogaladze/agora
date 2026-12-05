@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Agora</title>
+<style>
+  /* Agent payments, four cards in the order they appear in the chat:
+     the mandate (approved once at the bank), the top picks, my choice, the payment checked against the mandate.
+     A card never shrinks or disappears: each one only grows as it fills in. */
+  :root {
+    --fg: var(--color-text-primary, CanvasText);
+    --muted: var(--color-text-secondary, color-mix(in srgb, CanvasText 58%, transparent));
+    --line: var(--color-border-tertiary, color-mix(in srgb, CanvasText 13%, transparent));
+    --tint: var(--color-background-secondary, color-mix(in srgb, CanvasText 4%, transparent));
+    --bg: var(--color-background-primary, Canvas);
+    --ok: #15803d; --ok-strong: #16a34a; --ok-bg: color-mix(in srgb, #16a34a 11%, transparent);
+    --no: #c62828; --no-bg: color-mix(in srgb, #dc2626 10%, transparent);
+    --wait: #b45309; --wait-bg: color-mix(in srgb, #f59e0b 14%, transparent);
+    --r: 14px;
+  }
+  /* Dark colours follow the chat's theme (data-theme from the host), or the system's when the host sends none. */
+  :root[data-theme="dark"] { --ok: #4ade80; --no: #f87171; --wait: #fbbf24; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --ok: #4ade80; --no: #f87171; --wait: #fbbf24; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; color: var(--fg); font: 14px/1.45 var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ok-strong); outline-offset: 2px; }
+  #root { padding: 2px 1px 6px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .hd { display: flex; align-items: center; gap: 6px 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .hd > div { flex: 1 1 160px; min-width: 0; }
+  .hd .t { font-weight: 650; font-size: 14px; }
+  .hd .s { color: var(--muted); font-size: 12px; }
+  .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--tint); flex: none; }
+  .ico svg { width: 17px; height: 17px; }
+  .pill { margin-left: auto; font-size: 11.5px; font-weight: 650; padding: 4px 10px; border-radius: 99px; background: var(--tint); color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.no { background: var(--no-bg); color: var(--no); }
+  .pill.wait { background: var(--wait-bg); color: var(--wait); }
+  .bd { padding: 12px 14px 14px; }
+  .demo { color: var(--muted); font-size: 11px; margin-top: 10px; }
+  .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; flex: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty { color: var(--muted); padding: 14px; display: flex; gap: 8px; align-items: center; }
+
+  /* Mandate */
+  .ask { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .ask b { color: var(--fg); font-weight: 600; }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .f { background: var(--bg); padding: 8px 11px 9px; min-width: 0; }
+  .f .k { font-size: 11.5px; color: var(--muted); }
+  .f .v { font-weight: 620; font-size: 13.5px; overflow-wrap: anywhere; }
+  .f .c { font: 10.5px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); opacity: .75; margin-top: 2px; overflow-wrap: anywhere; }
+  .act { margin-top: 12px; min-height: 64px; }
+  .act .lb { font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+  .banks { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bank { flex: 1 1 170px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-weight: 620; transition: border-color .15s, background .15s; }
+  .bank:hover { background: var(--tint); }
+  .bank.tbc:hover { border-color: #00adee; } .bank.bog:hover { border-color: #ff6d00; }
+  .bank svg { flex: none; }
+  .banner { display: flex; align-items: center; gap: 10px; padding: 12px 13px; border-radius: 11px; font-size: 13px; }
+  .banner.ok { background: var(--ok-bg); color: var(--ok); }
+  .banner.wait { background: var(--wait-bg); color: var(--wait); }
+  .banner.no { background: var(--no-bg); color: var(--no); }
+  .banner b { font-weight: 650; }
+  .banner .sub { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .banner .go { margin-left: auto; background: none; border: 0; text-decoration: underline; cursor: pointer; font-size: 12px; color: inherit; padding: 0; white-space: nowrap; }
+  .tick { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-strong); color: #fff; font-size: 13px; font-weight: 800; flex: none; }
+
+  /* Picks */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; padding: 12px; }
+  .pk { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .pk:hover { transform: translateY(-1px); box-shadow: 0 4px 14px color-mix(in srgb, CanvasText 10%, transparent); }
+  .ph { aspect-ratio: 1; background: #fff; display: grid; place-items: center; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: contain; }
+  .pk .tx { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .nm { font-size: 12.5px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sh { font-size: 11.5px; color: var(--muted); }
+  .sh::after { content: " ↗"; }
+  .pr { font-weight: 700; font-size: 13.5px; margin-top: auto; padding-top: 4px; }
+  .rk { position: absolute; top: 7px; left: 7px; min-width: 20px; height: 20px; border-radius: 99px; background: color-mix(in srgb, var(--bg) 88%, transparent); border: 1px solid var(--line); font-size: 11px; font-weight: 700; display: grid; place-items: center; padding: 0 5px; }
+  .skel { background: var(--tint); border-radius: 12px; aspect-ratio: .72; }
+
+  /* My choice */
+  .best { border: 2px solid var(--ok-strong); }
+  .ribbon { background: var(--ok-strong); color: #fff; font-weight: 650; font-size: 12.5px; padding: 7px 14px; display: flex; align-items: center; gap: 8px; }
+  .best .row { display: flex; gap: 14px; padding: 14px; align-items: flex-start; }
+  .best .ph { width: 116px; flex: none; border-radius: 10px; border: 1px solid var(--line); }
+  .best .info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .best .nm { font-size: 15px; -webkit-line-clamp: 3; }
+  .best .sh { font-size: 12.5px; cursor: pointer; }
+  .why { font-size: 13px; margin-top: 2px; }
+  .total { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .total b { font-size: 18px; }
+  .total span, .arr { color: var(--muted); font-size: 12px; }
+  .fit { font-size: 12px; font-weight: 600; margin-top: 4px; }
+  .fit.ok { color: var(--ok); } .fit.no { color: var(--no); }
+
+  /* Payment */
+  .item { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .item .ph { width: 52px; flex: none; border-radius: 8px; border: 1px solid var(--line); }
+  .item .info { min-width: 0; flex: 1; }
+  .item .amt { font-weight: 700; font-size: 15px; text-align: right; white-space: nowrap; }
+  .item .amt small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+  .sec { padding: 11px 14px 4px; font-size: 12px; color: var(--muted); }
+  .sec b { color: var(--fg); }
+  ul.checks { list-style: none; margin: 0; padding: 2px 14px 6px; }
+  .ck { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+  .ck .dot { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 800; margin-top: 1px; border: 2px solid var(--line); color: transparent; transition: background .2s, border-color .2s; }
+  .ck .lb { font-size: 13px; font-weight: 560; }
+  .ck .dt { font-size: 11.5px; color: var(--muted); }
+  .ck.pending .dot { border-color: var(--line); border-top-color: var(--muted); animation: spin .9s linear infinite; }
+  .ck.ok .dot { background: var(--ok-strong); border-color: var(--ok-strong); color: #fff; animation: pop .25s ease-out; }
+  .ck.failed .dot { background: var(--no); border-color: var(--no); color: #fff; }
+  .ck.failed .lb { color: var(--no); }
+  .ck.not_reached { opacity: .45; }
+  .ck.not_reached .dot { border-style: dashed; }
+  @keyframes pop { from { transform: scale(.5); } }
+  .result { margin: 6px 14px 14px; padding: 12px 13px; border-radius: 11px; display: flex; gap: 10px; align-items: center; transition: opacity .3s; }
+  .result.ok { background: var(--ok-strong); color: #fff; }
+  .result.no { background: var(--no-bg); color: var(--no); }
+  .result.hide { visibility: hidden; opacity: 0; }
+  .result b { font-size: 14px; }
+  .result .sub { font-size: 12px; opacity: .9; margin-top: 2px; }
+  .result.ok .tick { background: #fff; color: var(--ok-strong); }
+  .meta { padding: 0 14px 12px; font-size: 11.5px; color: var(--muted); display: grid; gap: 2px; }
+  .meta.hide { visibility: hidden; }
+  @media (max-width: 480px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .best .ph { width: 86px; } .hd .s { display: none; } .item .amt small { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .spin, .ck.pending .dot { animation: none; } .pk, .ck .dot, .result { transition: none; animation: none; } }
+</style></head>
+<body><div id="root"><div class="empty"><span class="spin"></span>Loading…</div></div>
+<script type="module">
+  import { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } from "__APP_CLIENT__";
+  const app = new App({ name: "Agora agent payments", version: "1.0.0" });
+  const root = document.getElementById("root");
+
+  // ---------- helpers ----------
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); for (const k of kids.flat()) if (k != null && k !== false) n.append(k); return n; };
+  const gel = (n) => Number(n || 0).toFixed(2) + " ₾";
+  const money = (p) => !p ? "" : (!p.currency || p.currency === "GEL") ? gel(p.amount) : Number(p.amount).toFixed(2) + " " + p.currency;
+  const svg = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
+  const caps = () => app.getHostCapabilities() || {};
+  const can = { tools: () => !!caps().serverTools, message: () => !!caps().message };
+  // Links go through the host, which may ask the buyer first.
+  const open = (url) => caps().openLinks ? app.openLink({ url }).catch(() => {}) : Promise.resolve(window.open(url, "_blank", "noopener"));
+  const parse = (r) => {
+    if (!r) return null;
+    if (r.isError) { try { return JSON.parse(r.content[0].text); } catch { return { error: "ERROR", message: "Something went wrong." }; } }
+    if (r.structuredContent) return r.structuredContent;
+    try { return JSON.parse(r.content[0].text); } catch { return null; }
+  };
+  const thumb = (src, w) => "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=" + w + "&h=" + w + "&fit=inside&we&output=webp&q=82";
+  const photo = (src, alt, w = 300) => {
+    const box = el("div", { className: "ph" });
+    if (!src) return box;
+    const i = el("img", { src: thumb(src, w), alt: alt || "", referrerPolicy: "no-referrer" });
+    i.addEventListener("error", () => { if (i.src !== src) i.src = src; }, { once: true });
+    i.addEventListener("load", size, { once: true });
+    box.append(i);
+    return box;
+  };
+  const georgian = (s) => /[Ⴀ-ჿ]/.test(s || "");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ICON = {
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  };
+
+  // ---------- size: tell the host, and never get smaller ----------
+  let tallest = 0;
+  function size() {
+    const de = document.documentElement, prev = de.style.height;
+    de.style.height = "max-content";
+    const h = Math.ceil(de.getBoundingClientRect().height);
+    de.style.height = prev;
+    // A card only grows as it fills in (photos, checks); it never shrinks under the buyer's eyes.
+    if (h > tallest) { tallest = h; root.style.minHeight = (h - 8) + "px"; }
+    app.sendSizeChanged({ width: Math.ceil(window.innerWidth), height: Math.max(h, tallest) }).catch(() => {});
+  }
+  const show = (...nodes) => { root.replaceChildren(...nodes.filter(Boolean)); size(); };
+  let shown = "";   // what this card is: mandate, picks, best, pay (set once, from the tool's input or result)
+
+  // ---------- 1. The mandate ----------
+  const M = { d: null, opened: "", baseline: "", timer: 0, announced: false };
+  const WAITING = ["awaiting_bank", "awaiting_authorisation"];
+  const announcedKey = (id) => "agora-approved:" + id;
+  const wasAnnounced = (id) => { try { return localStorage.getItem(announcedKey(id)) === "1"; } catch { return false; } };
+
+  function field(k, v, c) { return el("div", { className: "f" }, el("div", { className: "k", textContent: k }), el("div", { className: "v", textContent: v }), c ? el("div", { className: "c", textContent: c }) : null); }
+
+  function mandateCard() {
+    const d = M.d, waiting = WAITING.includes(d.status), active = d.status === "active" || d.status === "completed" || d.status === "paused";
+    const bankName = d.bank || (M.opened && (d.banks || []).find((b) => b.id === M.opened)?.name) || "";
+    const limit = d.budget ? d.budget.limit : 0;
+    const pill = active ? el("span", { className: "pill ok", textContent: "✓ Approved" })
+      : waiting ? el("span", { className: "pill wait" }, d.status === "awaiting_authorisation" || M.opened ? el("span", { className: "spin" }) : null, d.status === "awaiting_authorisation" || M.opened ? "Waiting for Face ID" : "Needs your approval")
+      : el("span", { className: "pill no", textContent: d.status === "rejected" ? "Declined" : d.status === "revoked" ? "Stopped" : "Ended" });
+    const fields = el("div", { className: "fields" },
+      field("Total limit", d.kind === "standing" && d.period ? gel(d.period.max_gel) + " a " + d.period.unit : gel(limit), d.kind === "standing" ? "PeriodicLimits · " + (d.period ? d.period.unit : "") : "PeriodicLimits · whole mandate"),
+      field("Max per payment", gel(d.max_per_payment_gel ?? limit), "MaximumIndividualAmount"),
+      field("Valid until", (d.valid_until_text || "") + " (Tbilisi)", "ValidToDateTime"),
+      field("Pay to", (d.payees || []).length === 1 ? d.payees[0].name : (d.payees || []).length + " verified shops", "CreditorAccount"),
+      field("Categories", (d.category_words || d.categories || []).join(", ").replace(/^./, (c) => c.toUpperCase()), "checked per item"),
+      field("Payments", "at most " + (d.payments ? d.payments.max : 1), "checked by the bank"),
+    );
+    let act;
+    if (active) {
+      act = el("div", { className: "banner ok" }, el("span", { className: "tick", textContent: "✓" }),
+        el("div", {}, el("b", { textContent: "Approved with Face ID" + (bankName ? " at " + bankName : "") }),
+          el("div", { className: "sub", textContent: (d.bank_mandate_id ? "Mandate " + d.bank_mandate_id + " · " : "") + (can.message() ? "your assistant is finding the best options now" : "tell your assistant to go ahead") })));
+    } else if (waiting && (d.status === "awaiting_authorisation" || M.opened)) {
+      act = el("div", { className: "banner wait" }, el("span", { className: "spin" }),
+        el("div", {}, el("b", { textContent: "Confirm with Face ID" + (bankName ? " at " + bankName : "") }),
+          el("div", { className: "sub", textContent: "Your bank opened in a new tab. When it turns green, it closes and the chat goes on by itself." })),
+        el("button", { className: "go", textContent: "Open again", onclick: () => openBank(M.opened || d.bank_id || (d.banks || [])[0]?.id) }));
+    } else if (waiting) {
+      act = el("div", {}, el("div", { className: "lb", textContent: "Approve once at your bank, with Face ID:" }),
+        el("div", { className: "banks" }, ...(d.banks || []).map((b) => el("button", { className: "bank " + (b.id.startsWith("bog") ? "bog" : "tbc"), onclick: () => openBank(b.id) }, b.logo ? svg(b.logo) : null, el("span", { textContent: b.name })))));
+    } else {
+      act = el("div", { className: "banner no" }, el("div", {}, el("b", { textContent: "Not approved: nothing can be paid under it" }), el("div", { className: "sub", textContent: d.status_text || "" })));
+    }
+    return el("div", { className: "card" },
+      el("div", { className: "hd" }, el("span", { className: "ico" }, svg(ICON.shield)),
+        el("div", {}, el("div", { className: "t", textContent: "Payment mandate" }), el("div", { className: "s", textContent: (d.initiator || "Agora") + " pays for you, only within these limits" })), pill),
+      el("div", { className: "bd" },
+        d.user_request ? el("p", { className: "ask" }, "You asked: ", el("b", { textContent: "“" + d.user_request + "”" })) : null,
+        fields,
+        el("div", { className: "act" }, act),
+        d.sandbox ? el("div", { className: "demo", textContent: "Demo bank · simulated Face ID · no real money" }) : null));
+  }
+
+  function openBank(bankId) {
+    const d = M.d;
+    if (!d || !d.approve_url) return;
+    M.opened = bankId || "";
+    open(d.approve_url + (bankId ? "?bank=" + encodeURIComponent(bankId) : ""));
+    show(mandateCard());
+    follow();
+  }
+
+  // Follow the mandate until the bank says yes or no. The first answer is the baseline: a card reloaded
+  // after the approval shows "Approved" but doesn't post "go ahead" a second time.
+  function follow() {
+    if (M.timer || !can.tools() || !M.d) return;
+    const tick = async () => {
+      try {
+        const r = parse(await app.callServerTool({ name: "get_mandate", arguments: { mandate_id: M.d.mandate_id } }));
+        if (!r || r.error || !r.mandate) return;
+        const first = !M.baseline;
+        if (first) M.baseline = r.status;
+        const changed = r.status !== M.d.status;
+        M.d = { ...M.d, ...r, banks: M.d.banks };
+        if (changed || first) show(mandateCard());
+        if (r.status === "active" && M.baseline !== "active") announce();
+        if (!WAITING.includes(r.status)) { clearInterval(M.timer); M.timer = -1; }
+      } catch { /* try again on the next tick */ }
+    };
+    M.timer = setInterval(tick, 2000);
+    tick();
+  }
+
+  function announce() {
+    const d = M.d;
+    if (M.announced || wasAnnounced(d.mandate_id)) return;
+    M.announced = true;
+    try { localStorage.setItem(announcedKey(d.mandate_id), "1"); } catch {}
+    if (!can.message()) return;
+    const text = georgian(d.user_request)
+      ? "ბანკში დავადასტურე (მანდატი " + d.mandate_id + "). გააგრძელე."
+      : "Approved at my bank (mandate " + d.mandate_id + "). Go ahead.";
+    app.sendMessage({ role: "user", content: [{ type: "text", text }] }).catch(() => {});
+  }
+
+  // ---------- 2. The top picks ----------
+  function picksCard(d) {
+    const shop = (r) => (d.shops && d.shops[r.merchant_id]) || r.merchant_id;
+    return el("div", { className: "card" },
+      el("div", { className: "hd" }, el("span", { className: "ico" }, svg(ICON.bag)),
+        el("div", {}, el("div", { className: "t", textContent: d.heading || "Top picks" }), el("div", { className: "s", textContent: d.results.length + " options · best first" }))),
+      el("div", { className: "grid" }, ...d.results.map((r, i) => el("a", { className: "pk", href: r.url, title: r.title, onclick: (e) => { e.preventDefault(); open(r.url); } },
+        photo(r.image, r.title), el("span", { className: "rk", textContent: String(i + 1) }),
+        el("div", { className: "tx" }, el("div", { className: "nm", textContent: r.title }), el("div", { className: "sh", textContent: shop(r) }), el("div", { className: "pr", textContent: money(r.price) }))))));
+  }
+  const picksSkeleton = (n) => el("div", { className: "card" },
+    el("div", { className: "hd" }, el("span", { className: "ico" }, svg(ICON.bag)), el("div", {}, el("div", { className: "t", textContent: "Top picks" }), el("div", { className: "s", textContent: "Getting them ready…" }))),
+    el("div", { className: "grid" }, ...Array.from({ length: n }, () => el("div", { className: "skel" }))));
+
+  // ---------- 3. My choice ----------
+  function bestCard(d) {
+    const p = d.product, m = d.mandate;
+    const total = d.total != null ? d.total : p.price.amount;
+    return el("div", { className: "card best" },
+      el("div", { className: "ribbon" }, el("span", { textContent: "✓" }), "My choice · buying this one"),
+      el("div", { className: "row" }, photo(p.image, p.title, 260),
+        el("div", { className: "info" },
+          el("div", { className: "nm", textContent: p.title }),
+          el("div", { className: "sh", textContent: p.merchant, onclick: () => open(p.url) }),
+          d.reason ? el("div", { className: "why", textContent: d.reason }) : null,
+          el("div", { className: "total" }, el("b", { textContent: gel(total) }),
+            d.delivery && d.delivery.cost_gel != null ? el("span", { textContent: money(p.price) + " + " + gel(d.delivery.cost_gel) + " delivery" }) : null),
+          d.delivery && d.delivery.arrives ? el("div", { className: "arr", textContent: "Arrives " + d.delivery.arrives }) : null,
+          m ? el("div", { className: "fit " + (m.fits ? "ok" : "no"), textContent: m.fits ? "✓ Fits your mandate · " + gel(total) + " of " + gel(m.left) + " left" : "✗ Doesn't fit the mandate: " + (m.problems || []).join("; ") }) : null)));
+  }
+  const bestSkeleton = () => el("div", { className: "card best" }, el("div", { className: "ribbon" }, el("span", { className: "spin" }), "Choosing the best one…"), el("div", { className: "row" }, el("div", { className: "ph" }), el("div", { className: "info" })));
+
+  // ---------- 4. The payment, checked against the mandate ----------
+  const PENDING = ["Mandate approved and active", "Shop is on the mandate", "Category is allowed", "Within the limit per payment", "Within the budget left", "Payments left", "Bank pays the shop"];
+
+  function payCard(d, animate) {
+    const p = d && d.product;
+    const checks = d ? d.checks : PENDING.map((label) => ({ label, detail: "", state: "pending" }));
+    const paid = d && d.status === "paid";
+    const pill = !d ? el("span", { className: "pill wait" }, el("span", { className: "spin" }), "Checking")
+      : paid ? el("span", { className: "pill ok", textContent: "✓ Paid" }) : el("span", { className: "pill no", textContent: "Not paid" });
+    const rows = checks.map((c) => el("li", { className: "ck " + (animate ? "pending" : c.state) },
+      el("span", { className: "dot", textContent: c.state === "failed" ? "×" : "✓" }),
+      el("div", {}, el("div", { className: "lb", textContent: c.label }), c.detail ? el("div", { className: "dt", textContent: c.detail }) : null)));
+    const result = !d ? null : paid
+      ? el("div", { className: "result ok" + (animate ? " hide" : "") }, el("span", { className: "tick", textContent: "✓" }),
+          el("div", {}, el("b", { textContent: (d.already_paid ? "Already paid " : "Paid ") + gel(d.amounts.total) + " to " + p.merchant }), el("div", { className: "sub", textContent: "The order went to the shop" + (d.arrives ? " · arrives " + d.arrives : "") })))
+      : el("div", { className: "result no" + (animate ? " hide" : "") }, el("div", {}, el("b", { textContent: "Not paid: " + ((d.checks.find((c) => c.state === "failed") || {}).label || "the bank refused") }), el("div", { className: "sub", textContent: d.reason || "" })));
+    const meta = !d ? null : el("div", { className: "meta" + (animate ? " hide" : "") },
+      el("div", { textContent: "Delivery to " + d.deliver_to.name + ", " + d.deliver_to.address + (d.deliver_to.from_profile ? " (your profile" + (d.sandbox ? ", demo" : "") + ")" : "") }),
+      paid ? el("div", { textContent: "Bank reference " + d.bank_reference + " · order " + d.order_id + " · budget left " + gel(d.mandate.budget_left) }) : null,
+      d.sandbox ? el("div", { textContent: "Demo bank · no real money" }) : null);
+    const card = el("div", { className: "card" },
+      el("div", { className: "hd" }, el("span", { className: "ico" }, svg(ICON.card)),
+        el("div", {}, el("div", { className: "t", textContent: paid ? "Order placed and paid" : d ? "Order and payment" : "Starting your order and payment" }),
+          el("div", { className: "s", textContent: d ? "Paid from your account straight to the shop" : "Checking price, delivery and your mandate…" })), pill),
+      el("div", { className: "item" }, photo(p && p.image, p && p.title, 120),
+        el("div", { className: "info" }, el("div", { className: "nm", textContent: p ? (p.quantity > 1 ? p.quantity + " × " : "") + p.title : "Your choice" }), el("div", { className: "sh", textContent: p ? p.merchant : "…" , onclick: () => p && open(p.url) })),
+        d ? el("div", { className: "amt" }, gel(d.amounts.total), el("small", { textContent: gel(d.amounts.items) + " + " + gel(d.amounts.delivery) + " delivery" })) : null),
+      el("div", { className: "sec" }, "Checked by your bank against mandate ", el("b", { textContent: d ? (d.mandate.bank_mandate_id || d.mandate.id) : "…" })),
+      el("ul", { className: "checks" }, ...rows),
+      result, meta);
+    return { card, rows, result, meta, checks };
+  }
+
+  // The bank checked everything before answering; the card shows those checks one after another.
+  function showPayment(d) {
+    const animate = !reduced && d.checks && d.checks.length;
+    const v = payCard(d, animate);
+    show(v.card);
+    if (!animate) return;
+    v.checks.forEach((c, i) => setTimeout(() => { v.rows[i].className = "ck " + c.state; size(); }, 260 * (i + 1)));
+    setTimeout(() => { v.result && v.result.classList.remove("hide"); v.meta && v.meta.classList.remove("hide"); size(); }, 260 * (v.checks.length + 1));
+  }
+
+  // ---------- routing ----------
+  function render(result) {
+    const d = parse(result);
+    if (!d) return show(el("div", { className: "card" }, el("div", { className: "empty", textContent: "Nothing to show." })));
+    if (d.error) return show(el("div", { className: "card" }, el("div", { className: "empty", textContent: d.message || "Something went wrong." })));
+    if (d.mandate && d.mandate_id) {
+      shown = "mandate"; M.d = d;
+      if (wasAnnounced(d.mandate_id)) M.announced = true;
+      show(mandateCard());
+      if (WAITING.includes(d.status) || d.origin === "create") follow();
+      return;
+    }
+    if (d.purchase) { shown = "pay"; return showPayment(d); }
+    if (d.best) { shown = "best"; return show(bestCard(d)); }
+    if (Array.isArray(d.results)) {
+      shown = "picks";
+      if (!d.results.length) return show(el("div", { className: "card" }, el("div", { className: "empty", textContent: "No matching products." })));
+      return show(picksCard(d));
+    }
+    show(el("div", { className: "card" }, el("div", { className: "empty", textContent: "Nothing to show." })));
+  }
+
+  // While the tool runs: a placeholder of the same card, never a blank or a spinner over an earlier card.
+  app.ontoolinput = (params) => {
+    if (shown) return;
+    const a = (params && params.arguments) || {};
+    if (a.user_request) show(el("div", { className: "card" }, el("div", { className: "empty" }, el("span", { className: "spin" }), "Preparing the request for your bank…")));
+    else if (Array.isArray(a.ids)) show(picksSkeleton(Math.min(5, Math.max(3, a.ids.length))));
+    else if (a.product_id && a.reason !== undefined) show(bestSkeleton());
+    else if (a.product_id && a.mandate_id) show(payCard(null).card);
+  };
+  app.ontoolresult = render;
+  const applyTheme = (ctx) => {
+    if (!ctx) return;
+    if (ctx.theme) applyDocumentTheme(ctx.theme);
+    if (ctx.styles && ctx.styles.variables) applyHostStyleVariables(ctx.styles.variables);
+    if (ctx.styles && ctx.styles.css && ctx.styles.css.fonts) applyHostFonts(ctx.styles.css.fonts);
+  };
+  app.onhostcontextchanged = applyTheme;
+  window.addEventListener("resize", size);
+  await app.connect();
+  applyTheme(app.getHostContext());
+</script>
+</body></html>

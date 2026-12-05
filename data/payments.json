@@ -14,9 +14,9 @@
     "approval_minutes": 30
   },
   "test_buyers": [
-    { "name": "Test buyer Nino", "account": "1000000000000001", "balance_gel": 2500, "birth_year": 1991, "note": "enough money for any order" },
-    { "name": "Test buyer Giorgi", "account": "1000000000000002", "balance_gel": 30, "birth_year": 1994, "note": "low balance: try a payment that fails" },
-    { "name": "Test buyer Luka", "account": "1000000000000003", "balance_gel": 400, "birth_year": 2010, "note": "under 18: the bank won't verify age for wine" }
+    { "name": "Test buyer Nino", "account": "1000000000000001", "balance_gel": 2500, "birth_year": 1991, "note": "enough money for any order", "phone": "555 000 001", "address": "1 Demo Street, Vake, Tbilisi" },
+    { "name": "Test buyer Giorgi", "account": "1000000000000002", "balance_gel": 30, "birth_year": 1994, "note": "low balance: try a payment that fails", "phone": "555 000 002", "address": "2 Demo Street, Saburtalo, Tbilisi" },
+    { "name": "Test buyer Luka", "account": "1000000000000003", "balance_gel": 400, "birth_year": 2010, "note": "under 18: the bank won't verify age for wine", "phone": "555 000 003", "address": "3 Demo Street, Didube, Tbilisi" }
   ],
   "merchants": {}
 }

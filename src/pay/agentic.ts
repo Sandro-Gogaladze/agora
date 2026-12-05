@@ -20,6 +20,7 @@ import { audit, auditFor, maskPhone } from "./audit.ts";
 import { callbackKey, mandatesConfig, merchantAccount, paymentsConfig, publicBase } from "./config.ts";
 import { CATEGORY_WORDS, createMandate as bankCreate, getMandate as bankGet, getMandatePayment, MandateError, payUnderMandate, refundMandatePayment, remaining, setMandateState, type CreateMandateRequest, type MandatePaymentRequest } from "./mandates.ts";
 import { readToken } from "./orders.ts";
+import { bankLogo } from "./logos.ts";
 import { deadlineIn, tbilisiTime } from "../lib/when.ts";
 import { ageRestricted, isVerified, MANDATE_CATEGORIES, mandateCategory, payeesFor, registryEntry } from "./registry.ts";
 import { load, update, type AgoraMandate, type Mandate, type MandatePayment, type Order, type PlannedItem } from "./store.ts";
@@ -102,6 +103,7 @@ export interface CreateMandateArgs {
   valid_until?: string;
   planned_items?: { id: string; quantity?: number; reason?: string }[];
   merchant_ids?: string[];
+  delivery_area?: string;
 }
 
 const newAgoraId = (s = load()) => { for (;;) { const id = "AGM-" + randomBytes(3).toString("hex").toUpperCase(); if (!s.agora_mandates[id]) return id; } };
@@ -176,6 +178,7 @@ export function createAgentMandate(products: Product[], merchants: Merchant[], a
     ...(kind === "task" ? { max_total_gel: round(limit) } : { period: { unit: a.period!.unit === "month" ? "month" : "week", max_gel: round(limit) } }),
     max_per_payment_gel: round(perPayment), max_payments: maxPayments,
     valid_until: validUntil.toISOString(), ...(deadline ? { deadline } : {}),
+    ...(a.delivery_area ? { delivery_area: String(a.delivery_area).slice(0, 120) } : {}),
     planned_items: planned, payees,
     status: "awaiting_bank", created_at: nowIso(), updated_at: nowIso(),
   };
@@ -251,6 +254,8 @@ export interface PayArgs {
   age_confirmed?: boolean;
   deliver_at?: string;
   note?: string;
+  /** buy: the bank verifies the account holder's age itself (AGE_NOT_VERIFIED), so no separate confirmation. */
+  age_by_bank?: boolean;
 }
 
 const NEXT: Record<string, string> = {
@@ -279,7 +284,7 @@ export async function payUnderAgentMandate(products: Product[], merchants: Merch
   const payer = { name: String(a.payer?.name ?? "").trim().slice(0, 80), phone: String(a.payer?.phone ?? "").trim().slice(0, 40), address: String(a.payer?.address ?? "").trim().slice(0, 200) };
   const missing = (["name", "phone", "address"] as const).filter(k => !payer[k]);
   if (missing.length) throw new ToolError("NEED_DETAILS", `The shop needs the buyer's ${missing.join(", ")} to deliver. Ask the buyer (never make them up).`);
-  if (m.age_restricted && a.age_confirmed !== true) throw new ToolError("AGE_CONFIRMATION_REQUIRED", `${m.name} has an age limit: pass age_confirmed true only if the buyer said they're ${m.age_restricted.min_age} or older.`);
+  if (m.age_restricted && a.age_confirmed !== true && !a.age_by_bank) throw new ToolError("AGE_CONFIRMATION_REQUIRED", `${m.name} has an age limit: pass age_confirmed true only if the buyer said they're ${m.age_restricted.min_age} or older.`);
 
   // One payment per signed cart: the same cart paid before returns that order.
   // One payment per signed cart under one mandate: a retry returns that payment. The same cart under
@@ -376,6 +381,41 @@ function payResult(o: Order, am: AgoraMandate, x: { already?: boolean; bank?: Ma
 export function payText(r: any): string {
   if (r.status === "paid") return `${r.already_paid ? "Already paid" : "Paid"} ${gel(r.amount)} to ${r.merchant} (order ${r.order_id}, bank reference ${r.bank_reference})${r.arrives ? `, arrives ${r.arrives}` : ""}. ${r.delivered_to_shop ? "The order went to the shop. " : ""}${r.budget_left != null ? `Mandate budget left: ${gel(r.budget_left)}, ${r.payments_left} payment${r.payments_left === 1 ? "" : "s"} left. ` : ""}${r.sandbox ? "(Demo bank: no real money.) " : ""}${r.next}`;
   return `Not paid: ${r.merchant} ${gel(r.amount)}. The bank refused: ${r.code} (${r.reason}).${r.budget_left != null ? ` Budget left: ${gel(r.budget_left)}.` : ""}${r.alternatives?.length ? ` Alternatives in the mandate: ${r.alternatives.map((x: any) => `${x.name} (${x.merchant_id})`).join(", ")}.` : ""} ${r.next}`;
+}
+
+// ---------- What the bank checked, for the payment card ----------
+
+const CHECK_CODES: Record<string, string[]> = {
+  active: ["MANDATE_NOT_ACTIVE", "MANDATE_PAUSED", "MANDATE_REVOKED", "MANDATE_EXPIRED", "MANDATE_COMPLETED", "INITIATOR_MISMATCH"],
+  shop: ["PAYEE_NOT_ALLOWED"], category: ["CATEGORY_NOT_ALLOWED"], age: ["AGE_NOT_VERIFIED"],
+  per_payment: ["AMOUNT_MISMATCH", "PER_PAYMENT_LIMIT"], budget: ["TOTAL_LIMIT"], count: ["MAX_PAYMENTS"],
+};
+
+/**
+ * The mandate's rules the bank checked a payment against, in the order the bank checks them (mandates.ts
+ * check()): each passed, failed (with the bank's reason) or not reached. Built from the bank's decision
+ * and the mandate as it stood before the payment, so the card shows what was really checked.
+ */
+export function mandateChecks(am: AgoraMandate, before: { budget_left: number; payments_left: number }, pay: { merchant_id: string; merchant: string; amount: number; categories: string[]; age_restricted: boolean },
+  outcome: { paid: boolean; code?: string; reason?: string; bank_reference?: string; from?: string }) {
+  const limit = am.kind === "task" ? am.max_total_gel ?? 0 : am.period!.max_gel;
+  const payee = am.payees.find(p => p.merchant_id === pay.merchant_id);
+  const used = am.max_payments - Math.max(0, before.payments_left);
+  const rows = [
+    { key: "active", label: "Mandate approved and active", detail: `${am.bank_mandate_id ? `${bankLabel(am.bank_id)} ${am.bank_mandate_id} · ` : ""}until ${tbilisiTime(am.valid_until)}` },
+    { key: "shop", label: "Shop is on the mandate", detail: payee ? `${payee.name} · paid to its own account ••${payee.iban.replace(/\s/g, "").slice(-4)}` : pay.merchant },
+    { key: "category", label: "Category is allowed", detail: `${listWords(pay.categories.map(catWord)).replace(/^./, c => c.toUpperCase())} · the mandate allows ${listWords(am.categories.map(catWord))}` },
+    ...(pay.age_restricted ? [{ key: "age", label: "Account holder is 18 or older", detail: "verified by the bank" }] : []),
+    { key: "per_payment", label: "Within the limit per payment", detail: `${gel(pay.amount)} of at most ${gel(am.max_per_payment_gel)}` },
+    { key: "budget", label: "Within the budget left", detail: `${gel(pay.amount)} of ${gel(Math.max(0, before.budget_left))} left${before.budget_left < limit ? ` (${gel(limit)} in all)` : ""}` },
+    { key: "count", label: "Payments left", detail: `payment ${used + 1} of ${am.max_payments}` },
+    { key: "bank", label: outcome.paid ? "Bank paid the shop" : "Bank pays the shop", detail: outcome.paid ? `${outcome.from ? `from ${outcome.from} · ` : ""}ref ${outcome.bank_reference ?? ""}` : "" },
+  ];
+  // A code no rule names (no money on the account, a bank decline) is the bank's own last step.
+  const hit = rows.findIndex(r => (CHECK_CODES[r.key] ?? []).includes(outcome.code ?? ""));
+  const failAt = outcome.paid ? -1 : hit === -1 ? rows.length - 1 : hit;
+  return rows.map((r, i) => ({ ...r, state: outcome.paid || i < failAt ? "ok" : i === failAt ? "failed" : "not_reached",
+    ...(i === failAt ? { detail: outcome.reason ?? r.detail, code: outcome.code } : {}) }));
 }
 
 // ---------- get_mandate, revoke, refund ----------
@@ -523,6 +563,10 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
     ...(waiting ? { approve_url: `${publicBase()}/mandate/${am.id}` } : {}),
     ...(am.bank_id ? { bank_app_url: `${publicBase()}/sandbox-bank/app?bank=${am.bank_id}${bank?.debtor ? `&account=${bank.debtor.iban}` : ""}` } : {}),
     user_request: am.user_request, kind: am.kind, rules: mandateRules(am), categories: am.categories,
+    // The consent's fields, for the card (the same ones the bank shows): who initiates, limits, time, payees.
+    category_words: am.categories.map(catWord), max_per_payment_gel: am.max_per_payment_gel, ...(am.period ? { period: am.period } : {}),
+    initiator: mandatesConfig().initiator.name, created_text: tbilisiTime(am.created_at), ...(am.delivery_area ? { delivery_area: am.delivery_area } : {}),
+    ...(waiting ? { banks: mandateBanks().map(b => ({ id: b.id, name: bankLabel(b.id), logo: bankLogo(b.id, 22) })) } : {}),
     budget: { limit, spent: Math.max(0, spent), left: Math.max(0, left.budget_left) },
     payments: { used: am.max_payments - Math.max(0, left.payments_left), max: am.max_payments },
     valid_until: am.valid_until, valid_until_text: tbilisiTime(am.valid_until), ...(am.deadline ? { deadline_text: tbilisiTime(am.deadline) } : {}),

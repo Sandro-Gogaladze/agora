@@ -68,7 +68,7 @@ async function approve(v: any, bankId: string, iban: string) {
   const faceidPage = await get(faceid);
   r = await form(consent, { action: "approve", account: iban });
   const done = await (await get(r.headers.get("location") ?? "")).text();
-  return { bankMandate, ok: chooser.status === 200 && review.includes("Allow Agora to pay for you?") && faceid.includes("step=faceid") && faceidPage.status === 200 && done.includes("Approved at"), review };
+  return { bankMandate, ok: chooser.status === 200 && review.includes("Approve a payment mandate") && review.includes("MaximumIndividualAmount") && faceid.includes("step=faceid") && faceidPage.status === 200 && done.includes("Approved at"), review };
 }
 
 async function checkout(id: string, area: string, deliver_at: string) {
@@ -270,6 +270,42 @@ try {
   const goodBody = JSON.stringify({ event: "ping", mandate_id: a1.bankMandate });
   const genuine = await fetch(`${BASE}/agora/callbacks/bank`, { method: "POST", headers: { "content-type": "application/json", "x-bank-signature": signCallback(goodBody) }, body: goodBody });
   check("a correctly signed callback is accepted", genuine.status === 200);
+
+  scene("Scene 7 · the chat: mandate first, the bank, Face ID, picks within it, my choice, buy");
+  const ask = "A bottle of dry Saperavi for dinner tomorrow, delivered to Vake by 19:00, up to 80 lari";
+  const G = await call("create_mandate", { user_request: ask, categories: ["wine"], max_total_gel: 80, delivery_area: "Vake, Tbilisi" });
+  check("mandate first, nothing planned: the card gets the consent's fields and the banks", !G.isError && G.data.planned_total === 0 && G.data.max_per_payment_gel === 80 && G.data.banks?.length === 2 && G.data.payees.length > 0, G.text);
+  const direct = await get(G.data.approve_url + "?bank=tbc-demo");
+  const consentG = direct.headers.get("location") ?? "";
+  check("the card's bank button goes straight to the bank's consent", direct.status >= 300 && direct.status < 400 && /\/sandbox-bank\/mandates\/TBC-AG-\d{4}$/.test(consentG), consentG);
+  const reviewG = await (await get(consentG + "?step=review")).text();
+  check("the consent shows the cVRP fields", ["ValidToDateTime", "MaximumIndividualAmount", "PeriodicLimits", "CreditorAccount", "DebtorAccount", "PSUAuthenticationMethods"].every(k => reviewG.includes(k)));
+  const approvedG = await form(consentG, { action: "approve", account: nino.iban });
+  const doneG = await (await get(approvedG.headers.get("location") ?? "")).text();
+  check("after Face ID the done page closes its own tab", doneG.includes("Approved at") && doneG.includes("window.close()"));
+  const found = await call("search_catalog", { query: "saperavi", mandate_id: G.data.mandate_id, limit: 5 });
+  const shopsG = new Set(G.data.payees.map((p: any) => p.merchant_id));
+  check("search within the mandate: only its shops, within the total", found.data.results?.length > 0 && found.data.results.every((x: any) => shopsG.has(x.merchant_id) && x.price.amount <= 80));
+  const pickG = found.data.results[0];
+  const best = await call("show_best_pick", { product_id: pickG.id, reason: "dry, for dinner", mandate_id: G.data.mandate_id });
+  check("my choice fits the mandate, with delivery", best.data.best && best.data.mandate?.fits === true && best.data.total > pickG.price.amount, best.text);
+  const beforeG = balance(nino.iban);
+  const bought = await call("buy", { mandate_id: G.data.mandate_id, product_id: pickG.id, verify: false });
+  check("buy: paid in one step, every mandate check passed (age included)", bought.data.status === "paid" && bought.data.checks?.every((c: any) => c.state === "ok") && bought.data.checks.some((c: any) => c.key === "age"), bought.text);
+  check("item + delivery left the account, and the order went to the shop", Math.abs(beforeG - balance(nino.iban) - (bought.data.amounts?.total ?? -1)) < 0.01 && !!load().orders[bought.data.order_id]?.delivered_to_shop_at);
+  const twice = await call("buy", { mandate_id: G.data.mandate_id, product_id: pickG.id, verify: false });
+  check("buying the same pick again pays nothing twice", twice.data.already_paid === true && Math.abs(beforeG - balance(nino.iban) - bought.data.amounts.total) < 0.01, twice.text);
+  const other = found.data.results.find((x: any) => x.id !== pickG.id);
+  const more = await call("buy", { mandate_id: G.data.mandate_id, product_id: other.id, verify: false });
+  const at = (more.data.checks ?? []).findIndex((c: any) => c.state === "failed");
+  check("a second purchase under a one-payment mandate is refused; the card shows the failed check", more.data.status === "refused" && at >= 0 && more.data.checks.slice(0, at).every((c: any) => c.state === "ok") && more.data.checks.slice(at + 1).every((c: any) => c.state === "not_reached"), more.text);
+
+  const H = await call("create_mandate", { user_request: "Saperavi for tomorrow evening, up to 80 lari", categories: ["wine"], max_total_gel: 80 });
+  const directH = await get(H.data.approve_url + "?bank=bog-demo");
+  await form(directH.headers.get("location") ?? "", { action: "approve", account: giorgi.iban });
+  const poor = await call("buy", { mandate_id: H.data.mandate_id, product_id: pickG.id, verify: false });
+  const last = poor.data.checks?.at(-1);
+  check(`not enough money (${giorgi.name}): every mandate rule passed, the bank's last step failed`, poor.data.status === "refused" && poor.data.code === "INSUFFICIENT_FUNDS" && last?.state === "failed" && poor.data.checks.slice(0, -1).every((c: any) => c.state === "ok"), poor.text);
 
   const chain = verifyChain();
   check(`audit log hash chain intact (${chain.entries} entries)`, chain.ok, JSON.stringify(chain));
