@@ -28,7 +28,7 @@ The split: **judgment once per shop, code for the volume.** The onboarding assis
 | `src/mcp/` | Shared MCP protocol handling: JSON-RPC (`rpc.ts`), stdio transport (`stdio.ts`) | Both |
 | `src/lib/` | Polite fetcher (`http.ts`), HTML helpers (`extract.ts`), project paths (`paths.ts`) | Both |
 
-The Dockerfile copies only `src/shop`, `src/mcp`, `src/catalog`, `src/lib`, `src/importer` (its page reader re-checks a product's live page at checkout) and the data the shop server reads, recipes included.
+The Dockerfile copies only `src/shop`, `src/mcp`, `src/catalog`, `src/lib`, `src/importer` (its page reader re-checks a product's live page at checkout), `src/pay` and the data the shop server reads, recipes and the merchant registry (`data/merchant-registry.json`, who can be paid under a mandate) included.
 
 ## 1. Admin MCP: `src/admin/server.ts`
 
