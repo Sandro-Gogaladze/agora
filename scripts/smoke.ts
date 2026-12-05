@@ -34,7 +34,7 @@ console.log("tools:", tools.join(", "));
 // Agent payments ("flow": "mandate"): buying is create_mandate, then buy; the order card stays callable but unlisted.
 const AGENT = mandateFlow();
 check(["search_catalog", "show_products", "check_availability", "get_product", "get_merchant", AGENT ? "buy" : "create_checkout"].every(t => tools.includes(t)), "all six tools listed");
-if (AGENT) check(!tools.includes("create_checkout") && !tools.includes("pay") && !tools.includes("show_best_pick") && tools.includes("create_mandate") && tools.includes("buy"), "agent payments: mandate and buy listed; the order card, pay and the separate my-choice card unlisted");
+if (AGENT) check(!tools.includes("create_checkout") && !tools.includes("pay") && tools.includes("create_mandate") && tools.includes("show_best_pick"), "agent payments: mandate, best pick and buy listed; the order card and pay unlisted");
 
 console.log("\nsearch");
 const wine = await tool("search_catalog", { query: "saperavi qvevri", max_price: 50, limit: 5 });
@@ -60,8 +60,8 @@ check(picks.count === 3 && picks.results[0].reason === "Best value", "picks carr
 check(!!picks.merchants?.["8000vintages"]?.free_over_gel, "picks say where free delivery starts");
 // The model reads a short list and a clear stop, not the cards' data, so it doesn't answer again under the cards.
 const said = await modelText("show_products", { ids, reasons: ["Best value", "Older vintage", "Lightest"] });
-check(!said.trim().startsWith("{") && (AGENT ? /buy it/.test(said) && !/show_best_pick/.test(said) : /end your turn now/i.test(said)) && said.split("\n").length <= ids.length + 3,
-  AGENT ? "show_products tells the model to go on and buy its choice (under a mandate)" : "show_products tells the model the cards are below its text and to stop");
+check(!said.trim().startsWith("{") && (AGENT ? /show_best_pick/.test(said) && /buy/.test(said) : /end your turn now/i.test(said)) && said.split("\n").length <= ids.length + 3,
+  AGENT ? "show_products tells the model to go on with its choice and buy (under a mandate)" : "show_products tells the model the cards are below its text and to stop");
 
 console.log("\ncheckout");
 const verify = LIVE;

@@ -17,7 +17,7 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 import type { Merchant, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
 import { audit, auditFor, maskPhone } from "./audit.ts";
-import { callbackKey, mandateFlow, mandatesConfig, merchantAccount, paymentsConfig, publicBase } from "./config.ts";
+import { callbackKey, mandatesConfig, merchantAccount, paymentsConfig, publicBase } from "./config.ts";
 import { CATEGORY_WORDS, createMandate as bankCreate, getMandate as bankGet, getMandatePayment, MandateError, payUnderMandate, refundMandatePayment, remaining, setMandateState, type CreateMandateRequest, type MandatePaymentRequest } from "./mandates.ts";
 import { readToken } from "./orders.ts";
 import { bankLogo } from "./logos.ts";
@@ -593,7 +593,6 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
     ...(origin === "get" ? { audit: auditFor({ mandate_id: am.id }, 10).map(e => ({ at: e.at, actor: e.actor, text: e.text })), ap2: { intent_mandate: ap2IntentMandate(am), cart_mandates: orders.filter(o => o.status === "paid").map(ap2CartMandate) } } : {}),
     next: waiting
       ? "The buyer sees a card with the rules and 'Approve at your bank' below your text. In one line, ask them to approve it at their bank" + (paymentsConfig().mode === "sandbox" ? " (a demo bank: Face ID is simulated, no real money)" : "") + ". Then stop. Don't call pay until the mandate is active: the card posts 'Approved at my bank, go ahead' when it is, or the buyer tells you."
-      : am.status === "active" && mandateFlow() && !orders.some(o => o.status === "paid") ? "Active: the buyer approved, at their bank with Face ID, that you choose and pay within these limits (they may have changed the limit or end time there: use them, without comment). Now, without asking them anything: search_catalog with the mandate_id, show_products with your picks, one or two sentences on your choice, then buy it (mandate_id, product_id, reason)."
       : am.status === "active" ? "Active: pay each shop now, one at a time, with no more approvals: create_checkout with that shop's items (delivery city, recipient, time, card text), then pay with its pay.token, the buyer's name, phone and delivery address, and age_confirmed for alcohol. If a payment is refused, follow its `next`."
       : am.status === "paused" ? "Paused by the buyer in their bank app: don't pay until they resume it."
       : endedUnapproved ? `Its time ran out (${tbilisiTime(am.valid_until)}, Tbilisi time) before the buyer approved it, so nothing was paid. Tell them; if they still want it, ask whether a later time works and call create_mandate again.`

@@ -271,11 +271,10 @@ export const TOOLS = {
   },
 
   buy: {
-    description: "Buy your choice: ONE product under the buyer's approved mandate, in one step, with no further questions (approving the mandate at their bank was their confirmation). The card shows your choice with its reason, then the payment. It prices delivery to the buyer's area (from the mandate, or deliver_to), checks price and stock on the shop's own site, and pays the shop under the mandate. The buyer's bank checks the payment against the mandate (shop, category, limits, payments left, time, age for alcohol) and pays the shop straight from the buyer's account; the paid order goes to the shop. The card shows each check turning green, then 'Paid'. Delivery goes to the address the buyer gave, else to the demo profile of the account that approved. Returns paid or refused (the failed check and `next`: follow it). The same product is never paid twice under one mandate.",
+    description: "Buy ONE product under the buyer's approved mandate, in one step, with no further questions: it prices delivery to the buyer's area (from the mandate, or deliver_to), checks price and stock on the shop's own site, and pays the shop under the mandate. The buyer's bank checks the payment against the mandate (shop, category, limits, payments left, time, age for alcohol) and pays the shop straight from the buyer's account; the paid order goes to the shop. The card shows each check turning green, then 'Paid'. Delivery goes to the address the buyer gave, else to the demo profile of the account that approved. Returns paid or refused (the failed check and `next`: follow it). The same product is never paid twice under one mandate.",
     inputSchema: { type: "object", required: ["mandate_id", "product_id"], properties: {
       mandate_id: { type: "string", description: "from create_mandate (AGM-…), once the buyer approved it" },
-      product_id: { type: "string", description: "the product to buy (your choice from your show_products picks)" },
-      reason: { type: "string", description: "why this one, in one or two short sentences, in the buyer's language and plain words (shown on the card)" },
+      product_id: { type: "string", description: "the product to buy (your best pick)" },
       quantity: { type: "number", description: "default 1" },
       deliver_to: { type: "object", description: "only what the buyer said: name, phone, address, area (city or Tbilisi district). Never invent; left out = the account's profile", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string" }, area: { type: "string" } } },
       deliver_at: { type: "string", description: "when the buyer wants it, in their words; default: the mandate's deadline" },

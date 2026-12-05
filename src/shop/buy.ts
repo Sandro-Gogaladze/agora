@@ -85,7 +85,6 @@ export function bestPickText(r: any): string {
 export interface BuyArgs {
   mandate_id: string;
   product_id: string;
-  reason?: string;
   quantity?: number;
   deliver_to?: { name?: string; phone?: string; address?: string; area?: string };
   deliver_at?: string;
@@ -105,14 +104,13 @@ const doneNext = "Paid, and the order went to the shop. The buyer sees the payme
 function purchase(am: AgoraMandate, p: Product, m: Merchant | undefined, o: Order, x: {
   quantity: number; items: number; delivery: number; total: number; categories: string[]; ageRestricted: boolean;
   before: { budget_left: number; payments_left: number }; after: { budget_left: number; payments_left: number };
-  to: { name: string; address: string; from_profile: boolean }; area: string; at?: string; checkedLive?: string; was?: number; already?: boolean; next?: string; reason?: string;
+  to: { name: string; address: string; from_profile: boolean }; area: string; at?: string; checkedLive?: string; was?: number; already?: boolean; next?: string;
 }) {
   const paid = o.status === "paid";
   return {
     purchase: true, status: paid ? "paid" : "refused", sandbox: paymentsConfig().mode === "sandbox",
     ...(x.already ? { already_paid: true } : {}),
     product: { ...productCard(p, m), quantity: x.quantity, ...(x.was != null ? { was: x.was } : {}) },
-    ...(x.reason ? { why: x.reason } : {}),   // the assistant's reason for this choice (reason is the bank's, when refused)
     amounts: { items: x.items, delivery: x.delivery, total: x.total, currency: "GEL" },
     deliver_to: { name: x.to.name, address: x.to.address, area: x.area, from_profile: x.to.from_profile, ...(x.at ? { at: x.at } : {}) },
     ...(o.arrives ? { arrives: o.arrives } : {}),
@@ -134,7 +132,6 @@ export async function buyUnderMandate(products: Product[], merchants: Merchant[]
   const quantity = Math.min(99, Math.max(1, Math.floor(Number(a.quantity) || 1)));
   const category = mandateCategory(p, p.merchant_id);
   const age = ageRestricted(category, m);
-  const reason = a.reason ? String(a.reason).slice(0, 200) : undefined;
 
   // Who it goes to: the buyer's own words, else the demo profile of the account that approved.
   const profile = buyerProfile(bank?.debtor?.iban);
@@ -152,7 +149,7 @@ export async function buyUnderMandate(products: Product[], merchants: Merchant[]
     const now = leftOf(am, bank);
     return purchase(am, p, m, earlier, { quantity: earlier.items.find(i => i.id === p.id)?.quantity ?? 1, items: earlier.subtotal, delivery: earlier.delivery_gel, total: earlier.total,
       categories: [category], ageRestricted: age, before: { budget_left: now.budget_left + earlier.total, payments_left: now.payments_left + 1 }, after: now,
-      to: { name: earlier.payer.name, address: earlier.payer.address, from_profile: false }, area: earlier.way ?? area, at: earlier.deliver_at, checkedLive: earlier.verified_live_at, already: true, reason });
+      to: { name: earlier.payer.name, address: earlier.payer.address, from_profile: false }, area: earlier.way ?? area, at: earlier.deliver_at, checkedLive: earlier.verified_live_at, already: true });
   }
 
   const co = await buildCheckout(products, merchants, { items: [{ id: p.id, quantity }], delivery_area: area, deliver_at: at, recipient: { name: to.name, phone: to.phone, address: to.address }, card_message: a.note, verify: a.verify !== false });
@@ -166,7 +163,7 @@ export async function buyUnderMandate(products: Product[], merchants: Merchant[]
     quantity, items: c.subtotal.amount, delivery: c.delivery.cost_gel ?? 0, total: c.pay.amount, categories: [...new Set<string>(c.items.map((i: any) => i.category))], ageRestricted: age,
     before, after: { budget_left: r.budget_left ?? before.budget_left, payments_left: r.payments_left ?? before.payments_left },
     to, area: c.delivery.area, at, checkedLive: c.pay.verified_live_at, ...(item?.live?.status === "price_changed" ? { was: item.live.was } : {}),
-    next: r.status === "paid" ? undefined : NEXT_BUY[r.code] ?? r.next, reason,
+    next: r.status === "paid" ? undefined : NEXT_BUY[r.code] ?? r.next,
   });
 }
 
