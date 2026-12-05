@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="t d">
+  <title id="t">Agora's architecture</title>
+  <desc id="d">Four separate parts. The agent: the buyer's own assistant (Claude, ChatGPT or Gemini), an LLM with tool calling. The shop: Agora's public shop MCP, fed by a catalog that the private admin MCP and the importer build from each shop's own website. The control: Agora's checks, which run apart from the agent: the draft mandate against the buyer's own words, the chat caps, verified payees, a signed and live-checked cart, one payment per cart, verified bank callbacks and a hash-chained audit log. The payment: a sandbox bank with Bank of Georgia and TBC demo screens, where the buyer approves one mandate with Face ID; the bank enforces the hard limits, pays the shop's own account, refunds the payer and sends signed callbacks.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" />
+    </pattern>
+    <radialGradient id="glow" cx="640" cy="380" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2A93B" stop-opacity="0.11" />
+      <stop offset="1" stop-color="#F2A93B" stop-opacity="0" />
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#F2A93B" />
+    </marker>
+    <marker id="arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8E7CF0" />
+    </marker>
+    <style>
+      .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "Geist Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .eyebrow { font-size: 11px; letter-spacing: 1.6px; font-weight: 600; fill: #F2A93B; }
+      .eyebrow-v { font-size: 11px; letter-spacing: 1.6px; font-weight: 600; fill: #A99BF5; }
+      .title { font-size: 17px; font-weight: 500; fill: #ECE6DA; }
+      .body { font-size: 12.5px; fill: #A39E94; }
+      .quote { font-size: 14px; fill: #ECE6DA; }
+      .tool { font-size: 12.5px; fill: #D9D3C7; }
+      .group { font-size: 10.5px; letter-spacing: 1.2px; fill: #7D786F; }
+      .check { font-size: 12.5px; fill: #D9D3C7; }
+      .chip { font-size: 11px; fill: #A39E94; }
+      .label { font-size: 11.5px; fill: #F2A93B; }
+      .label-v { font-size: 11.5px; fill: #A99BF5; }
+      .box { fill: #161618; stroke: #2E2E32; stroke-width: 1.2; }
+      .flow { stroke: #F2A93B; stroke-width: 1.8; fill: none; }
+      .flow-v { stroke: #8E7CF0; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Card -->
+  <rect width="1200" height="820" rx="20" fill="#0B0B0C" />
+  <rect width="1200" height="820" rx="20" fill="url(#grid)" />
+  <rect width="1200" height="820" rx="20" fill="url(#glow)" />
+  <rect x="0.6" y="0.6" width="1198.8" height="818.8" rx="19.4" fill="none" stroke="#2B2B2E" stroke-width="1.2" />
+
+  <!-- Row 1: the buyer, the agent, the approval -->
+  <rect x="28" y="28" width="272" height="120" rx="14" class="box" />
+  <text x="48" y="56" class="sans eyebrow">BUYER</text>
+  <text x="48" y="86" class="sans quote">“Dinner tonight: flowers,</text>
+  <text x="48" y="106" class="sans quote">chocolates and wine by</text>
+  <text x="48" y="126" class="sans quote">19:00, max 200 ₾”</text>
+
+  <rect x="360" y="28" width="400" height="120" rx="14" class="box" stroke="#5C4520" />
+  <text x="380" y="56" class="sans eyebrow">1 · AGENT</text>
+  <text x="380" y="82" class="sans title">The buyer’s own assistant</text>
+  <text x="380" y="104" class="sans body">Claude · ChatGPT · Gemini: an LLM with tool calling.</text>
+  <text x="380" y="122" class="sans body">Plans its own steps, picks and explains its choice,</text>
+  <text x="380" y="140" class="sans body">shows the cards in the chat (MCP Apps).</text>
+
+  <rect x="860" y="28" width="312" height="120" rx="14" fill="#1A1630" stroke="#3B3270" stroke-width="1.2" />
+  <text x="880" y="56" class="sans eyebrow-v">HUMAN IN THE LOOP</text>
+  <text x="880" y="82" class="sans title">Approve once, at the bank</text>
+  <text x="880" y="104" class="sans body">The buyer checks the limits and confirms</text>
+  <text x="880" y="122" class="sans body">with Face ID. Pause, resume or revoke</text>
+  <text x="880" y="140" class="sans body">any time in the bank app.</text>
+
+  <!-- Agora: this repo -->
+  <rect x="20" y="186" width="804" height="612" rx="18" fill="none" stroke="#3A3A3E" stroke-width="1.2" stroke-dasharray="6 6" />
+  <text x="40" y="210" class="sans eyebrow" style="fill:#7D786F">AGORA</text>
+
+  <!-- 2 · Shop: the shop MCP -->
+  <rect x="40" y="226" width="350" height="316" rx="14" class="box" stroke="#5C4520" />
+  <g transform="translate(58 243) scale(0.1)" fill="#ECE6DA">
+    <rect x="50" y="0" width="40" height="30" rx="15" />
+    <rect x="20" y="40" width="100" height="30" rx="15" fill="#F2A93B" />
+    <rect x="0" y="80" width="50" height="30" rx="15" />
+    <rect x="90" y="80" width="50" height="30" rx="15" />
+  </g>
+  <text x="80" y="254" class="sans title">shop MCP · “Agora”</text>
+  <rect x="318" y="240" width="56" height="21" rx="10.5" fill="#F2A93B" fill-opacity="0.14" stroke="#F2A93B" stroke-opacity="0.45" />
+  <text x="346" y="254.5" text-anchor="middle" class="sans chip" style="fill:#F2A93B">public</text>
+  <text x="58" y="278" class="sans eyebrow">2 · SHOP</text>
+  <text x="140" y="278" class="mono body">src/shop · /mcp · /m/&lt;shop&gt;/mcp</text>
+  <line x1="40" y1="292" x2="390" y2="292" stroke="#2E2E32" />
+  <text x="58" y="316" class="sans group">DISCOVER</text>
+  <g class="mono tool">
+    <text x="58" y="340">search_catalog</text>
+    <text x="58" y="363">get_product</text>
+    <text x="58" y="386">get_merchant</text>
+    <text x="58" y="409">check_availability</text>
+    <text x="58" y="432">show_products</text>
+  </g>
+  <text x="218" y="316" class="sans group">PAY UNDER A MANDATE</text>
+  <g class="mono tool">
+    <text x="218" y="340">create_mandate</text>
+    <text x="218" y="363">wait_for_approval</text>
+    <text x="218" y="386">show_best_pick</text>
+    <text x="218" y="409">buy</text>
+    <text x="218" y="432">get_mandate</text>
+    <text x="218" y="455">revoke_mandate</text>
+    <text x="218" y="478">request_refund</text>
+  </g>
+  <line x1="40" y1="496" x2="390" y2="496" stroke="#2E2E32" />
+  <text x="58" y="516" class="sans body">Re-checks price and stock on the shop’s own</text>
+  <text x="58" y="533" class="sans body">page before every payment.</text>
+
+  <!-- 3 · Control -->
+  <rect x="430" y="226" width="374" height="316" rx="14" class="box" stroke="#5C4520" />
+  <text x="450" y="254" class="sans title">Agora’s checks</text>
+  <text x="450" y="278" class="sans eyebrow">3 · CONTROL</text>
+  <text x="550" y="278" class="mono body">src/pay · apart from the agent</text>
+  <line x1="430" y1="292" x2="804" y2="292" stroke="#2E2E32" />
+  <g class="sans check">
+    <text x="450" y="318"><tspan fill="#F2A93B">✓</tspan>  the draft mandate = the buyer’s own words</text>
+    <text x="450" y="344"><tspan fill="#F2A93B">✓</tspan>  chat caps: 500 ₾, 48 hours, 15 minutes at least</text>
+    <text x="450" y="370"><tspan fill="#F2A93B">✓</tspan>  payees = verified shops only (registry)</text>
+    <text x="450" y="396"><tspan fill="#F2A93B">✓</tspan>  a signed, live-checked cart per shop</text>
+    <text x="450" y="422"><tspan fill="#F2A93B">✓</tspan>  one payment per cart (idempotency key)</text>
+    <text x="450" y="448"><tspan fill="#F2A93B">✓</tspan>  bank callbacks verified (HMAC, 5 minutes)</text>
+    <text x="450" y="474"><tspan fill="#F2A93B">✓</tspan>  every step in a hash-chained audit log</text>
+  </g>
+  <line x1="430" y1="496" x2="804" y2="496" stroke="#2E2E32" />
+  <text x="450" y="516" class="sans body">Text planted on a product page can’t widen the</text>
+  <text x="450" y="533" class="sans body">mandate: it is fixed by the buyer and the bank.</text>
+
+  <!-- Catalog pipeline -->
+  <rect x="40" y="590" width="190" height="96" rx="14" class="box" />
+  <text x="58" y="617" class="sans title">admin MCP</text>
+  <rect x="158" y="603" width="56" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.06" stroke="#3A3A3E" />
+  <text x="186" y="617.5" text-anchor="middle" class="sans chip">private</text>
+  <text x="58" y="642" class="sans body">study the site, write and</text>
+  <text x="58" y="660" class="sans body">test a recipe, import</text>
+  <text x="58" y="678" class="mono" font-size="11" fill="#7D786F">src/admin</text>
+
+  <rect x="268" y="590" width="190" height="96" rx="14" class="box" />
+  <text x="286" y="617" class="sans title">importer</text>
+  <text x="286" y="642" class="sans body">product markup, a Shopify</text>
+  <text x="286" y="660" class="sans body">feed or page patterns</text>
+  <text x="286" y="678" class="mono" font-size="11" fill="#7D786F">src/importer</text>
+
+  <path d="M500 604 V664 A105 10 0 0 0 710 664 V604" class="box" />
+  <ellipse cx="605" cy="604" rx="105" ry="10" class="box" />
+  <text x="605" y="636" text-anchor="middle" class="sans title">catalog</text>
+  <text x="605" y="656" text-anchor="middle" class="sans body">17 shops · 16,303 products</text>
+  <text x="605" y="673" text-anchor="middle" class="mono" font-size="11" fill="#7D786F">data/catalog</text>
+
+  <text x="40" y="738" class="sans body">Each shop’s own website, read politely (robots.txt, one page a second, cached):</text>
+  <text x="40" y="758" class="sans body">wine, flowers, sweets and books. The shop changes nothing.</text>
+  <text x="40" y="782" class="mono" font-size="11" fill="#7D786F">8000vintages.ge · biblusi.ge · songflowers.ge · lilatflowers.ge · alcozon.ge · …</text>
+
+  <!-- 4 · Payment: the sandbox bank -->
+  <rect x="860" y="226" width="312" height="352" rx="14" fill="#161424" stroke="#3B3270" stroke-width="1.2" />
+  <text x="880" y="254" class="sans title">Bank (sandbox)</text>
+  <rect x="1046" y="240" width="110" height="21" rx="10.5" fill="#8E7CF0" fill-opacity="0.14" stroke="#8E7CF0" stroke-opacity="0.45" />
+  <text x="1101" y="254.5" text-anchor="middle" class="sans chip" style="fill:#A99BF5">BOG · TBC demo</text>
+  <text x="880" y="278" class="sans eyebrow-v">4 · PAYMENT</text>
+  <text x="980" y="278" class="mono body">src/pay/mandates.ts</text>
+  <line x1="860" y1="292" x2="1172" y2="292" stroke="#2E2E32" />
+  <g class="sans check">
+    <text x="880" y="318">cVRP-style mandate API</text>
+    <text x="880" y="341">consent screen + Face ID</text>
+    <text x="880" y="372" fill="#A99BF5">Hard checks on the money:</text>
+    <text x="880" y="395">shop and its IBAN · category</text>
+    <text x="880" y="418">per payment · total · count</text>
+    <text x="880" y="441">time window · balance · 18+</text>
+    <text x="880" y="472">pays the shop’s own account</text>
+    <text x="880" y="495">refunds to the account that paid</text>
+    <text x="880" y="518">signed callbacks, 3 tries</text>
+  </g>
+  <text x="880" y="552" class="sans body">Made-up accounts. No real bank is</text>
+  <text x="880" y="569" class="sans body">contacted; no money moves.</text>
+
+  <rect x="860" y="640" width="312" height="110" rx="14" fill="#ECE6DA" />
+  <text x="880" y="668" class="sans eyebrow" style="fill:#8A5B14">THE SHOP</text>
+  <text x="880" y="693" class="sans title" style="fill:#0B0B0C">Paid = ordered</text>
+  <text x="880" y="715" class="sans" font-size="12.5" fill="#3A3833">The order lands on its Agora page, paid,</text>
+  <text x="880" y="733" class="sans" font-size="12.5" fill="#3A3833">with a refund button. Agora never holds money.</text>
+
+  <!-- Flows -->
+  <path d="M300 88 H356" class="flow" marker-end="url(#arrow)" />
+  <path d="M375 152 V222" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+  <text x="387" y="166" class="mono label">MCP · tools/call</text>
+  <text x="387" y="180" class="mono label" style="fill:#7D786F">over HTTP, cards back</text>
+  <path d="M390 384 H428" class="flow" marker-end="url(#arrow)" />
+  <path d="M804 340 H858" class="flow" marker-end="url(#arrow)" />
+  <text x="831" y="312" text-anchor="middle" class="mono label">mandate</text>
+  <text x="831" y="326" text-anchor="middle" class="mono label">payments</text>
+  <path d="M858 420 H806" class="flow-v" marker-end="url(#arrow-v)" />
+  <text x="831" y="440" text-anchor="middle" class="mono label-v">signed</text>
+  <text x="831" y="454" text-anchor="middle" class="mono label-v">callbacks</text>
+  <path d="M1016 148 V224" class="flow-v" marker-end="url(#arrow-v)" />
+  <text x="1024" y="192" class="mono label-v">Face ID</text>
+  <path d="M1016 578 V638" class="flow-v" marker-end="url(#arrow-v)" />
+  <text x="1024" y="612" class="mono label-v">bank to bank</text>
+  <path d="M230 638 H266" class="flow" marker-end="url(#arrow)" />
+  <path d="M458 638 H496" class="flow" marker-end="url(#arrow)" />
+  <path d="M605 594 V570 Q605 560 595 560 H225 Q215 560 215 550 V544" class="flow" marker-end="url(#arrow)" />
+</svg>
