@@ -19,7 +19,7 @@
 
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomBytes, randomUUID } from "node:crypto";
-import { buyerAccounts, paymentsConfig, publicBase } from "./config.ts";
+import { buyerAccounts, holderAccounts, paymentsConfig, publicBase } from "./config.ts";
 import { isValidIban, normalIban } from "./iban.ts";
 import { emptyState, load, update, type Payment, type State } from "./store.ts";
 import { accountPage, approvalPage, homePage, notFoundPage, resultPage, type BankPageContext } from "./bank-pages.ts";
@@ -37,7 +37,10 @@ export class BankError extends Error {
 }
 
 function seed(s: State) {
-  for (const b of buyerAccounts()) if (!s.accounts[b.iban]) s.accounts[b.iban] = { holder: b.name, balance: b.balance, kind: "buyer" };
+  for (const b of buyerAccounts()) {
+    if (!s.accounts[b.iban]) s.accounts[b.iban] = { holder: b.holder, balance: b.balance, kind: "buyer" };
+    else s.accounts[b.iban].holder = b.holder;
+  }
 }
 
 // A payment nobody approved in time is rejected, as a real bank does.
@@ -139,9 +142,10 @@ export function authorize(paymentId: string, action: "approve" | "decline", debt
   });
 }
 
-function testAccounts() {
+/** The logged-in customer's accounts (the first test customer), with live balances; every customer's with all. */
+function testAccounts(all = false) {
   const s = load();
-  return buyerAccounts().map(b => ({ ...b, balance: s.accounts[b.iban]?.balance ?? b.balance }));
+  return (all ? buyerAccounts() : holderAccounts()).map(b => ({ ...b, balance: s.accounts[b.iban]?.balance ?? b.balance }));
 }
 
 /** Start over: original balances, and no payments, orders or mandates (Agora's included: they share the file). */
@@ -169,7 +173,7 @@ export async function handleBank(req: IncomingMessage, res: ServerResponse, url:
   try {
     if (path === "/sandbox-bank" && req.method === "GET") {
       const s = load();
-      html(res, 200, homePage(ctx(), testAccounts(), Object.entries(s.accounts).filter(([, a]) => a.kind === "merchant")));
+      html(res, 200, homePage(ctx(), testAccounts(true), Object.entries(s.accounts).filter(([, a]) => a.kind === "merchant")));
       return true;
     }
     if (path === "/sandbox-bank/reset" && req.method === "POST") {

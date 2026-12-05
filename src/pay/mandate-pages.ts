@@ -2,8 +2,9 @@
 //   Agora   /mandate/<id>                choose your bank (same pattern as the payment chooser);
 //           /mandate/<id>?bank=<id>      straight to that bank (the chat card's bank buttons)
 //   bank    /sandbox-bank/mandates/<id>  Face ID (logging in, simulated), then by itself …?step=review: the mandate as
-//                                        a payment form in the bank's web look: the account, the limit and the end time
-//                                        (both changeable), terms, Accept or Cancel; "Approved", then back to Agora
+//                                        a cVRP consent in the bank's web look, field by field (the account, the limit
+//                                        and the end date and time are drop-downs), terms, Authorise or Decline;
+//                                        "Mandate authorised", then back to Agora
 //   Agora   /mandate/<id>/done           approved (or not), then the tab closes itself: the chat card has
 //                                        already seen the approval and carried on.
 // From the chat to the done page the tab keeps ONE history entry (redirects, location.replace, fetch), so
@@ -17,7 +18,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { esc } from "./bank-pages.ts";
 import { bankLogo } from "./logos.ts";
 import { formatIban } from "./iban.ts";
-import { buyerAccounts, mandatesConfig, paymentsConfig, publicBase } from "./config.ts";
+import { buyerAccounts, holderAccounts, mandatesConfig, paymentsConfig, publicBase } from "./config.ts";
 import { load, type AgoraMandate, type Mandate, type State } from "./store.ts";
 import { authoriseMandate, CATEGORY_WORDS, HOLDER_MAX_GEL, holderMaxUntil, clearDeclines, createMandate, declineNext, getMandate, limitText, mandatesFor, MandateError, notificationsFor, remaining, setMandateState } from "./mandates.ts";
 import { beginMandateAtBank, findAgoraMandate, handleBankCallback, mandateRules, refreshAgora, tbilisiTime } from "./agentic.ts";
@@ -148,11 +149,12 @@ ${ok ? `<div class="check">✓</div><h1>Approved at ${esc(bankName(am.bank_id))}
 
 // ---------- The bank: consent, Face ID ----------
 
-const accountsNow = (s: State = load()) => buyerAccounts().map(b => ({ ...b, balance: s.accounts[b.iban]?.balance ?? b.balance }));
+/** The logged-in customer's accounts (the holder of iban, or the first test customer), with live balances. */
+const accountsNow = (s: State = load(), iban?: string) => holderAccounts(iban).map(b => ({ ...b, balance: s.accounts[b.iban]?.balance ?? b.balance }));
 
 // ---------- The consent screen (web, in the bank's own look) ----------
-// Face ID first (logging in), then one screen: the mandate as a payment form, where the account holder
-// picks the account and may change the limit and the end time, agrees to the terms and presses Accept.
+// Face ID first (logging in), then one screen: the mandate as a cVRP consent, where the account holder
+// picks one of their accounts and may change the limit and the end, agrees to the terms and authorises.
 // The bank shows "Approved" for a moment, then sends the buyer back (Agora's done page closes the tab).
 
 /** End times the account holder can pick: the one asked for, and a few sensible others within the bank's maximum. */
@@ -169,6 +171,44 @@ function untilOptions(m: Mandate): { iso: string; label: string }[] {
   return list.map(t => ({ iso: new Date(t).toISOString(), label: tbilisiTime(new Date(t).toISOString()) + " (Tbilisi)" + (t === Math.round(asked / 60_000) * 60_000 ? " · as asked" : "") }));
 }
 
+// One purchase: the end as a day and a time (Tbilisi), within the bank's window. Every half hour from
+// 30 minutes ahead, the end of each day, and the time asked for.
+const TB = 4 * 3_600_000;   // Tbilisi is UTC+4 all year
+const tbDay = (t: number) => new Date(t + TB).toISOString().slice(0, 10);
+const tbHm = (t: number) => new Date(t + TB).toISOString().slice(11, 16);
+/** "2026-12-06" + "19:00" in Tbilisi → ISO time (UTC). */
+export const tbilisiIso = (day: string, hm: string) => {
+  const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day), t = /^(\d{1,2}):(\d{2})$/.exec(hm);
+  return d && t ? new Date(Date.UTC(+d[1], +d[2] - 1, +d[3], +t[1], +t[2]) - TB).toISOString() : undefined;
+};
+
+function untilPicker(m: Mandate) {
+  const now = Date.now(), max = holderMaxUntil(m), asked = Math.round(Date.parse(m.valid_until) / 60_000) * 60_000;
+  const first = Math.ceil((now + 30 * 60_000) / 1_800_000) * 1_800_000;
+  const times = new Set<number>([asked]);
+  for (let t = first; t <= max; t += 1_800_000) times.add(t);
+  for (let d = 0; d < 4; d++) { const end = Date.parse(tbilisiIso(tbDay(now + d * 86_400_000), "23:59")!); if (end >= first && end <= max) times.add(end); }
+  const days = new Map<string, { hm: string; asked: boolean }[]>();
+  for (const t of [...times].sort((a, b) => a - b)) {
+    const day = tbDay(t);
+    if (!days.has(day)) days.set(day, []);
+    days.get(day)!.push({ hm: tbHm(t), asked: t === asked });
+  }
+  const today = tbDay(now), tomorrow = tbDay(now + 86_400_000);
+  const label = (day: string) => day === today ? "Today" : day === tomorrow ? "Tomorrow" : new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(new Date(day + "T12:00:00Z"));
+  const sub = (day: string) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(day + "T12:00:00Z"));
+  return { days: [...days].map(([day, slots]) => ({ day, label: label(day), sub: sub(day), slots })), askedDay: tbDay(asked), askedHm: tbHm(asked) };
+}
+
+/** Limits the account holder can pick: the one asked for, and rounded steps around it, up to the bank's maximum. */
+function limitOptions(limit: number) {
+  const nice = (x: number) => x < 20 ? Math.round(x) : x < 200 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10;
+  return [...new Set([limit, ...[0.5, 0.75, 1.25, 1.5, 2, 3].map(f => nice(limit * f))])].filter(v => v >= 1 && v <= HOLDER_MAX_GEL).sort((a, b) => a - b);
+}
+
+const maskIban = (iban: string) => formatIban(iban).slice(0, 9) + " •• " + iban.slice(-4);
+const tbilisiStamp = (iso: string) => new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Tbilisi", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
 function webPage(bankId: string, title: string, body: string, head = "") {
   const bog = isBog(bankId), accent = bog ? "#ff6d00" : "#00adee", accentDark = bog ? "#e65f00" : "#0098d4";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><title>${esc(title)} · ${bankName(bankId)} · Demo</title>${head}<style>
@@ -183,6 +223,20 @@ header{height:64px;background:#fff;border-bottom:1px solid #e6eaed;display:flex;
 .amt{position:relative}.amt input{padding-right:34px;font-weight:600;-moz-appearance:textfield}.amt input::-webkit-inner-spin-button,.amt input::-webkit-outer-spin-button{-webkit-appearance:none}.amt i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:#5f6a73;font-weight:600}
 .hint{grid-column:2;color:#8a949c;font-size:12px;margin-top:-2px}
 .edit{color:${accent};font-size:11px;font-weight:600;margin-left:6px}
+.f.top{align-items:start}.f.top>span{padding-top:11px}
+.card.doc{max-width:700px;padding:34px 44px 28px}.doc .head{margin-bottom:20px}.doc .head .kind{display:inline-block;margin-top:8px;font-size:12px;color:#3d4750;background:#f1f4f6;border-radius:99px;padding:3px 11px}
+.doc code{display:block;margin-top:2px;font:10.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9aa3ab;font-weight:400;letter-spacing:0;text-transform:none}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px;border:1px solid #e6eaed;border-radius:8px;overflow:hidden}.meta>div{padding:10px 14px;border-right:1px solid #e6eaed;min-width:0}.meta>div:last-child{border-right:0}.meta dt{font-size:12px;color:#8a949c}.meta dd{margin:4px 0 0;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:#fff4d6;color:#7a5200}
+.legend{font-size:12.5px;color:#5f6a73;margin:0 0 12px}.legend i{font-style:normal;display:inline-block;padding:0 6px;border:1px solid #cfd6db;border-radius:4px;background:#fff;font-size:11px;color:#3d4750}
+.ms{border:1px solid #e6eaed;border-radius:8px;margin:0 0 14px;overflow:hidden}.ms h2{margin:0;padding:9px 14px;background:#f7f9fa;border-bottom:1px solid #e6eaed;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#3d4750;display:flex;align-items:baseline;gap:10px}.ms h2 code{display:inline;margin:0}
+.mr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;padding:11px 14px;border-bottom:1px solid #eef1f3;align-items:start}.mr:last-child{border-bottom:0}.mk{display:block;font-size:13px;color:#5f6a73;padding-top:1px}.mr.ed .mk{padding-top:11px}.mv{font-size:13.5px;min-width:0;overflow-wrap:anywhere}.mv>small{display:block;color:#8a949c;font-size:12px;margin-top:5px}.mv b{font-weight:600}
+.sel{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235f6a73' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 13px center;border:1px solid #cfd6db;padding-right:36px;font-weight:600;cursor:pointer;text-overflow:ellipsis}.sel:hover{border-color:${accent}}.sel:focus{background-color:#fff}
+.dt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+.payees{list-style:none;margin:0;padding:0;display:grid;gap:5px}.payees li{display:flex;justify-content:space-between;gap:12px}.payees li span{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#8a949c;white-space:nowrap}
+.ref{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.warn{color:#b26a00;font-weight:600}.as{color:#2e7d32;font-weight:600}
+.summary{background:#f3f5f6;border-radius:8px;padding:13px 15px;font-size:13.5px;line-height:1.55;color:#3d4750;margin:16px 0}.summary b{color:#191d22}.summary p{margin:6px 0 0;font-size:12.5px;color:#5f6a73}
 .note{display:flex;gap:10px;background:#f3f5f6;border-radius:6px;padding:12px 14px;margin:18px 0 16px;font-size:12.5px;color:#3d4750}.note .i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #f2a71b;color:#f2a71b;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
 .terms{display:flex;gap:9px;align-items:center;font-size:13px;color:#3d4750;cursor:pointer;user-select:none}.terms input{width:17px;height:17px;accent-color:${accent};margin:0}
 .accept{display:block;width:100%;height:48px;margin-top:18px;border:0;border-radius:6px;background:${accent};color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s,opacity .15s}.accept:hover{background:${accentDark}}.accept:disabled{opacity:.45;cursor:default;background:${accent}}
@@ -193,7 +247,7 @@ header{height:64px;background:#fff;border-bottom:1px solid #e6eaed;display:flex;
 .ok-mark{opacity:0;animation:pop .3s ease-out 2s forwards}@keyframes pop{to{opacity:1}}.face-line{animation:fade .25s ease-out 2s forwards}@keyframes fade{to{opacity:0}}
 .done{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%;background:#83c63f;color:#fff;font-size:40px;font-weight:700;animation:pop2 .3s ease-out}@keyframes pop2{from{transform:scale(.6);opacity:0}}
 #ok{display:none}body.approved #form,body.approved .x{display:none}body.approved #ok{display:block}
-@media (max-width:640px){header{padding:0 16px}header .sub,header .right{display:none}.card{margin:0;border-radius:0;box-shadow:none;min-height:calc(100dvh - 90px);padding:44px 18px 24px}.f{grid-template-columns:minmax(0,1fr);gap:5px}.hint{grid-column:1}}
+@media (max-width:640px){header{padding:0 16px}header .sub,header .right{display:none}.card,.card.doc{margin:0;border-radius:0;box-shadow:none;min-height:calc(100dvh - 90px);padding:44px 14px 24px}.f{grid-template-columns:minmax(0,1fr);gap:5px}.hint{grid-column:1}.mr{grid-template-columns:minmax(0,1fr)}.mr.ed .mk{padding-top:1px}.meta{grid-template-columns:minmax(0,1fr)}.meta>div{border-right:0;border-bottom:1px solid #e6eaed;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px}.meta>div:last-child{border-bottom:0}.meta dd{margin:0;text-align:right}.dt{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.beam{animation:none}.ok-mark{animation:none;opacity:1}.face-line{display:none}.done{animation:none}}
 </style></head><body><div class="notice">DEMO · sandbox bank · made-up accounts</div><header>${bankLogo(bankId, 28)}<b>${bankName(bankId)}</b><span class="sub">Internet Banking</span><span class="right">Agent payments</span></header>${body}</body></html>`;
 }
@@ -210,6 +264,14 @@ async function post(form,data,approving){
 }
 </script>`;
 
+// The scripts both screens share: Accept (or Authorise) only once the terms are ticked; posting without a new history entry.
+const consentScript = (m: Mandate) => `<script>
+const terms=document.getElementById("terms"),accept=document.getElementById("accept");
+terms.addEventListener("change",()=>{accept.disabled=!terms.checked});
+document.getElementById("consent").addEventListener("submit",e=>{e.preventDefault();if(!terms.checked)return;accept.disabled=true;post(e.target,null,true)});
+document.querySelectorAll("form.decline").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const b=new FormData();b.set("action","decline");post(f,b)}));
+</script>${SAME_TAB(m)}`;
+
 export function consentPage(m: Mandate, step: string | null, error?: string, account?: string, onBehalf = "", editable = false) {
   const bog = isBog(m.bank_id), bank = bankName(m.bank_id);
   if (step !== "review" && !error) {
@@ -217,43 +279,127 @@ export function consentPage(m: Mandate, step: string | null, error?: string, acc
     const next = "?step=review" + (account ? "&account=" + encodeURIComponent(account) : "");
     return webPage(m.bank_id, "Face ID", `<main class="card"><div class="center"><div class="scan" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#191d22" stroke-width="4" stroke-linecap="round"><path d="M8 34V20a12 12 0 0 1 12-12h14M86 8h14a12 12 0 0 1 12 12v14M112 86v14a12 12 0 0 1-12 12H86M34 112H20a12 12 0 0 1-12-12V86"/><g class="face-line"><path d="M42 44v8M78 44v8M60 46v18h-5M46 82c8 7 20 7 28 0"/></g><g class="ok-mark" stroke="${bog ? "#ff6d00" : "#00adee"}" stroke-width="6"><path d="M38 62l15 15 30-32"/></g></svg><div class="beam"></div></div><h1>Face ID</h1><p>Logging in to ${esc(bank)}…</p></div></main><script>setTimeout(()=>location.replace(${JSON.stringify(next)}),2600)</script>`, `<meta http-equiv="refresh" content="4;url=${esc(next)}">`);
   }
-  const task = m.kind === "task";
-  const limit = task ? m.max_total_gel ?? 0 : m.period!.max_gel;
-  const accounts = accountsNow();
-  const chosen = account ?? accounts.find(a => a.balance >= limit)?.iban ?? accounts.find(a => a.balance > 0)?.iban;
+  if (editable) return webPage(m.bank_id, "Payment mandate", mandateDocument(m, error, account));
+  // One fixed payment (a shop's own checkout): the account, the receiver, the amount; nothing to change.
+  const limit = m.kind === "task" ? m.max_total_gel ?? 0 : m.period!.max_gel;
+  const accounts = accountsNow(load(), account);
+  const chosen = accounts.find(a => a.iban === account)?.iban ?? accounts.find(a => a.balance >= limit)?.iban ?? accounts.find(a => a.balance > 0)?.iban;
   const receiver = m.payees.length <= 3 ? m.payees.map(p => p.name).join(", ") : `${m.payees.length} verified shops`;
   const purpose = m.categories.some(c => c !== "other") ? m.categories.map(catWord).join(", ").replace(/^./, c => c.toUpperCase()) : (m.planned_items[0]?.title ?? "Purchase");
-  const field = (label: string, val: string, hint = "") => `<div class="f"><span>${label}</span><div class="val">${val}</div>${hint ? `<div class="hint">${hint}</div>` : ""}</div>`;
+  const field = (label: string, val: string) => `<div class="f"><span>${label}</span><div class="val">${val}</div></div>`;
   const rows = [
     field("From Account:", `<select class="ctl" name="account" aria-label="From account">${accounts.map(a => `<option value="${esc(a.iban)}"${a.iban === chosen ? " selected" : ""}>${esc(a.name)} · ${gel(a.balance)} · ••${esc(a.iban.slice(-4))}</option>`).join("")}</select>`),
-    field("Receiver:", `${esc(editable ? m.initiator.name : receiver)}${editable ? `<small>pays ${esc(receiver)}</small>` : ""}`),
-    field("Purpose:", esc(purpose) + (editable && task && m.max_payments >= 1 ? `<small>at most ${m.max_payments} payment${m.max_payments === 1 ? "" : "s"}</small>` : "")),
-    editable
-      ? field(task ? "Spending limit:" : `Limit a ${m.period!.unit}:`, `<div class="amt"><input class="ctl" type="number" name="limit" inputmode="decimal" min="1" max="${HOLDER_MAX_GEL}" step="0.01" value="${Number(limit.toFixed(2))}" aria-label="Spending limit in lari" required><i>₾</i></div>`, task ? "Your assistant can't spend more than this in total." : "")
-      : field("Amount:", `<b>${limit.toFixed(2)} GEL</b>`),
-    ...(editable ? [field("Valid until:", `<select class="ctl" name="valid_until" aria-label="Valid until">${untilOptions(m).map(o => `<option value="${esc(o.iso)}"${Date.parse(o.iso) === Math.round(Date.parse(m.valid_until) / 60_000) * 60_000 ? " selected" : ""}>${esc(o.label)}</option>`).join("")}</select>`)] : []),
+    field("Receiver:", esc(receiver)),
+    field("Purpose:", esc(purpose)),
+    field("Amount:", `<b>${limit.toFixed(2)} GEL</b>`),
     field("Fee:", "0 GEL"),
   ].join("");
-  const alcohol = m.categories.some(c => c === "wine" || c === "spirits");
-  const note = editable
-    ? `Each payment goes from your account straight to the shop. ${esc(bank)} checks every payment against these limits${alcohol ? " and your age" : ""}. You can pause or stop it any time in the ${esc(bog ? "Bank of Georgia" : "TBC")} app.`
-    : `The payment goes from your account straight to ${esc(m.payees[0]?.name ?? "the shop")}. ${esc(onBehalf)}`;
   const body = `<main class="card"><form method="post" class="decline"><button class="x" name="action" value="decline" aria-label="Cancel">×</button></form>
-<div id="form"><div class="head">${bankLogo(m.bank_id, 40)}<h1>${editable ? "Payment mandate" : "Payment"}</h1><p>In case of confirmation, I authorize ${esc(bank)} to ${editable ? `pay shops for me through ${esc(m.initiator.name)}, within these limits` : "make the transfer"}.</p></div>
+<div id="form"><div class="head">${bankLogo(m.bank_id, 40)}<h1>Payment</h1><p>In case of confirmation, I authorize ${esc(bank)} to make the transfer.</p></div>
 <form method="post" id="consent"><input type="hidden" name="action" value="approve">${rows}
-<div class="note"><span class="i">!</span><span>${note}</span></div>
-<label class="terms"><input type="checkbox" name="terms" id="terms" required><span>I have read and agree to the <a href="#" onclick="return false">terms and policy</a></span></label>
+<div class="note"><span class="i">!</span><span>The payment goes from your account straight to ${esc(m.payees[0]?.name ?? "the shop")}. ${esc(onBehalf)}</span></div>
+<label class="terms"><input type="checkbox" name="terms" id="terms" required aria-label="I have read and agree to the terms and policy"><span>I have read and agree to the <a href="#" onclick="return false">terms and policy</a></span></label>
 ${error ? `<p class="error">${esc(error)}</p>` : ""}
 <button class="accept" id="accept" disabled>Accept</button></form>
 <form method="post" class="decline"><button class="cancel" name="action" value="decline">Cancel</button></form></div>
-<div id="ok"><div class="center"><div class="done">✓</div><h1>${editable ? "Mandate approved" : "Transaction complete"}</h1><p>${esc(editable ? `${m.initiator.name} can now pay within your limits.` : "Taking you back…")}</p></div></div></main>
-<script>
-const terms=document.getElementById("terms"),accept=document.getElementById("accept");
-terms.addEventListener("change",()=>{accept.disabled=!terms.checked});
-document.getElementById("consent").addEventListener("submit",e=>{e.preventDefault();if(!terms.checked)return;accept.disabled=true;post(e.target,null,true)});
-document.querySelectorAll("form.decline").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const b=new FormData();b.set("action","decline");post(f,b)}));
-</script>${SAME_TAB(m)}`;
-  return webPage(m.bank_id, editable ? "Payment mandate" : "Payment", body);
+<div id="ok"><div class="center"><div class="done">✓</div><h1>Transaction complete</h1><p>Taking you back…</p></div></div></main>${consentScript(m)}`;
+  return webPage(m.bank_id, "Payment", body);
+}
+
+// The mandate as the bank shows it for authorisation: a commercial VRP consent, field by field, each
+// with its plain-words label and its name in the open banking VRP standard. The account holder may
+// change the account, the limit and the end (date and time) from drop-downs; the rest is fixed by the
+// request. Unchanged fields are sent as they are, so Authorise alone keeps the request.
+function mandateDocument(m: Mandate, error?: string, account?: string) {
+  const bog = isBog(m.bank_id), bank = bankName(m.bank_id), task = m.kind === "task";
+  const limit = Number((task ? m.max_total_gel ?? 0 : m.period!.max_gel).toFixed(2));
+  const accounts = accountsNow(load(), account);
+  const chosen = accounts.find(a => a.iban === account) ?? accounts.find(a => a.balance >= limit) ?? accounts[0];
+  const picker = task ? untilPicker(m) : null;
+  const cfg = mandatesConfig().initiator;
+  const alcohol = m.categories.some(c => c === "wine" || c === "spirits");
+  const cats = m.categories.filter(c => c !== "other");
+  const perFollows = m.max_per_payment_gel >= limit;
+  const reference = m.agora_mandate_id ?? m.id;
+
+  const code = (c: string) => c ? `<code>${esc(c)}</code>` : "";
+  const row = (label: string, c: string, val: string, forId = "") => forId
+    ? `<div class="mr ed"><label class="mk" for="${forId}">${esc(label)}${code(c)}</label><div class="mv">${val}</div></div>`
+    : `<div class="mr"><div class="mk">${esc(label)}${code(c)}</div><div class="mv">${val}</div></div>`;
+  const section = (title: string, c: string, rows: string[]) => `<section class="ms"><h2>${esc(title)}${code(c)}</h2>${rows.join("")}</section>`;
+  const opt = (v: string, text: string, on: boolean) => `<option value="${esc(v)}"${on ? " selected" : ""}>${esc(text)}</option>`;
+  const select = (id: string, label: string, opts: string) => `<select class="ctl sel" id="${id}" name="${id}" aria-label="${esc(label)}">${opts}</select>`;
+  const dayText = (d: { label: string; sub: string }) => d.label === "Today" || d.label === "Tomorrow" ? `${d.label}, ${d.sub.replace(/^\S+ /, "")}` : d.sub;
+  const askedDay = picker ? picker.days.find(d => d.day === picker.askedDay) ?? picker.days[0] : null;
+  const untilText = askedDay ? `${dayText(askedDay).replace(/^(Today|Tomorrow)/, w => w.toLowerCase())} at ${picker!.askedHm}` : tbilisiTime(m.valid_until);
+  const acctSub = (a: typeof chosen) => a ? `${esc(a.holder)} · ${esc(formatIban(a.iban))}${a.balance < limit ? ` · <span class="warn">balance below the limit</span>` : ""}` : "";
+  const shown = m.payees.slice(0, 6);
+
+  const parties = section("Accounts", "Data.Initiation", [
+    row("Pay from", "DebtorAccount", `${select("account", "Pay from account", accounts.map(a => opt(a.iban, `${a.name} ••${a.iban.slice(-4)} · ${gel(a.balance)}`, a.iban === chosen?.iban)).join(""))}<small id="acct_sub">${acctSub(chosen)}</small>`, "account"),
+    row(m.payees.length === 1 ? "Pay to" : "Pay to (any of)", "CreditorAccount", `<ul class="payees">${shown.map(p => `<li><b>${esc(p.name)}</b><span title="${esc(p.legal_name ?? p.name)}">${esc(maskIban(p.iban))}</span></li>`).join("")}</ul>${m.payees.length > shown.length ? `<small>+ ${m.payees.length - shown.length} more verified shops</small>` : ""}<small>Straight to each shop's own account</small>`),
+    row("Requested by", "", `<b>${esc(m.initiator.name)}</b><small>Payment initiation provider${cfg.registration ? ` · reg. ${esc(cfg.registration)}` : ""}</small>`),
+    row("Reference", "RemittanceInformation.Reference", `<span class="ref">${esc(reference)}</span>`),
+  ]);
+
+  const limits = section("Limits", "Data.ControlParameters", [
+    row("Type", "VRPType", `Commercial VRP (cVRP)<small>${task ? "One purchase task, then it ends" : `Standing: repeats every ${m.period!.unit}`}</small>`),
+    row(task ? "Total limit" : `Limit a ${m.period!.unit}`, "PeriodicLimits · Amount", `${select("limit", task ? "Total limit" : "Limit", limitOptions(limit).map(v => opt(String(v), `${gel(v)}${v === limit ? " · as asked" : ""}`, v === limit)).join(""))}<small>${task ? "For the whole mandate, delivery included" : `Per calendar ${m.period!.unit}`} · Currency GEL</small>`, "limit"),
+    row("Per payment, at most", "MaximumIndividualAmount", `<b id="per">${gel(perFollows ? limit : Math.min(m.max_per_payment_gel, limit))}</b>`),
+    row("Valid from", "ValidFromDateTime", "When you authorise"),
+    picker
+      ? row("Valid until", "ValidToDateTime", `<div class="dt">${select("until_day", "End date", picker.days.map(d => opt(d.day, dayText(d), d.day === picker.askedDay)).join(""))}${select("until_time", "End time (Tbilisi)", (askedDay?.slots ?? []).map(s => opt(s.hm, s.hm, s.asked)).join(""))}</div><small id="until_note">Tbilisi time (GMT+4) · <span class="as">as asked</span></small>`, "until_day")
+      : row("Valid until", "ValidToDateTime", `${select("valid_until", "Valid until", untilOptions(m).map(o => opt(o.iso, o.label, Date.parse(o.iso) === Math.round(Date.parse(m.valid_until) / 60_000) * 60_000)).join(""))}`, "valid_until"),
+    row("You confirm", "PSUAuthenticationMethods", "Once, now, with Face ID<small>Strong customer authentication</small>"),
+    row("Each payment", "PSUInteractionTypes", `Off-session<small>${esc(m.initiator.name)} pays without asking you again, within these limits</small>`),
+  ]);
+
+  const checks = section("Bank checks", "SupplementaryData · Risk", [
+    ...(cats.length ? [row("Only for", "", esc(cats.map(catWord).join(", ").replace(/^./, c => c.toUpperCase())))] : []),
+    row("Number of payments", "", `At most ${m.max_payments}`),
+    ...(alcohol ? [row("Age check", "", `18+ for ${m.categories.includes("wine") ? "wine" : "spirits"}<small>${esc(bank)} checks your age itself; nothing is shared</small>`)] : []),
+    ...(m.user_request ? [row("Your request", "", `“${esc(m.user_request)}”`)] : []),
+    row("Payment context", "Risk.PaymentContextCode", "Online shopping<small>EcommerceGoods</small>"),
+    row("Fee", "", "0.00 ₾"),
+  ]);
+
+  const planned = m.planned_items.length ? section("Planned purchase", "shown, not enforced", [`<div class="mr" style="display:block">${plannedTable(m)}</div>`]) : "";
+  const shopsText = m.payees.length <= 3 ? m.payees.map(p => p.name).join(", ") : `${m.payees.length} verified shops`;
+  const summary = `<div class="summary" aria-live="polite">${esc(m.initiator.name)} may pay <b id="s_lim">up to ${gel(limit)}</b> from <b id="s_acct">${esc(chosen ? `${chosen.name} ••${chosen.iban.slice(-4)}` : "")}</b> to ${esc(shopsText)}, in at most ${m.max_payments} payment${m.max_payments === 1 ? "" : "s"}, until <b id="s_until">${esc(untilText)}</b> (Tbilisi).
+<p>Each payment goes from your account straight to the shop. ${esc(bank)} checks every one against these limits${alcohol ? " and your age" : ""}. You can pause or stop the mandate any time in the ${esc(bog ? "Bank of Georgia" : "TBC")} app.</p></div>`;
+
+  const data = { days: picker?.days ?? [], accounts: accounts.map(a => ({ iban: a.iban, full: formatIban(a.iban), name: a.name, holder: a.holder, balance: a.balance })), per: m.max_per_payment_gel, perFollows };
+  const script = `<script>
+(()=>{const D=${JSON.stringify(data).replace(/</g, "\\u003c")},$=id=>document.getElementById(id);
+const lim=$("limit"),acct=$("account"),day=$("until_day"),time=$("until_time"),vu=$("valid_until");
+const gel=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₾";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dayText=d=>d.label==="Today"||d.label==="Tomorrow"?d.label.toLowerCase()+", "+d.sub.replace(/^\S+ /,""):d.sub;
+function times(){const d=D.days.find(x=>x.day===day.value)||D.days[0],keep=time.value;time.innerHTML="";
+for(const s of d.slots){const o=document.createElement("option");o.value=s.hm;o.textContent=s.hm;time.append(o)}
+const has=d.slots.find(s=>s.hm===keep),asked=d.slots.find(s=>s.asked);time.value=has?keep:asked?asked.hm:(d.slots.find(s=>s.hm>=keep)||d.slots[d.slots.length-1]).hm}
+function say(){const v=Number(lim.value),a=D.accounts.find(x=>x.iban===acct.value)||D.accounts[0];
+$("per").textContent=gel(D.perFollows?v:Math.min(D.per,v));$("s_lim").textContent="up to "+gel(v);
+if(a){$("s_acct").textContent=a.name+" ••"+a.iban.slice(-4);$("acct_sub").innerHTML=esc(a.holder)+" · "+esc(a.full)+(a.balance<v?' · <span class="warn">balance below the limit</span>':"")}
+if(day){const d=D.days.find(x=>x.day===day.value);if(d){$("s_until").textContent=dayText(d)+" at "+time.value;
+const asked=D.days.flatMap(x=>x.slots.map(s=>({x,s}))).find(o=>o.s.asked),same=asked&&asked.x.day===d.day&&asked.s.hm===time.value;
+$("until_note").innerHTML="Tbilisi time (GMT+4) · "+(same?'<span class="as">as asked</span>':asked?"you asked for "+esc(dayText(asked.x)+" at "+asked.s.hm):"")}}
+else if(vu)$("s_until").textContent=vu.options[vu.selectedIndex].text.replace(/ \\(Tbilisi\\).*/,"")}
+if(day){day.addEventListener("change",()=>{times();say()});time.addEventListener("change",say)}
+[lim,acct,vu].forEach(x=>x&&x.addEventListener("change",say));say()})();
+</script>`;
+
+  return `<main class="card doc"><form method="post" class="decline"><button class="x" name="action" value="decline" aria-label="Decline">×</button></form>
+<div id="form"><div class="head">${bankLogo(m.bank_id, 40)}<h1>Payment mandate</h1><p>${esc(m.initiator.name)} asks for your permission to pay shops for you from your ${esc(bank)} account, within the limits below.</p><span class="kind">Commercial variable recurring payment · cVRP consent</span></div>
+<dl class="meta"><div><dt>Consent ID<code>ConsentId</code></dt><dd>${esc(m.id)}</dd></div><div><dt>Status</dt><dd><span class="pill">Awaiting authorisation</span></dd></div><div><dt>Created<code>CreationDateTime</code></dt><dd>${esc(tbilisiStamp(m.created_at))}</dd></div></dl>
+<form method="post" id="consent"><input type="hidden" name="action" value="approve">
+<p class="legend">You can change the fields with <i>▾</i>. The rest is fixed by ${esc(m.initiator.name)}'s request.</p>
+${parties}${limits}${checks}${planned}${summary}
+<label class="terms"><input type="checkbox" name="terms" id="terms" required aria-label="I have read and agree to the terms and policy"><span>I have read and agree to the <a href="#" onclick="return false">terms and policy</a></span></label>
+${error ? `<p class="error">${esc(error)}</p>` : ""}
+<button class="accept" id="accept" disabled>Authorise mandate</button></form>
+<form method="post" class="decline"><button class="cancel" name="action" value="decline">Decline</button></form></div>
+<div id="ok"><div class="center"><div class="done">✓</div><h1>Mandate authorised</h1><p>${esc(`${m.initiator.name} can now pay within your limits.`)}</p></div></div></main>${script}${consentScript(m)}`;
 }
 
 // ---------- The bank app ----------
@@ -285,12 +431,12 @@ setInterval(async()=>{try{const r=await fetch(${JSON.stringify(url)}+"&after="+e
 
 export function bankAppPage(bankId: string, iban: string, tab: string) {
   const s = load();
-  const acct = accountsNow(s).find(a => a.iban === iban) ?? accountsNow(s)[0];
+  const acct = accountsNow(s, iban).find(a => a.iban === iban) ?? accountsNow(s)[0];
   // Both demo banks share the test accounts: each app shows only its own mandates and notifications.
   const ms = mandatesFor(acct.iban).filter(m => m.bank_id === bankId);
   const ns = notificationsFor(acct.iban).filter(n => n.bank_id === bankId);
   const tabs = `<div class="tabs"><a class="${tab === "home" ? "on" : ""}" href="${appUrl(bankId, acct.iban)}">Agent payments</a><a class="${tab === "notifications" ? "on" : ""}" href="${appUrl(bankId, acct.iban, "&tab=notifications")}">Notifications</a><a class="${tab === "demo" ? "on" : ""}" href="${appUrl(bankId, acct.iban, "&tab=demo")}">Demo</a></div>`;
-  const switcher = `<form method="get" style="margin:0 0 12px"><input type="hidden" name="bank" value="${esc(bankId)}"><input type="hidden" name="tab" value="${esc(tab)}"><select name="account" onchange="this.form.submit()" aria-label="Account">${accountsNow(s).map(a => `<option value="${esc(a.iban)}"${a.iban === acct.iban ? " selected" : ""}>${esc(a.name)} · ${gel(a.balance)}</option>`).join("")}</select></form>`;
+  const switcher = `<form method="get" style="margin:0 0 12px"><input type="hidden" name="bank" value="${esc(bankId)}"><input type="hidden" name="tab" value="${esc(tab)}"><select name="account" onchange="this.form.submit()" aria-label="Account">${accountsNow(s, acct.iban).map(a => `<option value="${esc(a.iban)}"${a.iban === acct.iban ? " selected" : ""}>${esc(a.name)} · ${gel(a.balance)}</option>`).join("")}</select></form>`;
   let main = "";
   if (tab === "notifications") main = `<div class="sheet feed" id="feed">${feedHtml(ns, 60)}</div>`;
   else if (tab === "demo") {
@@ -364,7 +510,10 @@ export async function handleMandateScreens(req: IncomingMessage, res: ServerResp
       const action = f.get("action");
       if (action === "decline") { authoriseMandate(mandate.id, "decline", ""); redirect(res, back); return true; }
       const account = f.get("account") ?? "";
-      const edits = { ...(f.get("limit") ? { limit_gel: Number(f.get("limit")) } : {}), ...(f.get("valid_until") ? { valid_until: f.get("valid_until")! } : {}) };
+      // The end comes as a day and a time (Tbilisi) from the form, or as one time (scripts, the bank app).
+      const until = f.get("until_day") && f.get("until_time") ? tbilisiIso(f.get("until_day")!, f.get("until_time")!) : f.get("valid_until") || undefined;
+      if ((f.get("until_day") || f.get("until_time")) && !until) { html(res, 400, consentPage(mandate, "review", "Choose another end time.", account || undefined, "", true)); return true; }
+      const edits = { ...(f.get("limit") ? { limit_gel: Number(f.get("limit")) } : {}), ...(until ? { valid_until: until } : {}) };
       try { authoriseMandate(mandate.id, "approve", account, edits); }
       catch (e) { if (e instanceof MandateError) { html(res, 400, consentPage(mandate, "review", e.message, account || undefined, "", true)); return true; } throw e; }
       redirect(res, back); return true;

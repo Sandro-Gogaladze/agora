@@ -3,15 +3,15 @@
      Plays the host side of the MCP Apps protocol for its scenarios (5 wines with reasons, flowers in the compare layout,
      a 3-shop checkout with bank payments, and a payment the assistant starts, when the test bank is on), proxies the
      view's tool calls to a shop server, and logs messages, context updates and links.
-     In the mandate flow ("flow": "mandate") it plays the chat instead: the buyer's request, the mandate card (its bank
-     buttons open the bank in a new tab: approve there), and, when the card posts "Approved…", the top picks, my choice
-     and the payment, each as its own card, as the assistant would.
+     In the mandate flow ("flow": "mandate") it plays the chat instead, in one turn: the buyer's request, the mandate card
+     (its bank buttons open the bank in a new tab: approve there) while the assistant waits (wait_for_approval), then
+     the top picks, my choice and the payment, each as its own card, as the assistant would.
        PORT=8787 node src/shop/http.ts
        cd scripts && python3 -m http.server 8765      then open http://localhost:8765/view-harness.html
      Another server: http://localhost:8765/view-harness.html#https://<host>/mcp -->
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Card view harness</title>
 <style>body{font:14px system-ui;margin:16px;background:#faf9f5;color:#222} .wrap{max-width:720px;margin:0 auto 28px} h3{font-size:13px;color:#666;margin:0 0 6px}
-.chat{background:#fff;border:1px solid #e5e2da;border-radius:14px;padding:14px} .me{margin:0 0 12px auto;max-width:80%;width:fit-content;background:#efece4;padding:9px 13px;border-radius:14px} .say{margin:0 0 10px} iframe{width:100%;border:0;display:block;height:60px;background:transparent}
+.chat{background:#fff;border:1px solid #e5e2da;border-radius:14px;padding:14px} .me{margin:0 0 12px auto;max-width:80%;width:fit-content;background:#efece4;padding:9px 13px;border-radius:14px} .say{margin:0 0 10px} .tool{margin:0 0 10px;color:#8a8679;font-size:12.5px} iframe{width:100%;border:0;display:block;height:60px;background:transparent}
 iframe.fs{position:fixed;inset:0;width:100vw;height:100vh!important;z-index:10;background:#fff}
 #log{position:fixed;right:8px;bottom:8px;width:330px;max-height:40vh;overflow:auto;font:11px monospace;white-space:pre-wrap;background:#222;color:#cfc;padding:8px;border-radius:8px;z-index:20}</style></head><body>
 <div id="frames"></div><pre id="log"></pre>
@@ -63,33 +63,41 @@ async function card(tool, args, { label, into, onMessage } = {}) {
 const bubble = (chat, cls, text) => { const p = Object.assign(document.createElement("p"), { className: cls, textContent: text }); chat.append(p); return p; };
 
 if (tools.includes("buy")) {
-  // The agent-payments chat: mandate first, then everything else in one reply once the card says "Approved".
+  // The agent-payments chat, all in the buyer's one turn, as the assistant does it: the mandate card, then
+  // wait_for_approval (again while waiting) while the buyer approves at the bank, then the picks, the choice
+  // and the payment. The card's own "go ahead" message is only a fallback: here it should never come.
   const wrap = Object.assign(document.createElement("div"), { className: "wrap" });
   wrap.innerHTML = `<h3>Agent payments: the whole chat</h3><div class="chat"></div>`;
   document.getElementById("frames").append(wrap);
   const chat = wrap.querySelector(".chat");
   const words = new URLSearchParams(location.search).get("ask") || "Buy a bottle of dry Saperavi for dinner tomorrow, delivered to Vake by 19:00. Up to 80 lari.";
   bubble(chat, "me", words);
-  bubble(chat, "say", "I'll ask your bank for one approval that covers this purchase. Approve it below with Face ID (demo bank, no real money).");
-  await card("create_mandate", { user_request: words, categories: ["wine"], max_total_gel: 80, delivery_area: "Vake, Tbilisi" }, { into: chat, onMessage: (t) => go(t) });
-  let went = false;
-  async function go(said) {
-    if (went) return; went = true;
-    bubble(chat, "me", said);
-    const id = said.match(/AGM-[0-9A-F]{6}/)?.[0];
+  bubble(chat, "say", "I'm asking your bank for one approval that covers this purchase.");
+  const made = await card("create_mandate", { user_request: words, categories: ["wine"], max_total_gel: 80, delivery_area: "Vake, Tbilisi" }, { into: chat, onMessage: (t) => { window.__fallbackMessage = t; bubble(chat, "me", t); } });
+  const id = made.structuredContent.mandate_id;
+  bubble(chat, "say", "Approve it with Face ID at your bank on the card (demo bank, no real money). I'll wait here.");
+  const waitRow = bubble(chat, "tool", "Waiting for your bank's approval…");
+  let status = "";
+  for (let i = 0; i < 40 && !["active", "rejected", "expired", "revoked"].includes(status); i++) {
+    const r = await rpc("tools/call", { name: "wait_for_approval", arguments: { mandate_id: id } });
+    status = r.structuredContent?.status ?? ""; window.__waits = (window.__waits || 0) + 1;
+    log("wait_for_approval → " + status + " (" + r.structuredContent?.agent + ")");
+  }
+  waitRow.textContent = "Bank answered: " + status;
+  if (status === "active") {
     const ids = (await search({ query: "saperavi", mandate_id: id, limit: 4 }));
-    bubble(chat, "say", "Here are the best dry Saperavis your mandate allows:");
+    bubble(chat, "say", "Your bank approved it. Here are the best dry Saperavis your mandate allows:");
     await card("show_products", { ids, reasons: ["Best value", "Cellar-aged", "Lightest", "Qvevri"], heading: "Dry Saperavi for dinner" }, { into: chat });
     await sleep(600);
-    bubble(chat, "say", "I'm choosing the first one: dry, food-friendly, and it fits your budget with delivery.");
+    bubble(chat, "say", "I'm choosing the first one: dry and food-friendly, from a shop that delivers to Vake in time, and it fits your budget with delivery.");
     await card("show_best_pick", { product_id: ids[0], reason: "A dry Saperavi that suits dinner, from a shop that delivers to Vake in time.", mandate_id: id }, { into: chat });
     await sleep(600);
-    bubble(chat, "say", "Starting the order and payment now, under your mandate.");
+    bubble(chat, "say", "Starting the payment now: your bank checks it against the mandate.");
     await card("buy", { mandate_id: id, product_id: ids[0], verify: false }, { into: chat });
     await sleep(2800);
     bubble(chat, "say", "Done: paid and ordered. It arrives tomorrow by 19:00.");
-    log("flow done");
   }
+  log("flow done");
 } else {
   const wines = await search({ query: "saperavi qvevri", max_price: 50, limit: 5 });
   const flowers = await search({ category: "flowers", query: "roses", limit: 3 });

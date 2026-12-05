@@ -151,27 +151,27 @@ function latestMandate() {
 function demoPage(flash?: string) {
   const am = latestMandate();
   const bank = am?.bank_mandate_id ? load().mandates[am.bank_mandate_id] : undefined;
-  const nino = buyerAccounts()[0];
+  const payer = buyerAccounts()[0];
   const bankId = am?.bank_id ?? "tbc-demo";
   const firstShop = am?.planned_items[0]?.merchant_id ?? DINNER.picks[0].merchant_id;
-  const app = `/sandbox-bank/app?bank=${bankId}&account=${encodeURIComponent(bank?.debtor?.iban ?? nino?.iban ?? "")}`;
+  const app = `/sandbox-bank/app?bank=${bankId}&account=${encodeURIComponent(bank?.debtor?.iban ?? payer?.iban ?? "")}`;
   const screens: [string, string, string][] = [
     ["1", "The buyer asks in the chat", "In the chat app: “" + DINNER.user_request + "”. The assistant shows picks, then its choice, then the task card."],
     ["1", "Agora: choose your bank", am ? `/mandate/${am.id}` : ""],
     ["1", "Bank: consent", am?.bank_mandate_id ? `/sandbox-bank/mandates/${am.bank_mandate_id}?step=review` : ""],
-    ["1", "Bank: Face ID (approves when it finishes)", am?.bank_mandate_id && nino ? `/sandbox-bank/mandates/${am.bank_mandate_id}?step=faceid&account=${encodeURIComponent(nino.iban)}` : ""],
+    ["1", "Bank: Face ID (approves when it finishes)", am?.bank_mandate_id && payer ? `/sandbox-bank/mandates/${am.bank_mandate_id}?step=faceid&account=${encodeURIComponent(payer.iban)}` : ""],
     ["1", "Agora: approved, back to the chat", am ? `/mandate/${am.id}/done` : ""],
     ["2", "Bank app: agent payments and notifications", app],
     ["2", "Merchant page: orders received via Agora", `/merchant/${firstShop}`],
     ["3", "Control room: refusals (PAYEE_NOT_ALLOWED, CATEGORY_NOT_ALLOWED)", "/agora/control"],
     ["4", "Bank app: demo controls (decline the next payment to a shop)", app + "&tab=demo"],
-    ["5", "Bank app: the mandate (pause, resume, revoke)", bank ? `/sandbox-bank/app/mandates/${bank.id}?bank=${bankId}&account=${encodeURIComponent(bank.debtor?.iban ?? nino.iban)}` : ""],
+    ["5", "Bank app: the mandate (pause, resume, revoke)", bank ? `/sandbox-bank/app/mandates/${bank.id}?bank=${bankId}&account=${encodeURIComponent(bank.debtor?.iban ?? payer.iban)}` : ""],
     ["6", "Merchant page: refund", `/merchant/${firstShop}`],
   ];
   const steps = [
     am ? { url: `/mandate/${am.id}`, caption: "Agora: the rules, and the buyer's bank", ms: 5000 } : null,
     am?.bank_mandate_id ? { url: `/sandbox-bank/mandates/${am.bank_mandate_id}?step=review`, caption: "The bank shows the rules it will enforce", ms: 7000 } : null,
-    am?.bank_mandate_id && nino ? { url: `/sandbox-bank/mandates/${am.bank_mandate_id}?step=faceid&account=${encodeURIComponent(nino.iban)}`, caption: "Face ID (simulated): approved once", ms: 5000 } : null,
+    am?.bank_mandate_id && payer ? { url: `/sandbox-bank/mandates/${am.bank_mandate_id}?step=faceid&account=${encodeURIComponent(payer.iban)}`, caption: "Face ID (simulated): approved once", ms: 5000 } : null,
     am ? { url: `/mandate/${am.id}/done`, caption: "Back to the chat: the assistant pays each shop", ms: 3500, then: "pay" } : null,
     { url: app, caption: "Three payments, no more approvals: the bank's notifications", ms: 6500 },
     { url: `/merchant/${firstShop}`, caption: "The order is on the shop's Agora page, paid", ms: 6000 },

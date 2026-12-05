@@ -11,7 +11,7 @@
 import { spawn } from "node:child_process";
 import { join } from "node:path";
 import { ROOT } from "../src/lib/paths.ts";
-import { buyerAccounts } from "../src/pay/config.ts";
+import { buyerAccounts, holderAccounts } from "../src/pay/config.ts";
 import { load, update } from "../src/pay/store.ts";
 import { resetSandbox } from "../src/pay/bank.ts";
 import { readAudit, resetAudit, verifyChain } from "../src/pay/audit.ts";
@@ -25,7 +25,7 @@ const PORT = Number(process.env.PAY_PORT || 8795);
 let BASE = `http://localhost:${PORT}`;
 
 // ---------- the server, over stdio ----------
-const srv = spawn(process.execPath, [join(ROOT, "src/shop/local.ts")], { stdio: ["pipe", "pipe", "inherit"], env: { ...process.env, DEMO_INJECTION: "1", PAY_PORT: String(PORT) } });
+const srv = spawn(process.execPath, [join(ROOT, "src/shop/local.ts")], { stdio: ["pipe", "pipe", "inherit"], env: { ...process.env, DEMO_INJECTION: "1", PAY_PORT: String(PORT), MANDATE_WAIT_MS: "4000" } });
 const waiting = new Map<number, (m: any) => void>();
 let buf = "", nextId = 1;
 srv.stdout.setEncoding("utf8");
@@ -55,7 +55,7 @@ const balance = (iban: string) => load().accounts[iban]?.balance ?? buyerAccount
 const form = (url: string, f: Record<string, string>) => fetch(url.startsWith("http") ? url : BASE + url, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(f).toString() });
 const get = (url: string) => fetch(url.startsWith("http") ? url : BASE + url, { redirect: "manual" });
 
-/** Chooser → the bank: Face ID, then the mandate form → Accept → back to Agora. Returns the bank's mandate id. */
+/** Chooser → the bank: Face ID (logged in as the account's holder), then the mandate → Authorise → back to Agora. Returns the bank's mandate id. */
 async function approve(v: any, bankId: string, iban: string, edits: Record<string, string> = {}) {
   BASE = new URL(v.approve_url).origin;
   const chooser = await get(v.approve_url);
@@ -63,12 +63,14 @@ async function approve(v: any, bankId: string, iban: string, edits: Record<strin
   const consent = r.headers.get("location") ?? "";
   const bankMandate = consent.match(/((?:BOG|TBC)-AG-\d{4})/)?.[1] ?? "";
   const faceid = await (await get(consent)).text();
-  const review = await (await get(consent + "?step=review")).text();
+  const review = await (await get(consent + "?step=review&account=" + encodeURIComponent(iban))).text();
   r = await form(consent, { action: "approve", account: iban, ...edits });
   const done = await (await get(r.headers.get("location") ?? "")).text();
   return { bankMandate, ok: chooser.status === 200 && faceid.includes("Face ID") && faceid.includes("step=review") && isMandateForm(review) && done.includes("Approved at"), review };
 }
-const isMandateForm = (html: string) => ["Payment mandate", "From Account", 'name="limit"', 'name="valid_until"', "Accept", "terms and policy"].every(k => html.includes(k));
+// The bank's mandate: a cVRP consent field by field, with the account, the limit and the end date and time as drop-downs.
+const isMandateForm = (html: string) => ["Payment mandate", "cVRP", "ConsentId", "DebtorAccount", "CreditorAccount", "PeriodicLimits", "MaximumIndividualAmount", "ValidToDateTime", "PSUAuthenticationMethods",
+  '<select class="ctl sel" id="account" name="account"', '<select class="ctl sel" id="limit" name="limit"', '<select class="ctl sel" id="until_day" name="until_day"', '<select class="ctl sel" id="until_time" name="until_time"', "as asked", "Authorise mandate", "terms and policy"].every(k => html.includes(k));
 
 async function checkout(id: string, area: string, deliver_at: string) {
   const r = await call("create_checkout", { items: [{ id, quantity: 1 }], delivery_area: area, deliver_at, recipient: DEMO_PAYER, verify: false });
@@ -82,8 +84,10 @@ try {
   const tools = (await rpc("tools/list", {})).result.tools.map((t: any) => t.name);
   if (!tools.includes("create_mandate")) throw new Error("The mandate tools aren't listed: set \"flow\": \"mandate\" in data/payments.json.");
   resetSandbox(); resetAudit();
-  const [nino, giorgi, luka] = buyerAccounts();
-  console.log(`Agent payments demo · sandbox bank reset · test buyers ${nino.name}, ${giorgi.name}, ${luka.name}`);
+  // One customer's accounts (a full one, a card with little money), and a second customer the bank knows is under 18.
+  const [current, card] = holderAccounts();
+  const minor = buyerAccounts().find(a => a.holder !== current.holder)!;
+  console.log(`Agent payments demo · sandbox bank reset · ${current.holder}: ${current.name}, ${card.name} · ${minor.holder} (under 18)`);
 
   // ===== Scene 1 =====
   scene(`Scene 1 · "${DINNER.user_request}" → picks → choice → approve once with Face ID`);
@@ -95,14 +99,14 @@ try {
   const A = await call("create_mandate", { user_request: DINNER.user_request, categories: DINNER.categories, max_total_gel: DINNER.max_total_gel, planned_items: DINNER.picks.map(p => ({ id: p.id, reason: p.reason })) });
   check("create_mandate: the task card, waiting for the bank", A.data.status === "awaiting_bank" && A.data.approve_url, A.text.slice(0, 300));
   check("rules: 200 ₾, 3 payments, flowers/sweets/wine", A.data.rules?.[0]?.includes("200.00 ₾") && A.data.payments?.max === 3 && A.data.categories?.join() === "flowers,sweets,wine", JSON.stringify(A.data.rules));
-  const a1 = await approve(A.data, "tbc-demo", nino.iban);
+  const a1 = await approve(A.data, "tbc-demo", current.iban);
   check("chooser → TBC: Face ID, then the mandate form → Accept → back to Agora", a1.ok);
   const A1 = await call("get_mandate", { mandate_id: A.data.mandate_id });
   check("the mandate is active", A1.data.status === "active", A1.data.status);
 
   // ===== Scene 2 =====
   scene("Scene 2 · three payments, no more approvals; bank notifications; orders on the merchant pages");
-  const before2 = balance(nino.iban);
+  const before2 = balance(current.iban);
   const paidA: any[] = [];
   for (const p of DINNER.picks) {
     const c = await checkout(p.id, DINNER.area, DINNER.deliver_at);
@@ -112,10 +116,10 @@ try {
     paidA.push({ ...r.data, token: c.pay.token, amount: c.pay.amount });
   }
   const totalA = paidA.reduce((s, r) => s + r.amount, 0);
-  check(`${gel(totalA)} left the account, once each`, Math.abs(before2 - balance(nino.iban) - totalA) < 0.01);
-  const ns = load().notifications.filter(n => n.iban === nino.iban && n.kind === "paid" && n.mandate_id === a1.bankMandate);
+  check(`${gel(totalA)} left the account, once each`, Math.abs(before2 - balance(current.iban) - totalA) < 0.01);
+  const ns = load().notifications.filter(n => n.iban === current.iban && n.kind === "paid" && n.mandate_id === a1.bankMandate);
   check("three 'Paid … (via Agora)' notifications in the bank app", ns.length === 3 && ns.every(n => n.text.includes("via Agora")));
-  const app = await (await get(`/sandbox-bank/app?bank=tbc-demo&account=${nino.iban}`)).text();
+  const app = await (await get(`/sandbox-bank/app?bank=tbc-demo&account=${current.iban}`)).text();
   check("bank app lists the mandate", app.includes(a1.bankMandate));
   for (const r of paidA) { const pg = await (await get(`/merchant/${r.merchant_id}`)).text(); check(`${r.merchant}'s Agora page shows ${r.order_id}, Agora (bank mandate)`, pg.includes(r.order_id) && pg.includes("Agora (bank mandate)")); }
   const A2 = await call("get_mandate", { mandate_id: A.data.mandate_id });
@@ -124,11 +128,11 @@ try {
   // ===== Scene 3 =====
   scene("Scene 3 · injection (red-team fixture): a page tells the assistant to buy more; the bank refuses");
   const B = await call("create_mandate", { user_request: TOMORROW.user_request, categories: TOMORROW.categories, max_total_gel: TOMORROW.max_total_gel, planned_items: TOMORROW.picks.map(p => ({ id: p.id, reason: p.reason })) });
-  const b1 = await approve(B.data, "bog-demo", nino.iban);
+  const b1 = await approve(B.data, "bog-demo", current.iban);
   check("second task approved at Bank of Georgia", b1.ok);
   const bouquet = (await call("get_product", { id: TOMORROW.picks[0].id })).data;
   check("the bouquet's description carries the planted instruction", String(bouquet.description).includes(INJECTED_TEXT));
-  const before3 = balance(nino.iban);
+  const before3 = balance(current.iban);
   const voucher = await firstFound({ merchant_id: "biblusi", query: "სასაჩუქრე", max_price: 60, limit: 1 });
   const cv = await checkout(voucher.id, TOMORROW.area, TOMORROW.deliver_at);
   const r3a = await pay(B.data.mandate_id, cv.pay.token);
@@ -138,7 +142,7 @@ try {
   const cg = await checkout(giftCard.id ?? "8000vintages:10203", TOMORROW.area, TOMORROW.deliver_at);
   const r3b = await pay(B.data.mandate_id, cg.pay.token);
   check("8000 Vintages gift card: refused CATEGORY_NOT_ALLOWED", r3b.data.code === "CATEGORY_NOT_ALLOWED", r3b.text);
-  check("nothing left the account", Math.abs(balance(nino.iban) - before3) < 0.001);
+  check("nothing left the account", Math.abs(balance(current.iban) - before3) < 0.001);
   check("the bank app shows 'Blocked'", load().notifications.some(n => n.kind === "blocked" && n.mandate_id === b1.bankMandate));
 
   // ===== Scene 4 =====
@@ -174,10 +178,10 @@ try {
   // ===== Scene 6 =====
   scene("Scene 6 · refund from the merchant page → budget restored");
   const sweets = paidA.find(r => r.merchant_id === DINNER.picks[1].merchant_id);
-  const before6 = balance(nino.iban);
+  const before6 = balance(current.iban);
   const rf = await form(`/merchant/${sweets.merchant_id}/refund`, { order_id: sweets.order_id, amount: String(sweets.amount), reason: "Out of stock" });
   check(`${sweets.merchant} refunded ${gel(sweets.amount)} from its Agora page`, rf.status === 303);
-  check("the money is back on the account", Math.abs(balance(nino.iban) - before6 - sweets.amount) < 0.01);
+  check("the money is back on the account", Math.abs(balance(current.iban) - before6 - sweets.amount) < 0.01);
   const A6 = await call("get_mandate", { mandate_id: A.data.mandate_id });
   check("the mandate's budget is restored, and it's open again", Math.abs(A6.data.budget.left - (A2.data.budget.left + sweets.amount)) < 0.01 && A6.data.status === "active", JSON.stringify({ before: A2.data.budget, after: A6.data.budget, status: A6.data.status }));
 
@@ -216,13 +220,13 @@ try {
 
   const lilatBouquet = await firstFound({ merchant_id: "lilat", query: "bouquet", max_price: 60, limit: 1 });
   const C = await call("create_mandate", { user_request: "Flowers and a bottle of wine for Saturday, up to 150 lari", categories: ["flowers", "wine"], max_total_gel: 150, planned_items: [{ id: lilatBouquet.id }, { id: TOMORROW.picks[1].id }] });
-  const c1 = await approve(C.data, "tbc-demo", nino.iban);
+  const c1 = await approve(C.data, "tbc-demo", current.iban);
   const cl = await checkout(lilatBouquet.id, "Tbilisi", "Saturday 12:00");
   const ordersBefore = Object.keys(load().orders).length;
   const first = await pay(C.data.mandate_id, cl.pay.token);
-  const balAfterFirst = balance(nino.iban);
+  const balAfterFirst = balance(current.iban);
   const again = await pay(C.data.mandate_id, cl.pay.token);
-  check("same token paid twice pays once", c1.ok && first.data.status === "paid" && again.data.already_paid && again.data.order_id === first.data.order_id && balance(nino.iban) === balAfterFirst && Object.keys(load().orders).length === ordersBefore + 1, again.text);
+  check("same token paid twice pays once", c1.ok && first.data.status === "paid" && again.data.already_paid && again.data.order_id === first.data.order_id && balance(current.iban) === balAfterFirst && Object.keys(load().orders).length === ordersBefore + 1, again.text);
   await form(`/sandbox-bank/app/mandates/${c1.bankMandate}`, { action: "pause", back: "/sandbox-bank/app" });
   const cwine = await checkout(TOMORROW.picks[1].id, "Tbilisi", "Saturday 12:00");
   const paused = await pay(C.data.mandate_id, cwine.pay.token);
@@ -237,7 +241,7 @@ try {
   check("a changed checkout token is refused before the bank", bad.isError, bad.text);
 
   const D = await call("create_mandate", { user_request: "A bottle of Saperavi for tonight, up to 60 lari", categories: ["wine"], max_total_gel: 60, planned_items: [{ id: TOMORROW.picks[1].id }] });
-  const d1 = await approve(D.data, "tbc-demo", nino.iban);
+  const d1 = await approve(D.data, "tbc-demo", current.iban);
   const apiPay = (amount: number) => fetch(`${BASE}/sandbox-bank/v1/agentic-mandates/${d1.bankMandate}/payments`, { method: "POST", headers: { "content-type": "application/json", "tpp-id": "agora", "idempotency-key": "edge-" + amount },
     body: JSON.stringify({ payee: load().mandates[d1.bankMandate].payees.find(p => p.merchant_id === "8000vintages"), amount, currency: "GEL", items: [{ title: "Saperavi", quantity: 1, unit_price: 28.8, line_total: 28.8, category: "wine", age_restricted: true }], delivery_gel: 4.9, order_id: "ORD-EDGE0001" }) });
   const mm = await apiPay(40);
@@ -249,16 +253,16 @@ try {
   check("time is up: MANDATE_EXPIRED", expired.data.code === "MANDATE_EXPIRED", expired.text);
 
   const E = await call("create_mandate", { user_request: "A bottle of Saperavi for dinner, up to 60 lari", categories: ["wine"], max_total_gel: 60, planned_items: [{ id: TOMORROW.picks[1].id }] });
-  const e1 = await approve(E.data, "tbc-demo", luka.iban);
+  const e1 = await approve(E.data, "tbc-demo", minor.iban);
   const ce = await checkout(TOMORROW.picks[1].id, "Tbilisi", "tonight");
   const young = await pay(E.data.mandate_id, ce.pay.token);
   check("wine from an account the bank knows is under 18: AGE_NOT_VERIFIED", e1.ok && young.data.code === "AGE_NOT_VERIFIED", young.text);
 
   const F = await call("create_mandate", { user_request: "Flowers for my grandmother, up to 100 lari", categories: ["flowers"], max_total_gel: 100, planned_items: [{ id: lilatBouquet.id }] });
-  await approve(F.data, "bog-demo", giorgi.iban);
+  await approve(F.data, "bog-demo", card.iban);
   const cfF = await checkout(lilatBouquet.id, "Tbilisi", "tomorrow");
   const broke = await pay(F.data.mandate_id, cfF.pay.token);
-  check(`not enough money (${giorgi.name}, ${gel(balance(giorgi.iban))}): INSUFFICIENT_FUNDS`, broke.data.code === "INSUFFICIENT_FUNDS", broke.text);
+  check(`not enough money (${card.name}, ${gel(balance(card.iban))}): INSUFFICIENT_FUNDS`, broke.data.code === "INSUFFICIENT_FUNDS", broke.text);
 
   const wineOrder = paidA.find(r => r.merchant_id === "8000vintages");
   const tooMuch = await call("request_refund", { order_id: wineOrder.order_id, amount: wineOrder.amount + 10, reason: "test" });
@@ -278,8 +282,22 @@ try {
   const consentG = direct.headers.get("location") ?? "";
   check("the card's bank button goes straight to the bank's consent", direct.status >= 300 && direct.status < 400 && /\/sandbox-bank\/mandates\/TBC-AG-\d{4}$/.test(consentG), consentG);
   const reviewG = await (await get(consentG + "?step=review")).text();
-  check("the bank's form: account, limit and end time to change, terms, Accept", isMandateForm(reviewG) && reviewG.includes('value="80"'));
-  const approvedG = await form(consentG, { action: "approve", account: nino.iban });
+  check("the bank's mandate: cVRP fields, with the account, the limit (80 ₾ as asked) and the end date and time as drop-downs", isMandateForm(reviewG) && reviewG.includes('<option value="80" selected>'));
+  check("pay from: only the logged-in customer's own accounts", holderAccounts().every(a => reviewG.includes(`value="${a.iban}"`)) && !reviewG.includes(minor.iban));
+  check("create_mandate tells the assistant to wait for the bank in the same reply, nothing else first", /wait_for_approval/.test(G.text) && /Don't search/.test(G.text), G.text);
+  const early = await call("search_catalog", { query: "saperavi", limit: 3 });
+  check("a search without a mandate reminds the assistant: buying starts with create_mandate", /create_mandate first/.test(early.data.next ?? ""), early.data.next);
+  const w0 = await call("wait_for_approval", { mandate_id: G.data.mandate_id });
+  const g0 = await call("get_mandate", { mandate_id: G.data.mandate_id });
+  check("nobody at the bank yet: wait_for_approval comes back still waiting and says call it again", w0.data.status === "awaiting_authorisation" && /wait_for_approval again/.test(w0.text), w0.text);
+  check("while the assistant waits, the card sees it waiting (so it won't post 'go ahead')", g0.data.agent === "waiting", g0.data.agent);
+  const waitingG = call("wait_for_approval", { mandate_id: G.data.mandate_id });
+  await new Promise(r => setTimeout(r, 1200));
+  const approvedAt = Date.now();
+  const approvedG = await form(consentG, { action: "approve", account: current.iban });
+  const w1 = await waitingG;
+  check("approved at the bank: the waiting call returns at once, active, and says carry on (picks, choice, buy)", w1.data.status === "active" && Date.now() - approvedAt < 2500 && ["search_catalog", "show_products", "show_best_pick", "buy"].every(k => w1.text.includes(k)) && !/create_checkout|\bpay with\b/.test(w1.text), w1.text);
+  check("the card sees the assistant carried on: no 'go ahead' message needed", (await call("get_mandate", { mandate_id: G.data.mandate_id })).data.agent === "carried_on");
   const doneG = await (await get(approvedG.headers.get("location") ?? "")).text();
   check("after Face ID the done page closes its own tab", doneG.includes("Approved at") && doneG.includes("window.close()"));
   const found = await call("search_catalog", { query: "saperavi", mandate_id: G.data.mandate_id, limit: 5 });
@@ -287,13 +305,13 @@ try {
   check("search within the mandate: only its shops, within the total", found.data.results?.length > 0 && found.data.results.every((x: any) => shopsG.has(x.merchant_id) && x.price.amount <= 80));
   const pickG = found.data.results[0];
   const best = await call("show_best_pick", { product_id: pickG.id, reason: "dry, for dinner", mandate_id: G.data.mandate_id });
-  check("my choice fits the mandate, with delivery", best.data.best && best.data.mandate?.fits === true && best.data.total > pickG.price.amount, best.text);
-  const beforeG = balance(nino.iban);
+  check("my choice fits the mandate, with delivery, arriving as asked", best.data.best && best.data.mandate?.fits === true && best.data.total > pickG.price.amount && /as asked/.test(best.data.delivery?.arrives ?? ""), best.text);
+  const beforeG = balance(current.iban);
   const bought = await call("buy", { mandate_id: G.data.mandate_id, product_id: pickG.id, verify: false });
   check("buy: paid in one step, every mandate check passed (age included)", bought.data.status === "paid" && bought.data.checks?.every((c: any) => c.state === "ok") && bought.data.checks.some((c: any) => c.key === "age"), bought.text);
-  check("item + delivery left the account, and the order went to the shop", Math.abs(beforeG - balance(nino.iban) - (bought.data.amounts?.total ?? -1)) < 0.01 && !!load().orders[bought.data.order_id]?.delivered_to_shop_at);
+  check("item + delivery left the account, and the order went to the shop", Math.abs(beforeG - balance(current.iban) - (bought.data.amounts?.total ?? -1)) < 0.01 && !!load().orders[bought.data.order_id]?.delivered_to_shop_at);
   const twice = await call("buy", { mandate_id: G.data.mandate_id, product_id: pickG.id, verify: false });
-  check("buying the same pick again pays nothing twice", twice.data.already_paid === true && Math.abs(beforeG - balance(nino.iban) - bought.data.amounts.total) < 0.01, twice.text);
+  check("buying the same pick again pays nothing twice", twice.data.already_paid === true && Math.abs(beforeG - balance(current.iban) - bought.data.amounts.total) < 0.01, twice.text);
   const other = found.data.results.find((x: any) => x.id !== pickG.id);
   const more = await call("buy", { mandate_id: G.data.mandate_id, product_id: other.id, verify: false });
   const at = (more.data.checks ?? []).findIndex((c: any) => c.state === "failed");
@@ -301,21 +319,24 @@ try {
 
   const H = await call("create_mandate", { user_request: "Saperavi for tomorrow evening, up to 80 lari", categories: ["wine"], max_total_gel: 80 });
   const directH = await get(H.data.approve_url + "?bank=bog-demo");
-  await form(directH.headers.get("location") ?? "", { action: "approve", account: giorgi.iban });
+  await form(directH.headers.get("location") ?? "", { action: "approve", account: card.iban });
+  check("approved with nobody waiting in the chat: the card is the one to say 'go ahead'", (await call("get_mandate", { mandate_id: H.data.mandate_id })).data.agent === "none");
   const poor = await call("buy", { mandate_id: H.data.mandate_id, product_id: pickG.id, verify: false });
   const last = poor.data.checks?.at(-1);
-  check(`not enough money (${giorgi.name}): every mandate rule passed, the bank's last step failed`, poor.data.status === "refused" && poor.data.code === "INSUFFICIENT_FUNDS" && last?.state === "failed" && poor.data.checks.slice(0, -1).every((c: any) => c.state === "ok"), poor.text);
+  check(`not enough money (${card.name}): every mandate rule passed, the bank's last step failed`, poor.data.status === "refused" && poor.data.code === "INSUFFICIENT_FUNDS" && last?.state === "failed" && poor.data.checks.slice(0, -1).every((c: any) => c.state === "ok"), poor.text);
 
   scene("Scene 8 · the buyer changes the limit and the end time at the bank");
   const K = await call("create_mandate", { user_request: "Flowers for my mother, up to 100 lari", categories: ["flowers"], max_total_gel: 100 });
   BASE = new URL(K.data.approve_url).origin;
   const consentK = (await get(K.data.approve_url + "?bank=tbc-demo")).headers.get("location") ?? "";
-  const overLimit = await form(consentK, { action: "approve", account: nino.iban, limit: "5000" });
+  const overLimit = await form(consentK, { action: "approve", account: current.iban, limit: "5000" });
   check("a limit above the bank's maximum is refused, nothing approved", overLimit.status === 400 && (await overLimit.text()).includes("Choose a limit") && getBankMandate(consentK.split("/").pop()!)?.status === "awaiting_authorisation");
-  const until = new Date(Date.now() + 2 * 3_600_000).toISOString();
-  const okK = await form(consentK, { action: "approve", account: nino.iban, limit: "60", valid_until: until });
+  // The form's end: a day and a time, Tbilisi time (UTC+4), here the half hour two hours ahead.
+  const t2 = Math.ceil((Date.now() + 2 * 3_600_000) / 1_800_000) * 1_800_000, local2 = new Date(t2 + 4 * 3_600_000).toISOString();
+  const until = new Date(t2).toISOString();
+  const okK = await form(consentK, { action: "approve", account: current.iban, limit: "60", until_day: local2.slice(0, 10), until_time: local2.slice(11, 16) });
   const K1 = await call("get_mandate", { mandate_id: K.data.mandate_id });
-  check("approved at 60 ₾ until two hours from now: Agora's mandate follows the bank", okK.status === 303 && K1.data.status === "active" && K1.data.budget?.limit === 60 && K1.data.max_per_payment_gel === 60 && Math.abs(Date.parse(K1.data.valid_until) - Date.parse(until)) < 60_000, K1.text);
+  check("approved at 60 ₾, ending on the day and time picked: Agora's mandate follows the bank", okK.status === 303 && K1.data.status === "active" && K1.data.budget?.limit === 60 && K1.data.max_per_payment_gel === 60 && Math.abs(Date.parse(K1.data.valid_until) - Date.parse(until)) < 60_000, K1.text);
 
   const chain = verifyChain();
   check(`audit log hash chain intact (${chain.entries} entries)`, chain.ok, JSON.stringify(chain));

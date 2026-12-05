@@ -8,7 +8,8 @@ import { buildCheckout, quoteDelivery } from "./checkout.ts";
 import { checkLiveAll } from "./live.ts";
 import { searchProducts } from "./search.ts";
 import { paymentStatus, paymentStatusForCheckout, startPayment } from "../pay/orders.ts";
-import { createAgentMandate, findAgoraMandate, getAgentMandate, mandateText, payText, payUnderAgentMandate, refundOrder, revokeAgentMandate } from "../pay/agentic.ts";
+import { createAgentMandate, findAgoraMandate, getAgentMandate, mandateText, payText, payUnderAgentMandate, refundOrder, revokeAgentMandate, waitForApproval } from "../pay/agentic.ts";
+import { mandateFlow } from "../pay/config.ts";
 import { isVerified, mandateCategory, registryEntry } from "../pay/registry.ts";
 import { bestPick, bestPickText, buyText, buyUnderMandate } from "./buy.ts";
 import { withInjection } from "./redteam.ts";
@@ -88,7 +89,12 @@ export const TOOLS = {
         ...(hint ? { hint } : {}),
         // Repeated in every result because clients cache tool descriptions: the buyer should read
         // the answer first and see the cards below it, and a chat draws the cards where they're called.
-        ...(r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation (the buyer sees it), and only then call show_products as the very last step; after it, end your turn without another message. " + WRITING } : {}),
+        ...(mandateFlow()
+          // Agent payments: buying starts with the mandate; under it, picks, choice and payment follow.
+          ? { next: am
+              ? (r.total ? "Read the strongest few with get_product, then in this same reply: one short sentence and show_products with your top 3–5; your choice and why, then show_best_pick; one line that you're starting the payment, then buy." : "Nothing the mandate can pay for matches: try other words (each shop's catalog language) before telling the buyer.")
+              : "If the buyer asked you to BUY or get something, stop here: call create_mandate first (one approval at their bank), then wait_for_approval, and search again with its mandate_id. Without a mandate, only answer questions or give ideas." }
+          : r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation (the buyer sees it), and only then call show_products as the very last step; after it, end your turn without another message. " + WRITING } : {}),
       };
     },
   },
@@ -226,7 +232,7 @@ export const TOOLS = {
   // Paying under ONE bank mandate per task (flow "mandate" in data/payments.json): the buyer approves
   // once at their bank, then the assistant pays each shop. Listed only in that flow.
   create_mandate: {
-    description: "Ask the buyer's bank for ONE approval that covers this whole purchase task (a mandate, like a commercial variable recurring payment consent): what kinds of things, which shops, the most to spend in total and per payment, how many payments and until when. Call it FIRST, as soon as the buyer asks you to buy or get something, before searching: one short line before it, nothing else. Pass user_request: the buyer's OWN words, verbatim (their request plus their answers, such as the budget), and your draft: categories, max_total_gel (the amount the buyer said), valid_until (their deadline; left out = taken from their words), delivery_area (where they want it, if they said). The draft is checked against the buyer's words: a different amount, a category nobody asked for, or an end after their deadline is refused. Mandates made in a chat are capped (500 ₾ and 48 hours; standing: 300 ₾ a week or month); bigger ones are set up in the bank app. Payees default to every verified shop in those categories. The buyer sees a card with the mandate's fields and their bank; they approve with Face ID at the bank, and the card then posts 'Approved at my bank' by itself. Nothing is paid by this tool. Never ask for bank details.",
+    description: "Ask the buyer's bank for ONE approval that covers this whole purchase task (a mandate, like a commercial variable recurring payment consent): what kinds of things, which shops, the most to spend in total and per payment, how many payments and until when. Call it FIRST, as soon as the buyer asks you to buy or get something, before searching or reading any shop: one short line before it, nothing else. Pass user_request: the buyer's OWN words, verbatim (their request plus their answers, such as the budget), and your draft: categories, max_total_gel (the amount the buyer said), valid_until (their deadline; left out = taken from their words), delivery_area (where they want it, if they said). The draft is checked against the buyer's words: a different amount, a category nobody asked for, or an end after their deadline is refused. Mandates made in a chat are capped (500 ₾ and 48 hours; standing: 300 ₾ a week or month); bigger ones are set up in the bank app. Payees default to every verified shop in those categories. The buyer sees a card with the mandate's fields and their banks; they approve with Face ID at the bank while you wait: in the same reply, call wait_for_approval right after this. Nothing is paid by this tool. Never ask for bank details.",
     inputSchema: { type: "object", required: ["user_request", "categories"], properties: {
       user_request: { type: "string", description: "the buyer's own words, verbatim (request and answers), not a summary" },
       kind: { type: "string", enum: ["task", "standing"], description: "default 'task' (one purchase task). 'standing' only when the buyer asks for something regular, e.g. 'flowers every Friday'" },
@@ -241,6 +247,14 @@ export const TOOLS = {
       delivery_area: { type: "string", description: "where the buyer wants it delivered (city or Tbilisi district), only if they said; default Tbilisi" } } },
     writes: true,
     run: (ctx: Ctx, a: any) => createAgentMandate(ctx.products, ctx.merchants, Array.isArray(a?.merchant_ids) && a.merchant_ids.length ? a : { ...a, merchant_ids: payableShops(ctx, a?.delivery_area) }),
+    modelText: mandateText,
+  },
+
+  wait_for_approval: {
+    description: "Right after create_mandate, in the same reply: wait here while the buyer approves the mandate at their bank (the card opens it: Face ID, then the bank's form). Returns as soon as the bank answers, or after about 30 seconds still waiting: then call it again, with no text in between. When it's approved, carry on in the same reply without asking the buyer anything: search_catalog with the mandate_id, show_products, your choice with show_best_pick, then buy. Changes nothing.",
+    inputSchema: { type: "object", required: ["mandate_id"], properties: { mandate_id: { type: "string", description: "from create_mandate (AGM-…)" } } },
+    openWorld: true,
+    run: (_ctx: Ctx, a: any) => waitForApproval(a.mandate_id),
     modelText: mandateText,
   },
 
@@ -318,7 +332,7 @@ export const TOOLS = {
 /** Tools for paying one approval per payment (flow "pis"). Kept, but not listed in the mandate flow. */
 export const PAYMENT_TOOLS = new Set(["start_payment", "get_payment_status"]);
 /** Tools for paying under one bank mandate per task (flow "mandate"). */
-export const MANDATE_TOOLS = new Set(["create_mandate", "show_best_pick", "buy", "pay", "get_mandate", "revoke_mandate", "request_refund"]);
+export const MANDATE_TOOLS = new Set(["create_mandate", "wait_for_approval", "show_best_pick", "buy", "pay", "get_mandate", "revoke_mandate", "request_refund"]);
 
 /** Verified shops that state a delivery price for the buyer's area: the only ones a mandate can pay. */
 function payableShops(ctx: Ctx, area?: string) {

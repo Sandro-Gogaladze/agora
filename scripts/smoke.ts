@@ -34,7 +34,8 @@ console.log("tools:", tools.join(", "));
 // Agent payments ("flow": "mandate"): buying is create_mandate, then buy; the order card stays callable but unlisted.
 const AGENT = mandateFlow();
 check(["search_catalog", "show_products", "check_availability", "get_product", "get_merchant", AGENT ? "buy" : "create_checkout"].every(t => tools.includes(t)), "all six tools listed");
-if (AGENT) check(!tools.includes("create_checkout") && !tools.includes("pay") && tools.includes("create_mandate") && tools.includes("show_best_pick"), "agent payments: mandate, best pick and buy listed; the order card and pay unlisted");
+if (AGENT) check(!tools.includes("create_checkout") && !tools.includes("pay") && ["create_mandate", "wait_for_approval", "show_best_pick"].every(t => tools.includes(t)), "agent payments: mandate, waiting for the bank, best pick and buy listed; the order card and pay unlisted");
+if (AGENT) check(/create_mandate first/i.test(init.result.instructions ?? "") || /Mandate first/.test(init.result.instructions ?? ""), "agent payments: the instructions put the mandate first");
 
 console.log("\nsearch");
 const wine = await tool("search_catalog", { query: "saperavi qvevri", max_price: 50, limit: 5 });

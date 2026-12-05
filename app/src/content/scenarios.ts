@@ -43,7 +43,7 @@ export const heroStory: HeroStory = {
     until: "today 19:00",
     bank: "TBC Bank",
     ref: "TBC-AG-2613",
-    account: "Nino · ••0001",
+    account: "Sandro · ••0001",
     paidAt: "11:42",
     orders: [
       { productId: "songflowers-31062", deliveryGel: 10, orderId: "ORD-345E7AA7" },

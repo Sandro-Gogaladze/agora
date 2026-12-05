@@ -154,6 +154,10 @@ export interface AgoraMandate {
   created_at: string;
   updated_at: string;
   announced_active?: boolean;
+  // The assistant waiting in the chat (wait_for_approval) while the buyer is at the bank: until when it
+  // counts as waiting, and when it saw the approval and carried on. The card posts "go ahead" only if not.
+  agent_waiting_until?: string;
+  agent_carried_on_at?: string;
 }
 
 export interface State {

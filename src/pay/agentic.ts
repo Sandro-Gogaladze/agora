@@ -351,14 +351,16 @@ export async function payUnderAgentMandate(products: Product[], merchants: Merch
 }
 
 /** Paid = ordered: the paid order goes to the shop at once (sandbox: its Agora merchant page). */
-/** "today by 19:00 as asked (the shop says …)", or, when the shop's terms are later than that, says so. */
+/** "by tomorrow 19:00, as asked", or, when the shop's terms are later than that, says so. */
 function arrivalText(deliverAt: string | undefined, t: { a?: string; e?: string; z?: string }): string | undefined {
   const asked = deliverAt ? String(deliverAt).slice(0, 80) : undefined;
   if (!asked) return t.a;
   const by = deadlineIn(asked);
   if (by && t.a && t.e && Date.parse(t.e) > Date.parse(by)) return `${t.a} by the shop's terms, later than asked (${tbilisiTime(by)})`;
   if (by && t.a && t.z && Date.parse(t.z) > Date.parse(by)) return `${t.a} by the shop's terms, possibly later than asked (${tbilisiTime(by)})`;
-  return `${asked} as asked${t.a ? ` (the shop says ${t.a})` : ""}`;
+  // The shop can make it in time: the order asks for the buyer's time, so that's the one to tell them
+  // (the shop's own "within 1–2 hours" read like a second, conflicting arrival).
+  return `${asked}, as asked`;
 }
 
 function deliverToShop(o: Order) {
@@ -435,6 +437,35 @@ export function mandateChecks(am: AgoraMandate, before: { budget_left: number; p
 export async function getAgentMandate(id: string) {
   const { am, bank } = await mandateOrThrow(id);
   return mandateView(am, "get", bank);
+}
+
+// ---------- wait_for_approval: the assistant waits in the chat while the buyer is at the bank ----------
+// The whole purchase stays in the buyer's own turn: create_mandate, then this until the bank answers,
+// then picks, choice and payment. No message from the card is needed (a chat may ask the buyer to let an
+// app's message through, and treats a turn an app started as not the buyer's own).
+
+/** How long one call waits for the bank (a chat may cut longer tool calls), and how long after it the assistant still counts as waiting. */
+const WAIT_MS = () => Number(process.env.MANDATE_WAIT_MS) || 30_000;
+const WAIT_GRACE_MS = 20_000;
+/** After this long without an approval, the assistant stops waiting and the card takes over. */
+const WAIT_GIVE_UP_MS = 10 * 60_000;
+const isWaiting = (status: string) => status === "awaiting_bank" || status === "awaiting_authorisation";
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+export async function waitForApproval(id: string) {
+  let { am, bank } = await mandateOrThrow(id);
+  const ms = WAIT_MS(), end = Date.now() + ms;
+  const waitingUntil = (t: number) => update(s => { const x = s.agora_mandates[am.id]; if (x) x.agent_waiting_until = new Date(t).toISOString(); });
+  if (isWaiting(am.status)) waitingUntil(end + WAIT_GRACE_MS);
+  while (isWaiting(am.status) && Date.now() < end) {
+    await sleep(Math.min(1000, Math.max(0, end - Date.now())));
+    ({ am, bank } = await refreshAgora(load().agora_mandates[am.id] ?? am));
+  }
+  if (am.status === "active" && !am.agent_carried_on_at) {
+    update(s => { const x = s.agora_mandates[am.id]; if (x && !x.agent_carried_on_at) x.agent_carried_on_at = nowIso(); });
+    audit("agent", "approval_seen", `Assistant saw the approval at the bank and carries on in the chat`, { mandate_id: am.id });
+  }
+  return mandateView(load().agora_mandates[am.id] ?? am, "wait", bank);
 }
 
 export async function revokeAgentMandate(id: string, by: "agent" | "user" = "agent") {
@@ -556,7 +587,15 @@ function rowsFor(am: AgoraMandate, orders: Order[]) {
   return rows;
 }
 
-export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: Mandate | null) {
+// What the assistant does once the bank approved: everything else, in the same reply, asking nothing.
+const CARRY_ON = "carry on now, in this same reply, and ask the buyer nothing: " +
+  "a) search_catalog with this mandate_id (only what the mandate can pay for); get_product for the strongest few. Don't describe your searches. " +
+  "b) One short sentence, then show_products with your top 3–5, best first, a few words of reason each, and a short heading. " +
+  "c) Choose ONE yourself: two or three sentences on which and why (taste, price with delivery, arrival in time), then show_best_pick with it, the reason and the mandate_id. " +
+  "d) One short line that you're starting the payment, then buy with the mandate_id and the product_id: the buyer's bank checks it against the mandate and pays the shop, all inside the chat. " +
+  "e) One short line when it's paid (what, which shop, when it arrives); if refused, say why and follow its `next`.";
+
+export function mandateView(am: AgoraMandate, origin: "create" | "get" | "wait", bank?: Mandate | null) {
   const orders = Object.values(load().orders).filter(o => o.mandate_id === am.id).sort((a, b) => a.created_at.localeCompare(b.created_at));
   const limit = am.kind === "task" ? am.max_total_gel ?? 0 : am.period!.max_gel;
   const left = bank ? remaining(bank) : { budget_left: limit, payments_left: am.max_payments };
@@ -568,8 +607,14 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
   // Ended before the buyer approved it: nothing was ever allowed, so say that rather than "time is up".
   const endedUnapproved = am.status === "expired" && !bank?.authorised_at && !orders.some(o => o.status === "paid");
   const statusText = endedUnapproved ? `ran out of time (${tbilisiTime(am.valid_until)}) before it was approved` : STATUS_TEXT[am.status] ?? am.status;
+  // Is the assistant waiting in the chat for this approval (or did it already carry on)? The card says
+  // "go ahead" by itself only when neither: when the chat's reply ended before the buyer approved.
+  const agent = am.agent_carried_on_at ? "carried_on" : am.agent_waiting_until && Date.parse(am.agent_waiting_until) > Date.now() ? "waiting" : "none";
+  const waitedMin = Math.floor((Date.now() - Date.parse(am.created_at)) / 60_000);
+  const paidSoFar = orders.filter(o => o.status === "paid");
+  const demoLine = paymentsConfig().mode === "sandbox" ? " (a demo bank: Face ID is simulated, no real money)" : "";
   return {
-    mandate: true, origin, sandbox: paymentsConfig().mode === "sandbox",
+    mandate: true, origin, sandbox: paymentsConfig().mode === "sandbox", agent,
     mandate_id: am.id, status: am.status, status_text: statusText,
     ...(am.bank_id ? { bank: bankLabel(am.bank_id), bank_id: am.bank_id } : {}), ...(am.bank_mandate_id ? { bank_mandate_id: am.bank_mandate_id } : {}),
     ...(waiting ? { approve_url: `${publicBase()}/mandate/${am.id}` } : {}),
@@ -592,8 +637,15 @@ export function mandateView(am: AgoraMandate, origin: "create" | "get", bank?: M
     } } : {}),
     ...(origin === "get" ? { audit: auditFor({ mandate_id: am.id }, 10).map(e => ({ at: e.at, actor: e.actor, text: e.text })), ap2: { intent_mandate: ap2IntentMandate(am), cart_mandates: orders.filter(o => o.status === "paid").map(ap2CartMandate) } } : {}),
     next: waiting
-      ? "The buyer sees a card with the rules and 'Approve at your bank' below your text. In one line, ask them to approve it at their bank" + (paymentsConfig().mode === "sandbox" ? " (a demo bank: Face ID is simulated, no real money)" : "") + ". Then stop. Don't call pay until the mandate is active: the card posts 'Approved at my bank, go ahead' when it is, or the buyer tells you."
-      : am.status === "active" ? "Active: pay each shop now, one at a time, with no more approvals: create_checkout with that shop's items (delivery city, recipient, time, card text), then pay with its pay.token, the buyer's name, phone and delivery address, and age_confirmed for alcohol. If a payment is refused, follow its `next`."
+      ? origin === "create"
+        ? `The buyer sees the mandate card with their banks. In one short line, ask them to approve it with Face ID at their bank on the card${demoLine}. Then, in this same reply, call wait_for_approval with mandate_id ${am.id}: it returns when the bank answers. Don't search or do anything else until it's approved.`
+        : waitedMin >= WAIT_GIVE_UP_MS / 60_000
+          ? `Still not approved after ${waitedMin} minutes. Stop waiting: say in one line that you'll carry on as soon as they approve at their bank (the card tells you), and end your reply.`
+          : `Not approved yet: the buyer is still at their bank. Call wait_for_approval again now, with no text in between.`
+      : am.status === "active"
+        ? paidSoFar.length
+          ? `Active. Paid so far: ${paidSoFar.map(o => `${o.merchant} ${gel(o.total)}`).join(", ")}. Budget and payments left are above; buy again only for something the buyer asked for and hasn't got yet.`
+          : `Approved at the bank${am.bank_id ? " (" + bankLabel(am.bank_id) + ")" : ""}: ${mandateRules(am).join("; ")}. Now ${CARRY_ON}`
       : am.status === "paused" ? "Paused by the buyer in their bank app: don't pay until they resume it."
       : endedUnapproved ? `Its time ran out (${tbilisiTime(am.valid_until)}, Tbilisi time) before the buyer approved it, so nothing was paid. Tell them; if they still want it, ask whether a later time works and call create_mandate again.`
       : "The mandate is closed (" + statusText + "): no more payments under it.",

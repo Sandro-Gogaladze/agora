@@ -31,11 +31,12 @@ export interface PaymentsConfig {
   bank: { name: string; code: string };
   banks: BankConfig[];
   expiry_minutes: number;
-  test_buyers: { name: string; account: string; balance_gel: number; birth_year?: number; note?: string; phone?: string; address?: string }[];
+  /** The test bank's customers, each with one or more accounts. adult (or birth_year) is what the bank knows about their age. */
+  test_customers: { name: string; adult?: boolean; birth_year?: number; note?: string; phone?: string; address?: string; accounts: { name: string; account: string; balance_gel: number; note?: string }[] }[];
   merchants: Record<string, { iban: string; holder?: string }>;
 }
 
-const OFF: PaymentsConfig = { mode: "off", bank: { name: "Sandbox Bank", code: "ZZ" }, banks: [], expiry_minutes: 15, test_buyers: [], merchants: {} };
+const OFF: PaymentsConfig = { mode: "off", bank: { name: "Sandbox Bank", code: "ZZ" }, banks: [], expiry_minutes: 15, test_customers: [], merchants: {} };
 
 let cached: PaymentsConfig | null = null;
 export function paymentsConfig(): PaymentsConfig {
@@ -68,14 +69,27 @@ export function merchantAccount(merchantId: string, merchantName: string): { iba
   return { iban: georgianIban(c.bank.code, "2" + n.padStart(15, "0").slice(-15)), holder: `${merchantName} (test account)` };
 }
 
-export const buyerAccounts = () =>
-  paymentsConfig().test_buyers.map(b => ({ name: b.name, iban: georgianIban(paymentsConfig().bank.code, b.account), balance: b.balance_gel, note: b.note, birth_year: b.birth_year }));
+/** Every test account: name is the account's own name ("Current account"), holder the customer who owns it. */
+export const buyerAccounts = () => {
+  const c = paymentsConfig();
+  return (c.test_customers ?? []).flatMap(p => p.accounts.map(a => ({
+    name: a.name, holder: p.name, iban: georgianIban(c.bank.code, a.account), balance: a.balance_gel, note: a.note ?? p.note,
+    adult: p.adult ?? (p.birth_year != null && new Date().getUTCFullYear() - p.birth_year >= 18),
+  })));
+};
 
-/** The delivery details on file for a test buyer's account (sandbox profile), by IBAN. */
+/** The accounts of the customer who holds this one: the customer logged in at the bank (the first customer by default). */
+export function holderAccounts(iban?: string) {
+  const all = buyerAccounts();
+  const holder = (all.find(a => a.iban === iban) ?? all[0])?.holder;
+  return all.filter(a => a.holder === holder);
+}
+
+/** The delivery details on file for the holder of a test account (sandbox profile), by IBAN. */
 export function buyerProfile(iban: string | undefined): { name: string; phone?: string; address?: string } | undefined {
   const c = paymentsConfig();
-  const b = c.test_buyers.find(x => georgianIban(c.bank.code, x.account) === iban);
-  return b ? { name: b.name, ...(b.phone ? { phone: b.phone } : {}), ...(b.address ? { address: b.address } : {}) } : undefined;
+  const p = (c.test_customers ?? []).find(x => x.accounts.some(a => georgianIban(c.bank.code, a.account) === iban));
+  return p ? { name: p.name, ...(p.phone ? { phone: p.phone } : {}), ...(p.address ? { address: p.address } : {}) } : undefined;
 }
 
 // Where the bank's pages live: PUBLIC_URL if set, otherwise the address the HTTP server was reached at

@@ -49,7 +49,10 @@ export const CATEGORY_WORDS: Record<string, string> = {
 const catWord = (c: string) => CATEGORY_WORDS[c] ?? c.replace(/_/g, " ");
 
 function seed(s: State) {
-  for (const b of buyerAccounts()) if (!s.accounts[b.iban]) s.accounts[b.iban] = { holder: b.name, balance: b.balance, kind: "buyer" };
+  for (const b of buyerAccounts()) {
+    if (!s.accounts[b.iban]) s.accounts[b.iban] = { holder: b.holder, balance: b.balance, kind: "buyer" };
+    else s.accounts[b.iban].holder = b.holder;
+  }
 }
 
 // ---------- Create and authorise ----------
@@ -114,7 +117,6 @@ export function createMandate(r: CreateMandateRequest, bankId: string): { mandat
   return { mandateId: m.id, status: m.status, _links: { scaRedirect: { href: `${publicBase()}/sandbox-bank/mandates/${m.id}` }, self: { href: `/sandbox-bank/v1/agentic-mandates/${m.id}` } } };
 }
 
-const ageOf = (birthYear?: number) => birthYear ? new Date().getUTCFullYear() - birthYear : undefined;
 
 // Time passes: a mandate past its end expires, approved or not; an approval nobody gave in time is rejected.
 function refreshStatus(m: Mandate): boolean {
@@ -180,10 +182,9 @@ export function authoriseMandate(id: string, action: "approve" | "decline", debt
     const acct = s.accounts[iban];
     if (!acct || acct.kind !== "buyer") throw new MandateError(400, "FORMAT_ERROR", "Choose one of your accounts.");
     const buyer = buyerAccounts().find(b => b.iban === iban);
-    const age = ageOf(buyer?.birth_year);
     applyHolderEdits(m, edits);
     m.debtor = { iban, name: acct.holder };
-    m.age_verified_by_bank = age != null && age >= 18;
+    m.age_verified_by_bank = buyer?.adult === true;   // the bank knows its customer's age
     m.status = "active"; m.authorised_at = now();
     notify(s, m.debtor.iban, m.bank_id, "mandate", "Agent payments allowed", `${m.initiator.name} may pay ${m.payees.length === 1 ? m.payees[0].name : m.payees.length + " shops"} for you, up to ${limitText(m)}, until ${tbilisiTime(m.valid_until)}. Mandate ${m.id}.`, m.id);
     queueCallback(s, m, "mandate.authorised");

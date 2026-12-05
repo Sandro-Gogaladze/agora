@@ -74,11 +74,14 @@ Interbank payments become instant once Georgia's **instant payment system** runs
 ### The test bank
 The BOG and TBC previews both use "Sandbox Bank", bank code **ZZ** (no real Georgian bank uses it). Each screen is labelled as a demo.
 
+The payer is one customer, **Sandro Gogaladze**, with three accounts; the bank's screens show only his accounts. A second customer exists only for the under-18 test.
+
 | Test account | IBAN | Balance | Use it to |
 |---|---|---|---|
-| Test buyer Nino | GE20 ZZ10 0000 0000 0000 01 | 2,500.00 ₾ | pay any order |
-| Test buyer Giorgi | GE90 ZZ10 0000 0000 0000 02 | 30.00 ₾ | see a payment fail (not enough money) |
-| Test buyer Luka | GE63 ZZ10 0000 0000 0000 03 | 400.00 ₾ | under 18: the bank won't verify age for wine under a mandate |
+| Sandro Gogaladze · Current account | GE20 ZZ10 0000 0000 0000 01 | 2,500.00 ₾ | pay any order |
+| Sandro Gogaladze · Card account | GE90 ZZ10 0000 0000 0000 02 | 30.00 ₾ | see a payment fail (not enough money) |
+| Sandro Gogaladze · Savings account | GE63 ZZ10 0000 0000 0000 03 | 400.00 ₾ | a second account to choose |
+| Test customer Luka · Current account | GE36 ZZ10 0000 0000 0000 04 | 400.00 ₾ | under 18: the bank won't verify age for wine under a mandate (scripts only) |
 | Each shop | derived from its id, e.g. Alcozon GE83 ZZ20 3351 3921 0106 38 | starts at 0 | see the money and the order arrive |
 
 Pages: `/sandbox-bank` (accounts, "Start over"), `/pay/<order>` (shared bank selector), `/sandbox-bank/pay/<id>` (demo approval), `/sandbox-bank/accounts/<iban>`. JSON: `POST /sandbox-bank/v1/payments/domestic` (honours `TPP-Redirect-URI`), `GET …/<id>[/status]`.

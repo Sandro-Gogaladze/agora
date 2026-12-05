@@ -26,16 +26,21 @@ Card 1, the mandate: its fields as in a commercial VRP consent (total limit, max
 /mandate/AGM-…?bank=tbc-demo      straight to that bank (Agora's chooser page stays for other entries)
    │ POST /sandbox-bank/v1/agentic-mandates  → TBC-AG-… (awaiting_authorisation)
    ▼
-/sandbox-bank/mandates/TBC-AG-…   the bank's consent: Initiator, VRPType, ValidFrom/ToDateTime,
-   │                               MaximumIndividualAmount, PeriodicLimits, Currency, Reference,
-   │                               CreditorAccount (the shops), DebtorAccount (the buyer's account),
-   │                               SCA; then what the bank also checks → "Confirm with Face ID"
+   │ meanwhile, in the same reply: wait_for_approval(mandate_id), again while it says waiting
+   │ (each call waits up to 30 s for the bank): the assistant stays in the chat, in the buyer's own turn
    ▼
-Face ID (simulated) → mandate active → signed callback to Agora → /mandate/AGM-…/done, which
-   │ closes its own tab (the tab keeps one history entry from the chat to here, so browsers allow it)
+/sandbox-bank/mandates/TBC-AG-…   the bank: Face ID (logging in), then the mandate as a cVRP consent, field by
+   │                               field with its standard name (ConsentId, DebtorAccount, CreditorAccount,
+   │                               PeriodicLimits, MaximumIndividualAmount, ValidToDateTime, …). Drop-downs:
+   │                               the account (the customer's own accounts), the total limit, the end date
+   │                               and time (defaults: what the buyer asked); terms → "Authorise mandate"
+   ▼
+mandate active (with any limit or end the buyer changed) → signed callback to Agora →
+   │ /mandate/AGM-…/done, which closes its own tab (one history entry from the chat to here)
    │
-   │ the card sees "active" (get_mandate every 2 s), turns green and posts
-   │ "Approved at my bank (mandate AGM-…). Go ahead." by itself: the chat goes on, no typing
+   │ wait_for_approval returns at once: "active, carry on". The card turns green and posts nothing.
+   │ (Only if the assistant's reply ended before the approval does the card post
+   │ "Approved at my bank (mandate AGM-…). Go ahead." so the chat goes on anyway.)
    ▼
 search_catalog(mandate_id)        only what the mandate can pay: its shops and categories,
    │                               deliverable at a stated price, within the total with delivery
@@ -52,7 +57,7 @@ Card 4, buy(mandate_id, product_id): prices delivery to the buyer's area, checks
 Paid = ordered: the order goes to the shop (sandbox: its Agora merchant page, /merchant/<id>)
 ```
 
-After the mandate, the buyer does nothing: no second approval, no delivery or pickup choice, no form. Delivery goes to the address the buyer gave, else to the profile of the account that approved (sandbox: the test buyer's demo address). The same product is never paid twice under one mandate.
+After the mandate, the buyer does nothing: no second approval, no message to send or allow, no delivery or pickup choice, no form. Why the waiting: a chat may ask the buyer before letting an app's message start a new turn, and may treat a turn an app started as not the buyer's own (so it won't let that turn pay). Waiting inside the buyer's turn avoids both. Delivery goes to the address the buyer gave, else to the profile of the account that approved (sandbox: the account holder's demo address). The same product is never paid twice under one mandate.
 
 The older path still works and is what `scripts/demo-mandate.ts` scenes 1–6 play: picks first, `create_mandate` with `planned_items`, then `create_checkout` and `pay` per shop. In the mandate flow those two tools are callable but not listed, so assistants follow the four-card path.
 
@@ -63,6 +68,7 @@ The buyer can pause, resume or revoke the mandate in the bank app at any time (`
 | Tool | What it does |
 |---|---|
 | `create_mandate` | Drafts one task mandate from the buyer's own words, first; returns the mandate card with its fields and the bank buttons |
+| `wait_for_approval` | Waits (up to 30 s a call) while the buyer approves at their bank, so the whole purchase stays in the buyer's own turn; returns "active, carry on" the moment the bank approves. Read-only |
 | `show_best_pick` | The one pick the assistant chooses, as a card that stands out, with whether it fits the mandate |
 | `buy` | Buys one product under the active mandate in one step (delivery priced, item checked live, paid); the card shows each mandate check |
 | `get_mandate` | Status, rules, budget and payments left, each shop's order, the audit trail and the AP2-shaped objects (text only) |
@@ -92,7 +98,7 @@ With `"flow": "mandate"`, `start_payment` and `get_payment_status` are not liste
 
 ```json
 { "mandate_id": "AGM-627C3E", "checkout_token": "<pay.token from create_checkout>",
-  "payer": { "name": "Test buyer Nino", "phone": "555 000 001", "address": "1 Demo Street, Vake, Tbilisi" },
+  "payer": { "name": "Sandro Gogaladze", "phone": "555 000 001", "address": "1 Demo Street, Vake, Tbilisi" },
   "deliver_at": "today by 19:00", "age_confirmed": true }
 ```
 

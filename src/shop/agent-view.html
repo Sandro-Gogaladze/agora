@@ -205,7 +205,7 @@
     if (active) {
       act = el("div", { className: "banner ok" }, el("span", { className: "tick", textContent: "✓" }),
         el("div", {}, el("b", { textContent: "Approved with Face ID" + (bankName ? " at " + bankName : "") }),
-          el("div", { className: "sub", textContent: (d.bank_mandate_id ? "Mandate " + d.bank_mandate_id + " · " : "") + (can.message() ? "your assistant is finding the best options now" : "tell your assistant to go ahead") })));
+          el("div", { className: "sub", textContent: (d.bank_mandate_id ? "Mandate " + d.bank_mandate_id + " · " : "") + (d.agent === "waiting" || d.agent === "carried_on" || can.message() ? "your assistant is finding the best options now" : "tell your assistant to go ahead") })));
     } else if (waiting && (d.status === "awaiting_authorisation" || M.opened)) {
       act = el("div", { className: "banner wait" }, el("span", { className: "spin" }),
         el("div", {}, el("b", { textContent: "Confirm with Face ID" + (bankName ? " at " + bankName : "") }),
@@ -238,8 +238,12 @@
 
   // Follow the mandate until the bank says yes or no. The first answer is the baseline: a card reloaded
   // after the approval shows "Approved" but doesn't post "go ahead" a second time.
+  // The assistant normally waits in the chat (wait_for_approval) and carries on by itself the moment the
+  // bank approves: then the card posts nothing. Only if the assistant's reply ended before the approval
+  // ("agent": "none") does the card post "go ahead", so the chat continues anyway.
   function follow() {
     if (M.timer || !can.tools() || !M.d) return;
+    const stop = () => { clearInterval(M.timer); M.timer = -1; };
     const tick = async () => {
       try {
         const r = parse(await app.callServerTool({ name: "get_mandate", arguments: { mandate_id: M.d.mandate_id } }));
@@ -249,8 +253,12 @@
         const changed = r.status !== M.d.status;
         M.d = { ...M.d, ...r, banks: M.d.banks };
         if (changed || first) show(mandateCard());
-        if (r.status === "active" && M.baseline !== "active") announce();
-        if (!WAITING.includes(r.status)) { clearInterval(M.timer); M.timer = -1; }
+        if (r.status === "active" && M.baseline !== "active") {
+          if (r.agent === "carried_on") stop();
+          else if (!r.agent || r.agent === "none") { announce(); stop(); }
+          return;   // "waiting": the assistant is about to see it; look again on the next tick
+        }
+        if (!WAITING.includes(r.status)) stop();
       } catch { /* try again on the next tick */ }
     };
     M.timer = setInterval(tick, 2000);

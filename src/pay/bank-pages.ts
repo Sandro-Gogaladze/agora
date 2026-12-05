@@ -10,7 +10,7 @@ const gel = (n: number | string) => Number(n).toFixed(2) + " ₾";
 export const tbilisi = (iso: string) => new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Tbilisi", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 export interface BankPageContext { bankName: string; testCode: string; expiryMinutes: number }
-export interface TestAccount { name: string; iban: string; balance: number; note?: string }
+export interface TestAccount { name: string; holder?: string; iban: string; balance: number; note?: string }
 
 export function page(ctx: BankPageContext, title: string, body: string) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
@@ -87,8 +87,8 @@ export function homePage(ctx: BankPageContext, buyers: TestAccount[], shops: [st
   return page(ctx, "Test bank", `<div class="card"><div class="brand">${esc(ctx.bankName)}</div>
 <h1>A test bank for trying payments</h1>
 <p>Shopping assistants connected to Agent-Ready Georgia can pay shops from a bank account (open banking): the buyer approves in their bank and the money goes straight to the shop. This test bank plays the buyer's bank so the whole flow can be tried <b>without real money</b>.</p>
-<h2 style="font-size:17px;margin:16px 0 4px">Test buyers</h2>
-<table>${buyers.map(a => `<tr><td><a href="/sandbox-bank/accounts/${esc(a.iban)}">${esc(a.name)}</a><br><span class="muted">${esc(formatIban(a.iban))}${a.note ? " · " + esc(a.note) : ""}</span></td><td class="r">${gel(a.balance)}</td></tr>`).join("")}</table>
+<h2 style="font-size:17px;margin:16px 0 4px">Test accounts</h2>
+<table>${buyers.map(a => `<tr><td><a href="/sandbox-bank/accounts/${esc(a.iban)}">${esc(a.holder ? `${a.holder} · ${a.name}` : a.name)}</a><br><span class="muted">${esc(formatIban(a.iban))}${a.note ? " · " + esc(a.note) : ""}</span></td><td class="r">${gel(a.balance)}</td></tr>`).join("")}</table>
 ${shops.length ? `<h2 style="font-size:17px;margin:16px 0 4px">Shops that received test payments</h2><table>${shops.map(([iban, a]) => `<tr><td><a href="/sandbox-bank/accounts/${esc(iban)}">${esc(a.holder)}</a></td><td class="r">${gel(a.balance)}</td></tr>`).join("")}</table>` : ""}
 <p class="muted">One-time code for every approval: ${esc(ctx.testCode)}. Payments expire after ${ctx.expiryMinutes} minutes.</p>
 <form method="post" action="/sandbox-bank/reset"><button>Start over (original balances, no payments)</button></form></div>`);

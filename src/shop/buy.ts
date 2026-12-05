@@ -66,12 +66,13 @@ export async function bestPick(products: Product[], merchants: Merchant[], a: Be
     best: true,
     product: productCard(p, m),
     ...(a.reason ? { reason: String(a.reason).slice(0, 200) } : {}),
-    ...(q ? { delivery: { area: q.area, cost_gel: q.cost_gel, ...(q.arrives ? { arrives: q.arrives } : q.eta ? { arrives: q.eta } : {}), ...(q.misses_deadline ? { late: q.misses_deadline.text } : {}) } } : {}),
+    // Arrival: the buyer's own time when the shop can make it (as the payment card will say), else the shop's.
+    ...(q ? { delivery: { area: q.area, cost_gel: q.cost_gel, ...(am?.deadline && !q.misses_deadline ? { arrives: `${byDeadline(am)}, as asked` } : q.arrives ? { arrives: q.arrives } : q.eta ? { arrives: q.eta } : {}), ...(q.misses_deadline ? { late: q.misses_deadline.text } : {}) } } : {}),
     ...(total != null ? { total } : {}),
     ...(am ? { mandate: { id: am.id, status: am.status, limit: limitOf(am), left: leftOf(am, r!.bank).budget_left, fits: !problems.length, ...(problems.length ? { problems } : {}) } } : {}),
     next: am && problems.length
       ? `This pick doesn't fit the mandate (${problems.join("; ")}). Choose another of your picks that fits and call show_best_pick again.`
-      : am ? "Now, in the same reply, say in one short line that you're starting the order and payment, then call buy with the mandate_id and this product_id. Don't ask the buyer anything."
+      : am ? "Now, in the same reply, say in one short line that you're starting the payment, then call buy with the mandate_id and this product_id. Don't ask the buyer anything: approving the mandate at their bank was their go-ahead."
       : "Shown as the best pick.",
   };
 }

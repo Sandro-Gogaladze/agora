@@ -4,7 +4,7 @@
 // 8000 Vintages Saperavi. 75 + 70 + 35.65 = 180.65 ₾ with delivery, inside the 200 ₾ the buyer named.
 // If the catalog changes, the first in-stock product of the same shop and kind stands in (see pick()).
 //
-// The payer is a sandbox test buyer (the bank's "Test buyer Nino" account); no real person.
+// The payer is the test bank's first customer (data/payments.json), paying from their current account.
 
 import type { Product } from "../catalog/schema.ts";
 import { mandateCategory } from "./registry.ts";
@@ -35,7 +35,7 @@ export const TOMORROW = {
   area: "Saburtalo, Tbilisi",
 };
 
-export const DEMO_PAYER = { name: "Test buyer Nino", phone: "555 000 001", address: "1 Demo Street, Vake, Tbilisi" };
+export const DEMO_PAYER = { name: "Sandro Gogaladze", phone: "555 000 001", address: "1 Demo Street, Vake, Tbilisi" };
 
 /** The planned product, or the first in-stock one from the same shop and mandate category. */
 export function pick(products: Product[], p: { id: string; merchant_id: string; category: string }): Product | undefined {
