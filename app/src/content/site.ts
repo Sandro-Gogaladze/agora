@@ -49,6 +49,7 @@ export const SITE = {
  */
 export const NAV_LINKS = [
   { id: "how", href: "/#how-it-works", group: "shoppers" },
+  { id: "safety", href: "/#safety", group: "shoppers" },
   { id: "compare", href: "/#compare", group: "shoppers" },
   { id: "connect", href: "/#connect", group: "shoppers" },
   { id: "merchants", href: "/#merchants", group: "merchants" },
@@ -58,6 +59,7 @@ export const NAV_LINKS = [
 export const FOOTER_LINKS = {
   shoppers: [
     { id: "how", href: "/#how-it-works" },
+    { id: "safety", href: "/#safety" },
     { id: "compare", href: "/#compare" },
     { id: "connect", href: "/#connect" },
     { id: "faq", href: "/#faq" },
@@ -65,7 +67,7 @@ export const FOOTER_LINKS = {
   merchants: [
     { id: "merchants", href: "/#merchants" },
     { id: "onboarding", href: "/#onboarding" },
-    { id: "reports", href: "/#reports" },
+    { id: "orders", href: "/#orders" },
     { id: "pricing", href: "/#pricing" },
     { id: "book", href: "/#book" },
   ],

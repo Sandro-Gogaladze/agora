@@ -1,12 +1,12 @@
 "use client";
 
-import { Check, RefreshCw } from "lucide-react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { BadgeCheck, Check } from "lucide-react";
+import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CONNECTOR_URL } from "@/content/site";
 import { merchantDemo } from "@/content/merchants";
-import { fmt, t } from "@/i18n";
+import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
 
@@ -14,7 +14,7 @@ import { formatNumber } from "@/lib/format";
 const shopConnectorUrl = CONNECTOR_URL.replace(/\/mcp$/, `/m/${merchantDemo.shopId}/mcp`);
 
 /** Shared clock: starts when the onboarding row scrolls into view. */
-function useRowClock(end = 7000) {
+function useRowClock(end = 7500) {
   const ref = useRef<HTMLOListElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
   const reduced = useReducedMotion();
@@ -92,64 +92,60 @@ function ImportMock({ ms }: { ms: number }) {
   );
 }
 
+function VerifyMock({ ms }: { ms: number }) {
+  const m = t.merchants.onboarding.mock;
+  const done = ms > 3900 ? Math.min(m.verifyChecks.length, Math.floor((ms - 3900) / 380) + 1) : 0;
+  const verified = done === m.verifyChecks.length && ms > 3900 + m.verifyChecks.length * 380 + 150;
+  return (
+    <div className={cn(box, "flex flex-col justify-center gap-2")}>
+      <span className="flex items-center justify-between gap-2 text-[11px] text-fg-muted">
+        {m.verifyTitle}
+        <BadgeCheck className={cn("size-4 transition-colors duration-300", verified ? "text-accent" : "text-fg-subtle/40")} />
+      </span>
+      <ul className="flex flex-col gap-1.5">
+        {m.verifyChecks.map((c, i) => (
+          <li key={c} className="flex items-center gap-2 text-[11.5px]">
+            <span
+              className={cn(
+                "flex size-3.5 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
+                i < done ? "bg-accent text-on-accent" : "bg-surface-3",
+              )}
+            >
+              {i < done && <Check className="size-2.5" strokeWidth={3} />}
+            </span>
+            <span className={cn("truncate transition-colors duration-300", i < done ? "text-fg" : "text-fg-subtle")}>{c}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function LiveMock({ ms }: { ms: number }) {
+  const on = ms > 5800;
   return (
     <div className={cn(box, "flex flex-col justify-center gap-3")}>
       <span className="flex items-center gap-1.5 text-[11px] text-fg-muted">
-        <span className={cn("size-1.5 rounded-full", ms > 4000 ? "animate-pulse-dot bg-accent" : "bg-fg-subtle/40")} />
+        <span className={cn("size-1.5 rounded-full", on ? "animate-pulse-dot bg-accent" : "bg-fg-subtle/40")} />
         {t.merchants.onboarding.mock.liveIn}
       </span>
       <p className="text-[11px] text-fg-subtle">{t.merchants.onboarding.mock.yourLink}</p>
       <p
         className={cn(
           "truncate rounded-[8px] border px-2.5 py-2 font-mono text-[11px] transition-colors duration-500",
-          ms > 3900 ? "border-accent-line bg-accent-soft text-fg" : "border-line text-fg-subtle",
+          on ? "border-accent-line bg-accent-soft text-fg" : "border-line text-fg-subtle",
         )}
       >
         {shopConnectorUrl}
+      </p>
+      <p className={cn("text-[11px] text-accent-text transition-opacity duration-500", on ? "opacity-100" : "opacity-0")}>
+        ✓ {t.merchants.onboarding.mock.verified}
       </p>
     </div>
   );
 }
 
-function RefreshMock({ ms }: { ms: number }) {
-  const p = Math.min(1, Math.max(0, (ms - 4800) / 1600));
-  const r = 26;
-  const c = 2 * Math.PI * r;
-  return (
-    <div className={cn(box, "flex items-center gap-4")}>
-      <div className="relative size-16 shrink-0">
-        <svg viewBox="0 0 64 64" className="size-16 -rotate-90">
-          <circle cx="32" cy="32" r={r} fill="none" stroke="var(--surface-3)" strokeWidth="5" />
-          <circle
-            cx="32"
-            cy="32"
-            r={r}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeDasharray={c}
-            strokeDashoffset={c * (1 - 0.75 * p)}
-          />
-        </svg>
-        <motion.span
-          className="absolute inset-0 flex items-center justify-center text-fg-muted"
-          animate={{ rotate: p > 0 && p < 1 ? 360 : 0 }}
-          transition={{ duration: 1.6, ease: "easeInOut" }}
-        >
-          <RefreshCw className="size-4" />
-        </motion.span>
-      </div>
-      <div className="text-[12px]">
-        <p className="font-normal text-fg">{fmt(t.merchants.onboarding.mock.nextRefresh, { hours: merchantDemo.nextRefreshHours })}</p>
-        <p className="mt-1 text-fg-subtle">{t.merchants.onboarding.mock.lastRefresh}</p>
-      </div>
-    </div>
-  );
-}
-
-const mocks = [PasteMock, ImportMock, LiveMock, RefreshMock];
+const mocks = [PasteMock, ImportMock, VerifyMock, LiveMock];
 
 export function OnboardingSteps() {
   const { ref, ms } = useRowClock();

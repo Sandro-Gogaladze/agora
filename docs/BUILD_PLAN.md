@@ -121,6 +121,7 @@ Tick boxes as you go. Each milestone ends with something you can show.
 - [x] Website: the mandate story in the hero chat, Discover / Order / Pay, the checkout plugin, size-based tiers, "we never sell ranking"
 - [x] Docs: `docs/MANDATES.md`, `README.md`, `docs/DEMO.md`
 - [x] The chat in four cards: mandate first (its cVRP fields, the bank buttons), the bank tab closes itself after Face ID and the card carries on; then the top picks, my choice, and `buy`, whose card ticks the mandate checks green (`src/shop/agent-view.html`, `src/shop/buy.ts`)
+- [x] Website refresh: all 17 shops and real totals in the hero; "How it works" as the four-card flow (ask with a budget, approve at the bank, it finds and chooses, it pays); a "Safe by design" section (the bank's checks, the draft checked against the buyer's words, a planted instruction refused); merchants: verification in onboarding and a "Paid orders" section instead of the sample report. The chat mock-ups stay as they were until the new chat cards are final
 - [ ] Record the demo (screens at desktop and phone width)
 - [ ] Real: a bank that offers multi-payee mandates, through a licensed provider or our own NBG registration (`docs/PAYMENTS.md` §1)
 

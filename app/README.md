@@ -3,7 +3,7 @@
 The marketing site for Agora: a static, front-end-only site with no backend, no API calls and no real data.
 
 - **Stack:** Next.js 16 (App Router, static export), Tailwind CSS 4, Motion, Lucide icons.
-- **Pages:** one page, `/`, in two halves: **for shoppers** (how it works, compare, connect, FAQ), then **for merchants** on its own warmer background (onboarding, reports, pricing, sign-up form, FAQ). The header links to every main section and marks the one being read. `/privacy`, `/terms` and a 404 page; the old `/merchants` and `/pricing` addresses forward to their sections.
+- **Pages:** one page, `/`, in two halves: **for shoppers** (how it works in four steps, safe by design, compare, connect, FAQ), then **for merchants** on its own warmer background (onboarding with verification, inside the assistant, paid orders, Pay with Agora on the shop's own checkout, pricing, sign-up form, FAQ). The header links to every main section and marks the one being read. `/privacy`, `/terms` and a 404 page; the old `/merchants` and `/pricing` addresses forward to their sections.
 - **Themes:** dark (default) and light. The toggle is in the header and the choice is remembered.
 
 ## Run it locally
@@ -32,12 +32,12 @@ All sample content is in `src/content/`. To swap in real content, edit these fil
 | File | What's in it |
 |---|---|
 | `src/content/site.ts` | **Connector URL** (defined once), site URL, contact email, navigation (grouped by audience), footer links, the optional custom-logo path |
-| `src/content/shops.ts` | Shops and products: names, categories, product counts, last-updated times, prices, stock, product-page URLs, and the currency per shop |
-| `src/content/scenarios.ts` | The hero story (one conversation from question to paid order: answer, cards, basket, checkout, bank payment), the "Without vs With Agora" scenarios, their benefit rows and metrics |
+| `src/content/shops.ts` | Shops and products: names, categories, product counts, last-updated times, prices, stock, product-page URLs, and the currency per shop. The hero's shop and product totals are counted from it |
+| `src/content/scenarios.ts` | The hero story (one conversation from question to paid order under a bank mandate), the "How it works" story (mandate, bank, search, payment), the payment checked in "Safe by design", the "Without vs With Agora" scenarios, their benefit rows and metrics |
 | `src/content/assistants.ts` | Setup steps for each assistant (with links to the official docs), "check it worked" prompts, and the support table |
 | `src/content/pricing.ts` | Merchant pricing: the monthly range ($49–$149), what sets a merchant's price, and what's always included |
 | `src/content/faqs.ts` | FAQs for shoppers and for merchants (pricing questions included) |
-| `src/content/merchants.ts` | Merchant samples: onboarding demo, in-assistant example and the visibility-report numbers |
+| `src/content/merchants.ts` | Merchant samples: onboarding demo, in-assistant example and the sample paid orders |
 | `src/content/types.ts` | The shape of every content item |
 
 Interface text (headings, buttons, labels, form messages, legal page placeholders) is in **`src/i18n/en.ts`**.
@@ -98,8 +98,8 @@ src/
 - **Comparison metrics:** every value (`scenarios.ts`)
 - **Pricing:** the range, the factors and what's included (`pricing.ts`)
 - **Support table:** works / product cards per assistant (`assistants.ts`). It's based on each assistant's docs; confirm with your own tests.
-- **Merchant report numbers** (`merchants.ts`)
-- **Shops and products:** all fictional (`shops.ts`)
+- **Sample paid orders** (`merchants.ts`): the products and prices are 8000 Vintages' own; buyers, order ids, references and times are made up
+- **Shops and products:** real, from each shop's own website (`shops.ts`). Leonidas, Chocola, Parnasi and Palitra L have no logo file yet and show their initial; add one to `public/shops/` and set `logoSrc`
 - **Privacy and Terms text** (`legal.*` in `en.ts`)
 - **Merchant form:** validates and shows a success state but sends nothing. Hook up `onSubmit` in `src/components/sections/merchants/MerchantForm.tsx`.
 - **Draft copy to review:** FAQ answers and promises such as "daily refresh" and "reply within one working day"

@@ -4,6 +4,7 @@ import { Comparison } from "@/components/sections/home/Comparison";
 import { ConnectAssistant } from "@/components/sections/home/ConnectAssistant";
 import { Hero } from "@/components/sections/home/Hero";
 import { HowItWorks } from "@/components/sections/home/HowItWorks";
+import { Safety } from "@/components/sections/home/Safety";
 import { ShopMarquee } from "@/components/sections/home/ShopMarquee";
 import { WhyAgora } from "@/components/sections/home/WhyAgora";
 import { MerchantZone } from "@/components/sections/merchants/MerchantZone";
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The whole site on one page, in two halves: shoppers first (leads to: connect your assistant),
+ * The whole site on one page, in two halves: shoppers first (how it works, why it's safe, the
+ * comparison; leads to: connect your assistant),
  * then merchants on their own background (leads to: the sign-up form). The header links to
  * every main section of both.
  */
@@ -30,6 +32,7 @@ export default function HomePage() {
       <ShopMarquee />
       <WhyAgora />
       <HowItWorks />
+      <Safety />
       <Comparison />
       <ConnectAssistant />
       <Section id="faq" labelledBy="faq-title" className="border-t border-line">

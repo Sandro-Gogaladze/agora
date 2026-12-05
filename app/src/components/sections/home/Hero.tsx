@@ -3,7 +3,17 @@ import { AnimatedChat } from "@/components/chat/AnimatedChat";
 import { AudienceSwitch } from "@/components/ui/AudienceSwitch";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { shops, totalProducts } from "@/content/shops";
 import { t } from "@/i18n";
+import { formatNumber } from "@/lib/format";
+
+/** Headline numbers, from the shop data: shops, products, approvals, money held. */
+const stats = [
+  { value: formatNumber(shops.length), label: t.home.hero.stats.shops },
+  { value: formatNumber(Math.floor(totalProducts / 100) * 100) + "+", label: t.home.hero.stats.products },
+  { value: "1", label: t.home.hero.stats.approvals },
+  { value: "0 ₾", label: t.home.hero.stats.held },
+];
 
 /** The top of the page and of its shoppers' half. */
 export function Hero() {
@@ -39,6 +49,16 @@ export function Hero() {
             <ButtonLink href="#how-it-works" size="lg" variant="secondary">
               {t.home.hero.secondary}
             </ButtonLink>
+          </Reveal>
+          <Reveal delay={0.24}>
+            <dl aria-label={t.home.hero.statsLabel} className="mt-11 grid max-w-[34rem] grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse gap-1">
+                  <dt className="text-[12.5px] leading-snug text-fg-subtle">{s.label}</dt>
+                  <dd className="type-figure text-[1.625rem] leading-none text-fg tabular-nums">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
 

@@ -65,7 +65,7 @@ export type Product = {
 };
 
 /** The fields Agora's shops are grouped by on the site. */
-export type ShopField = "wine" | "flowers" | "books";
+export type ShopField = "wine" | "flowers" | "sweets" | "books";
 
 export type Shop = {
   id: string;

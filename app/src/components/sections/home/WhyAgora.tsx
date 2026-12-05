@@ -1,9 +1,9 @@
-import { Landmark, Search, ShoppingBasket } from "lucide-react";
+import { Landmark, RefreshCw, Search } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { t } from "@/i18n";
 
-const icons = [Search, ShoppingBasket, Landmark];
+const icons = [Search, RefreshCw, Landmark];
 
 /** The problem (shops are invisible to agents) and what Agora does about it. */
 export function WhyAgora() {

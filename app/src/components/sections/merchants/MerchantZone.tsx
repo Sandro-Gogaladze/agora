@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Radar, Store } from "lucide-react";
+import { ArrowRight, ChartColumn, Check, PackageCheck, Undo2, Wallet } from "lucide-react";
 import { ChatScreen } from "@/components/chat/ChatScreen";
 import { AgoraGlyph } from "@/components/chat/ChatParts";
 import { FAQ } from "@/components/faq/FAQ";
@@ -6,8 +6,8 @@ import { CheckoutPay } from "@/components/sections/merchants/CheckoutPay";
 import { MerchantForm } from "@/components/sections/merchants/MerchantForm";
 import { MerchantHeroVisual } from "@/components/sections/merchants/MerchantHeroVisual";
 import { OnboardingSteps } from "@/components/sections/merchants/OnboardingSteps";
+import { OrdersMock } from "@/components/sections/merchants/OrdersMock";
 import { PricingSection } from "@/components/sections/merchants/PricingSection";
-import { ReportMock } from "@/components/sections/merchants/ReportMock";
 import { AudienceSwitch } from "@/components/ui/AudienceSwitch";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,12 +16,12 @@ import { merchantFaqs } from "@/content/faqs";
 import { merchantChat } from "@/content/merchants";
 import { t } from "@/i18n";
 
-const benefitIcons = [Radar, Store];
+const orderIcons = [Wallet, PackageCheck, Undo2, ChartColumn];
 
 /**
  * The merchants' half of the page, set on its own warmer background so it reads as a separate part:
- * the pitch, onboarding, how buyers see the shop, paying on the shop's own checkout, reports, pricing,
- * the sign-up form and FAQ.
+ * the pitch, onboarding (link, import, verification), how buyers see the shop, the paid orders it gets,
+ * paying on the shop's own checkout, pricing, the sign-up form and FAQ.
  * "Book a call" and "See pricing" appear once, at the top; the form is the call to action.
  */
 export function MerchantZone() {
@@ -114,19 +114,16 @@ export function MerchantZone() {
         </div>
       </Section>
 
-      {/* Pay with Agora on the shop's own checkout */}
-      <CheckoutPay />
-
-      {/* What you get + reports */}
-      <Section id="reports" labelledBy="benefits-title" className="border-t border-line">
+      {/* Paid orders on the shop's Agora page */}
+      <Section id="orders" labelledBy="orders-title" className="border-t border-line">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
-            <SectionHeader id="benefits-title" eyebrow={m.benefits.eyebrow} title={m.benefits.title} lead={m.benefits.lead} />
+            <SectionHeader id="orders-title" eyebrow={m.orders.eyebrow} title={m.orders.title} lead={m.orders.lead} />
             <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-              {m.benefits.items.map((b, i) => {
-                const Icon = benefitIcons[i];
+              {m.orders.items.map((b, i) => {
+                const Icon = orderIcons[i];
                 return (
-                  <Reveal as="li" key={b.title} delay={i * 0.06}>
+                  <Reveal as="li" key={b.title} delay={(i % 2) * 0.06}>
                     <span className="flex size-9 items-center justify-center rounded-[10px] border border-line-strong bg-surface">
                       <Icon aria-hidden className="size-4 text-accent" />
                     </span>
@@ -138,10 +135,13 @@ export function MerchantZone() {
             </ul>
           </div>
           <Reveal delay={0.1} className="lg:pt-4">
-            <ReportMock />
+            <OrdersMock />
           </Reveal>
         </div>
       </Section>
+
+      {/* Pay with Agora on the shop's own checkout */}
+      <CheckoutPay />
 
       <PricingSection />
 

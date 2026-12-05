@@ -102,9 +102,9 @@ export const scenarios: Scenario[] = [
       { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
       { id: "choice", label: "Choice", without: "1 bottle from 1 shop", with: "84 matches from 4 wine shops, the best 3 picked" },
       { id: "tokens", label: "Tokens", without: "Many spent reading whole web pages, menus and ads included", with: "Far fewer: only clean product data from each shop" },
-      { id: "convenience", label: "Convenience", without: "You open the shops' sites and compare them yourself", with: "Ask once, then compare, choose and pay in the chat" },
+      { id: "convenience", label: "Convenience", without: "You open the shops' sites and compare them yourself", with: "Ask once, approve once; it chooses and pays" },
       { id: "visibility", label: "Visibility", without: "Only shops that rank high in a web search", with: "Every shop on Agora, small shops included" },
-      { id: "buy", label: "Buying", without: "Go to the shop's site and order yourself", with: "Basket and checkout right in the chat" },
+      { id: "buy", label: "Buying", without: "Go to the shop's site and order yourself", with: "Paid in the chat, under one bank approval" },
     ],
     metrics: [
       { id: "time", label: "Time to answer", without: "3 min 05 s", with: "15 s", placeholder: true },
@@ -161,9 +161,9 @@ export const scenarios: Scenario[] = [
       { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
       { id: "choice", label: "Choice", without: "1 bouquet from 1 florist", with: "51 matches from 4 florists, the best 3 picked" },
       { id: "tokens", label: "Tokens", without: "Many spent reading whole web pages, menus and ads included", with: "Far fewer: only clean product data from each shop" },
-      { id: "convenience", label: "Convenience", without: "You check florists, delivery times and prices yourself", with: "Ask once, then compare, choose and order in the chat" },
+      { id: "convenience", label: "Convenience", without: "You check florists, delivery times and prices yourself", with: "Ask once, approve once; it chooses and pays" },
       { id: "visibility", label: "Visibility", without: "Only shops that rank high in a web search", with: "Every shop on Agora, small shops included" },
-      { id: "buy", label: "Buying", without: "Order on the site or WhatsApp yourself", with: "Order prepared in the chat, card text included" },
+      { id: "buy", label: "Buying", without: "Order on the site or WhatsApp yourself", with: "Paid in the chat, delivered to your address" },
     ],
     metrics: [
       { id: "time", label: "Time to answer", without: "2 min 40 s", with: "14 s", placeholder: true },
@@ -221,7 +221,7 @@ export const scenarios: Scenario[] = [
       { id: "tokens", label: "Tokens", without: "Many spent reading whole web pages, menus and ads included", with: "Far fewer: only clean product data from each shop" },
       { id: "convenience", label: "Convenience", without: "You search each bookshop in Georgian yourself", with: "Ask in your language; titles are explained for you" },
       { id: "visibility", label: "Visibility", without: "Only shops that rank high in a web search", with: "Every shop on Agora, small shops included" },
-      { id: "buy", label: "Buying", without: "Search the shop's site and order yourself", with: "Basket and checkout right in the chat" },
+      { id: "buy", label: "Buying", without: "Search the shop's site and order yourself", with: "Paid in the chat, under one bank approval" },
     ],
     metrics: [
       { id: "time", label: "Time to answer", without: "2 min 10 s", with: "12 s", placeholder: true },
@@ -232,5 +232,21 @@ export const scenarios: Scenario[] = [
   },
 ];
 
-/** The product shown in the "You buy on the shop's site" step of How it works. */
-export const howItWorksProductId = "flowerstore-690faa298380ae5f767b35f5";
+/**
+ * The "How it works" story, step by step: the buyer's words become a mandate, the bank approves it,
+ * Agora searches the mandate's shops and the assistant pays its choice. The product, its price and
+ * the 4.90 ₾ Tbilisi delivery are 8000 Vintages' own; the bank, the mandate and the times are made up.
+ */
+export const howItWorksStory = {
+  maxGel: 80,
+  choiceProductId: "8000vintages-3003404",
+  deliveryGel: 4.9,
+  /** Shops in the search picture, in rows of two; the ones the mandate can't pay (not wine) stay dimmed. */
+  searchShopIds: ["8000vintages", "orbeliani", "flowerstore", "biblusi", "winedelivery", "wineland"],
+};
+
+/**
+ * The bank's checks on one payment, in the "Safe by design" section: the last order of the hero's
+ * dinner mandate (8000 Vintages, Malasi Saperavi 2022 with delivery), after the other two shops are paid.
+ */
+export const safetyOrderIndex = 2;

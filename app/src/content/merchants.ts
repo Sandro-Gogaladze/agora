@@ -1,10 +1,9 @@
 /**
- * The merchant page: onboarding demo, "inside the assistant" chat and the visibility
- * report mock-up.
+ * The merchant part of the page: onboarding demo, "inside the assistant" chat and the
+ * paid-orders mock-up.
  *
  * The onboarding demo and the chat use 8000 Vintages, the first shop Agora onboarded:
- * one pasted link, 1,442 wines imported. The report numbers are SAMPLE DATA (the report
- * itself isn't built yet).
+ * one pasted link, 1,442 wines imported. The orders are SAMPLE DATA (see below).
  */
 import type { ChatMessage } from "./types";
 
@@ -13,7 +12,6 @@ export const merchantDemo = {
   shopId: "8000vintages",
   url: "8000vintages.ge",
   importedProducts: 1442,
-  nextRefreshHours: 6,
   /** The two products shown in the merchant hero's chat window. */
   heroPickIds: ["8000vintages-4860115440018", "8000vintages-4860112290234"],
   /** Why each one is a pick, on its card. */
@@ -38,25 +36,27 @@ export const merchantChat: { prompt: string; messages: ChatMessage[] } = {
   ],
 };
 
-/** Visibility report mock-up. SAMPLE numbers: the report isn't built yet. */
-export const sampleReport = {
-  stats: [
-    { id: "shown", label: "Shown in answers", value: 12480, change: 18 },
-    { id: "views", label: "Product card views", value: 6912, change: 12 },
-    { id: "clicks", label: "Clicks to your site", value: 1936, change: 24 },
-    { id: "ctr", label: "Click-through rate", value: 15.5, unit: "%", change: 2.1 },
-  ],
-  /** Times shown per week, oldest first. */
-  weekly: [820, 1040, 980, 1310, 1420, 1690, 1880, 2140],
-  topProducts: [
-    { productId: "8000vintages-3001037", shown: 2410, clicks: 412 },
-    { productId: "8000vintages-4868403010028", shown: 1980, clicks: 301 },
-    { productId: "8000vintages-4860115440018", shown: 1460, clicks: 233 },
-  ],
-  byAssistant: [
-    { name: "Claude", share: 41 },
-    { name: "ChatGPT", share: 33 },
-    { name: "Gemini", share: 14 },
-    { name: "Others", share: 12 },
+/**
+ * The "Orders received via Agora" mock-up: a shop's Agora page after a day of agent payments.
+ * SAMPLE orders: the products, prices and 4.90 ₾ Tbilisi delivery are 8000 Vintages' own; the buyers,
+ * order ids, bank references and times are made up (the first is the hero's dinner order).
+ */
+export const sampleOrders = {
+  shopId: "8000vintages",
+  latest: {
+    id: "ORD-54F2A3BD",
+    productId: "8000vintages-3003404",
+    quantity: 1,
+    deliveryGel: 4.9,
+    paidAt: "11:42",
+    deliverTo: "Nino · 555 000 001 · Vake, Tbilisi",
+    when: "today by 19:00",
+    bank: "TBC Bank",
+    reference: "SBX-7Q2K9C",
+    checkedAt: "11:41",
+  },
+  earlier: [
+    { id: "ORD-2B71C04A", productId: "8000vintages-3001037", quantity: 2, deliveryGel: 4.9, paidAt: "10:15" },
+    { id: "ORD-9D3E1F65", productId: "8000vintages-4868403010028", quantity: 1, deliveryGel: 4.9, paidAt: "09:03" },
   ],
 };
