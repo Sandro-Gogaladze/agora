@@ -1,0 +1,502 @@
+@import "tailwindcss";
+
+/* Theme variants driven by <html data-theme="dark|light">. Dark is the primary theme. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================================================
+   1. Brand palette — from the Agora brand sheet ("Bone & Amber", two-tone).
+   The four hex values below are written on the sheet and used exactly.
+   The light-mode trio has no hex on the sheet; it is sampled from its light panel.
+   ========================================================================== */
+:root {
+  --brand-graphite: #0b0b0c; /* Graphite */
+  --brand-carbon: #161618; /* Carbon */
+  --brand-bone: #ece6da; /* Bone */
+  --brand-amber: #f2a93b; /* Amber */
+
+  --brand-paper: #f4f2ed; /* light-panel background (sampled) */
+  --brand-ink: #1a1917; /* light-panel ink: button + mark (sampled) */
+  --brand-amber-deep: #ba7d2d; /* light-panel amber crossbar (sampled) */
+}
+
+/* ============================================================================
+   2. Semantic tokens. Components only use these.
+   Neutral tints/shades are derived from the brand colours for surfaces,
+   borders and text states. Contrast notes are for body-size text.
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--brand-graphite);
+  --surface: var(--brand-carbon);
+  --surface-2: #1d1d1f;
+  --surface-3: #262628;
+  --line: rgb(236 230 218 / 0.09);
+  --line-strong: rgb(236 230 218 / 0.17);
+  --fg: var(--brand-bone); /* 15.7:1 on bg */
+  --fg-muted: #a39f97; /* ~7:1 on bg */
+  --fg-subtle: #85827b; /* ~5:1 on bg, 4.6:1 on surface */
+  --accent: var(--brand-amber); /* fills, marks, focus */
+  --accent-text: var(--brand-amber); /* 9.8:1 on bg */
+  --accent-soft: rgb(242 169 59 / 0.12);
+  --accent-line: rgb(242 169 59 / 0.4);
+  --on-accent: var(--brand-graphite);
+  --btn: var(--brand-bone);
+  --btn-hover: #f8f4ec;
+  --on-btn: var(--brand-graphite);
+  --ring: var(--brand-amber);
+  --grid: rgb(236 230 218 / 0.05);
+  --glow: rgb(242 169 59 / 0.16);
+  --scrim: rgb(11 11 12 / 0.72);
+  --shadow-card: 0 1px 0 0 rgb(236 230 218 / 0.05) inset, 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  --art-bg-a: #222224;
+  --art-bg-b: #141416;
+  --art-main: var(--brand-bone);
+  --art-accent: var(--brand-amber);
+  --art-shade: rgb(236 230 218 / 0.16);
+  /* "Without Agora": a muted coral for what goes wrong. Text use: 6.4:1 on bg. */
+  --neg: #e8806d;
+  --neg-soft: rgb(232 128 109 / 0.1);
+  --neg-line: rgb(232 128 109 / 0.32);
+  --pos: #7cc492;
+  --pos-line: rgb(124 196 146 / 0.45);
+  /* Links and highlights inside the assistant mock-ups (the chat app's own blue). */
+  --info: #8db4f5;
+  --info-line: rgb(141 180 245 / 0.55);
+  --info-soft: rgb(141 180 245 / 0.12);
+  /* Background of the "For merchants" part of the page: a warmer, lighter graphite. */
+  --zone: #16140f;
+  --zone-line: rgb(242 169 59 / 0.22);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--brand-paper);
+  --surface: #fbfaf7;
+  --surface-2: #efebe4;
+  --surface-3: #e6e1d6;
+  --line: rgb(26 25 23 / 0.1);
+  --line-strong: rgb(26 25 23 / 0.19);
+  --fg: var(--brand-ink); /* 15:1 on bg */
+  --fg-muted: #55544f; /* 6.8:1 on bg */
+  --fg-subtle: #6e6c68; /* 4.6:1 on bg */
+  --accent: var(--brand-amber-deep); /* fills/marks only: 3.1:1, so not for small text */
+  --accent-text: var(--brand-ink);
+  --accent-soft: rgb(186 125 45 / 0.13);
+  --accent-line: rgb(186 125 45 / 0.5);
+  --on-accent: var(--brand-graphite);
+  --btn: var(--brand-ink);
+  --btn-hover: #2c2b28;
+  --on-btn: var(--brand-paper);
+  --ring: var(--brand-amber-deep);
+  --grid: rgb(26 25 23 / 0.06);
+  --glow: rgb(186 125 45 / 0.14);
+  --scrim: rgb(244 242 237 / 0.78);
+  --shadow-card: 0 1px 2px rgb(26 25 23 / 0.05), 0 30px 60px -36px rgb(26 25 23 / 0.28);
+  --art-bg-a: #efebe3;
+  --art-bg-b: #e3ddd1;
+  --art-main: var(--brand-ink);
+  --art-accent: var(--brand-amber-deep);
+  --art-shade: rgb(26 25 23 / 0.12);
+  --neg: #a63d2b; /* 5.9:1 on bg */
+  --neg-soft: rgb(166 61 43 / 0.08);
+  --neg-line: rgb(166 61 43 / 0.3);
+  --pos: #2f7a47;
+  --pos-line: rgb(47 122 71 / 0.45);
+  --info: #2457c5;
+  --info-line: rgb(36 87 197 / 0.45);
+  --info-soft: rgb(36 87 197 / 0.08);
+  --zone: #ebe4d5;
+  --zone-line: rgb(186 125 45 / 0.35);
+}
+
+/* ============================================================================
+   3. Tailwind theme bridge
+   ========================================================================== */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-on-accent: var(--on-accent);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-on-btn: var(--on-btn);
+  --color-ring: var(--ring);
+  --color-neg: var(--neg);
+  --color-neg-soft: var(--neg-soft);
+  --color-neg-line: var(--neg-line);
+  --color-pos: var(--pos);
+  --color-pos-line: var(--pos-line);
+  --color-zone: var(--zone);
+  --color-info: var(--info);
+  --color-info-line: var(--info-line);
+  --color-info-soft: var(--info-soft);
+  --color-zone-line: var(--zone-line);
+
+  --color-graphite: var(--brand-graphite);
+  --color-carbon: var(--brand-carbon);
+  --color-bone: var(--brand-bone);
+  --color-amber: var(--brand-amber);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+
+  --shadow-card: var(--shadow-card);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+   4. Base
+   ========================================================================== */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+
+  html {
+    background: var(--bg);
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* No CSS smooth scrolling: it gets cut short on long jumps down the page. Links to sections are
+   animated by components/layout/SectionScroll.tsx instead. */
+
+/* Respect reduced motion for every CSS animation/transition on the site. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   5. Utilities
+   ========================================================================== */
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Faint grid used behind heroes (Vercel-ish), masked to fade at the edges. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Type scale (after ElevenLabs): light display headings, small regular text,
+   slightly open tracking on text, hierarchy by colour rather than weight.
+   -------------------------------------------------------------------------- */
+
+/* The amber label above a section title: what the section is about. Set larger and bolder
+   than body text so it reads at a glance. */
+@utility eyebrow {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  @media (width >= 640px) {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+/* Page titles (h1) and the opening title of each audience. */
+@utility type-display {
+  font-weight: 300;
+  font-size: 2.75rem;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  @media (width >= 640px) {
+    font-size: 3.5rem;
+    line-height: 1.04;
+  }
+  @media (width >= 1024px) {
+    font-size: 4.25rem;
+    line-height: 1.02;
+  }
+}
+
+/* The quieter line under a display title. */
+@utility type-subtitle {
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  @media (width >= 640px) {
+    font-size: 1.875rem;
+  }
+  @media (width >= 1024px) {
+    font-size: 2.125rem;
+  }
+}
+
+/* Section titles (h2). */
+@utility type-heading {
+  font-weight: 300;
+  font-size: 2.125rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  @media (width >= 640px) {
+    font-size: 2.625rem;
+    line-height: 1.08;
+  }
+  @media (width >= 1024px) {
+    font-size: 3rem;
+    line-height: 1.06;
+  }
+}
+
+/* Large figures: prices, metrics. */
+@utility type-figure {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Intro paragraphs. */
+@utility type-lead {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.01em;
+}
+
+@utility type-lead-lg {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.01em;
+  @media (width >= 640px) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+/* Card and item titles: same size as text, set apart by colour. */
+@utility type-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Descriptions inside cards and lists. */
+@utility type-body {
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0.01em;
+}
+
+@utility type-caption {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================================
+   6. Keyframes
+   ========================================================================== */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-line);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 48s linear infinite;
+}
+
+.animate-caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+.animate-flow {
+  animation: flow 1.2s linear infinite;
+}
+
+/* Assistant mock-ups: the pointer comes in to press a button; form fields fill in one by one. */
+@keyframes tap-in {
+  from {
+    opacity: 0;
+    transform: translate(16px, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tap {
+  animation: tap-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-field {
+  animation: field-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, var(--fg-muted) 0%, var(--fg) 50%, var(--fg-muted) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer {
+    color: var(--fg-muted);
+    background: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
