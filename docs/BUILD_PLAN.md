@@ -106,3 +106,22 @@ Tick boxes as you go. Each milestone ends with something you can show.
 - Self-serve onboarding for shop owners
 - Instagram and Telegram shops
 - The admin tools over HTTP, behind a login
+
+## M-GAIA — Approve once at your bank (hackathon, 5–6 Dec 2026)
+
+- [x] One bank mandate per task (cVRP-style, a list of payees): `create_mandate`, `pay`, `get_mandate`, `revoke_mandate`, `request_refund`; `"flow": "mandate"` hides `start_payment` and `get_payment_status`
+- [x] The draft checked against the buyer's own words (amount, categories, deadline); chat caps (500 ₾, 48 h)
+- [x] The bank's hard checks with reason codes; Agora's declared categories; refunds to the account that paid
+- [x] Merchant registry: real shop identity, sandbox IBANs and checks
+- [x] Bank screens (BOG and TBC demo): chooser, consent, Face ID, the bank app (pause, resume, revoke, notifications, demo decline), standing mandates
+- [x] Signed callbacks with retries; the hash-chained audit log; the control room
+- [x] Paid = ordered: each shop's Agora page with its paid orders and refunds
+- [x] The task card in the chat view: rules, budget, each shop's payment, the receipt
+- [x] Recording kit: `scripts/demo-mandate.ts` (49 checks), the `/demo` storyboard with autoplay, the "Pay with Agora" extension for 8000vintages.ge and extra.ge (concept)
+- [x] Website: the mandate story in the hero chat, Discover / Order / Pay, the checkout plugin, size-based tiers, "we never sell ranking"
+- [x] Docs: `docs/MANDATES.md`, `README.md`, `docs/DEMO.md`
+- [ ] Record the demo (screens at desktop and phone width)
+- [ ] Real: a bank that offers multi-payee mandates, through a licensed provider or our own NBG registration (`docs/PAYMENTS.md` §1)
+
+**Done when:** `node scripts/demo-mandate.ts` and `node scripts/smoke.ts` pass, and the demo is recorded.
+
