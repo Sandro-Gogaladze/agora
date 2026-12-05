@@ -20,7 +20,7 @@ import { consentPage, mandateChooserPage } from "./mandate-pages.ts";
 import { registryEntry, isVerified, payeeOf } from "./registry.ts";
 import { readAudit, resetAudit, verifyChain } from "./audit.ts";
 import { beginMandateAtBank, createAgentMandate, payUnderAgentMandate, refundOrder, tbilisiTime } from "./agentic.ts";
-import { CATEGORY_WORDS, remaining } from "./mandates.ts";
+import { CATEGORY_WORDS, refreshMandates, remaining } from "./mandates.ts";
 import { resetSandbox } from "./bank.ts";
 import { DEMO_PAYER, DINNER, pick } from "./demo-scenario.ts";
 import { loadCatalog, loadMerchants } from "../catalog/store.ts";
@@ -103,6 +103,7 @@ function merchantPage(mid: string) {
 // ---------- Control room ----------
 
 function controlFeed() {
+  refreshMandates();   // show "ended" once a mandate's time is up, not only after someone opens it
   const s = load();
   const audit = readAudit();
   return {

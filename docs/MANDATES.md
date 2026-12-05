@@ -99,7 +99,11 @@ A refusal looks the same with `"paid": false, "status": "refused", "code": "BANK
 
 Before anything reaches the bank, Agora checks the assistant's **draft** against the buyer's **own words**: `create_mandate` takes the buyer's request word for word, and refuses a limit the buyer didn't say, a category nobody asked for, or an end time after their deadline. This stops an assistant (or text planted on a web page) from widening the mandate.
 
-**Chat caps:** a mandate made in a chat is at most 500 ₾ and 48 hours (`data/payments.json → mandates.chat_caps`). Anything bigger is set up in the bank app itself (`/sandbox-bank/app/new`).
+**Chat caps:** a mandate made in a chat is at most 500 ₾ and 48 hours (`data/payments.json → mandates.chat_caps`). Anything bigger is set up in the bank app itself (`/sandbox-bank/app/new`). It also needs at least 15 minutes (`task_min_minutes`): asked at 18:58 for "by 19:00", the assistant is told it's too late, rather than getting a mandate that ends before anything is paid.
+
+**Time runs out, approved or not:** a request the buyer never approves ends at its end time, at Agora (`awaiting_bank`) and at the bank (`awaiting_authorisation`). The approval link then says the request has ended and nothing was paid, and `get_mandate` tells the assistant to ask for a new time. Lists (the bank app, the control room) show a mandate as ended once its time is up, not only after someone opens it.
+
+**On time or not:** `create_checkout` compares each shop's own delivery terms with the time the buyer asked for (`deliver_at`). A shop that can't make it gets `delivery.misses_deadline` (`certain: true`), one that may not gets `certain: false`; the order card shows "later than today 19:00" or "may be after today 19:00", and the assistant is told to say so before anything is paid. A payment made anyway is recorded as "later than asked", never "as asked".
 
 **Who can be paid:** only shops in `data/merchant-registry.json` whose three checks pass and whose agreement is signed. The shops' names, sectors and legal details are real, copied from each shop's own site. The IBANs, the checks and the agreement are sandbox values (`test: true`). No shop has signed anything with Agora.
 
@@ -139,6 +143,7 @@ Before anything reaches the bank, Agora checks the assistant's **draft** against
 | `DRAFT_CATEGORY_MISMATCH` | A planned item outside the mandate's categories |
 | `DRAFT_EXPIRY_AFTER_DEADLINE` | The mandate would outlast the buyer's deadline |
 | `BAD_EXPIRY` | `valid_until` isn't a future date-time |
+| `TOO_LATE` | Less than 15 minutes until the mandate would end: too soon to approve, pay and deliver |
 | `OVER_CHAT_LIMIT` | Over the chat caps: the buyer sets it up in the bank app |
 | `SHOP_NOT_VERIFIED`, `NO_PAYEES` | The shop can't be paid under a mandate / no verified shop sells it |
 | `PLAN_OVER_BUDGET` | The planned items already cost more than the limit |

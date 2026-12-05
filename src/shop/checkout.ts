@@ -10,6 +10,7 @@ import { mandateFlow, merchantAccount, paymentsConfig, paymentsOn } from "../pay
 import { mandateCategory } from "../pay/registry.ts";
 import { formatIban } from "../pay/iban.ts";
 import { signCheckout } from "../pay/orders.ts";
+import { deadlineIn, tbilisiTime } from "../lib/when.ts";
 
 export interface CheckoutArgs {
   items: { id: string; quantity?: number }[];
@@ -126,6 +127,8 @@ export interface DeliveryQuote {
   cost_note?: string;
   eta?: string;
   arrives?: string;                   // estimate, in Tbilisi time
+  misses_deadline?: { by: string; certain: boolean; text: string };   // later than the time the buyer asked for
+  window?: { earliest: string; latest: string };                      // internal: signed into pay.token, not shown
   free_over_gel?: number;
   free_delivery_gap_gel?: number;     // add this much to get free delivery
   below_minimum_gel?: number;         // the order is this much below the shop's minimum for delivery
@@ -139,7 +142,7 @@ function tierPrice(rule: DeliveryRule, items: number) {
 
 const describe = (r: DeliveryRule) => `${r.area}: ${r.price_gel === 0 ? "free" : r.price_gel == null ? "price on request" : r.price_gel + " ₾"}, ${r.eta}`;
 
-export function quoteDelivery(m: Merchant, area: string, itemCount: number, subtotal: number, now = new Date()): DeliveryQuote | null {
+export function quoteDelivery(m: Merchant, area: string, itemCount: number, subtotal: number, now = new Date(), deliverAt?: string): DeliveryQuote | null {
   const { city, district } = placeOf(area);
   const rules = m.delivery ?? [];
   const named = rules.filter(r => hasPhrase(r.area, city) || (district ? hasPhrase(r.area, district) : false));
@@ -166,13 +169,15 @@ export function quoteDelivery(m: Merchant, area: string, itemCount: number, subt
     if (subtotal >= rule.free_over_gel) { cost = 0; costNote = `free over ${rule.free_over_gel} ₾`; }
     else gap = round(rule.free_over_gel - subtotal);
   }
+  const when = arrival(rule, now), late = deadlineCheck(when, deliverAt, now);
   return {
     method: "delivery",
     area: rule.area,
     cost_gel: cost,
     ...(costNote ? { cost_note: costNote } : {}),
     eta: rule.eta,
-    ...(arrivalEstimate(rule, now) ? { arrives: arrivalEstimate(rule, now) } : {}),
+    ...(when ? { arrives: when.label, window: { earliest: when.earliest.toISOString(), latest: when.latest.toISOString() } } : {}),
+    ...(late ? { misses_deadline: late } : {}),
     ...(rule.free_over_gel != null ? { free_over_gel: rule.free_over_gel } : {}),
     ...(gap ? { free_delivery_gap_gel: gap } : {}),
     ...(short ? { below_minimum_gel: short } : {}),
@@ -204,28 +209,58 @@ function tbilisiParts(d: Date) {
 
 /** A short estimate like "today by 18:40", "tomorrow" or "by Thu 4 Dec", or undefined when the terms don't say. */
 export function arrivalEstimate(rule: DeliveryRule, now = new Date()): string | undefined {
+  return arrival(rule, now)?.label;
+}
+
+// The start of a Tbilisi day, `offset` days from the one `d` falls in (Tbilisi is UTC+4 all year).
+const dayStart = (d: Date, offset = 0) => { const t = new Date(d.getTime() + 4 * 3_600_000); return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + offset, -4)); };
+
+/**
+ * The estimate, and the window it gives: the earliest the order can arrive, and the latest. Terms that
+ * name only a day ("tomorrow", "3–4 working days") give that day's start, since they promise no time.
+ */
+function arrival(rule: DeliveryRule, now: Date): { label: string; earliest: Date; latest: Date } | undefined {
   const text = `${rule.eta} ${rule.note ?? ""}`;
   const local = tbilisiParts(now);
   const cut = text.match(/\b(after|before|until)\s+(\d{1,2}):(\d{2})/i);
   const pastCutoff = cut ? local.minutes > Number(cut[2]) * 60 + Number(cut[3]) : false;
+  const day = (d: Date) => new Date(Math.max(now.getTime(), d.getTime()));
 
   const days = text.match(/(\d+)\s*(?:[–-]\s*(\d+)\s*)?working days?/i);
   if (days) {
-    let n = Number(days[2] ?? days[1]) + (pastCutoff ? 1 : 0);
-    const d = new Date(now);
-    while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); const wd = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short" }).format(d); if (wd !== "Sat" && wd !== "Sun") n--; }
-    return `by ${tbilisiParts(d).label}`;
+    const workingDay = (n: number) => {
+      const d = new Date(now);
+      while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); const wd = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short" }).format(d); if (wd !== "Sat" && wd !== "Sun") n--; }
+      return d;
+    };
+    const last = workingDay(Number(days[2] ?? days[1]) + (pastCutoff ? 1 : 0));
+    return { label: `by ${tbilisiParts(last).label}`, earliest: day(dayStart(workingDay(Number(days[1]) + (pastCutoff ? 1 : 0)))), latest: day(dayStart(last)) };
   }
   const hours = text.match(/(\d+)\s*(?:[–-]\s*(\d+)\s*)?hours?/i);
   const mins = text.match(/(\d+)\s*(?:[–-]\s*(\d+)\s*)?min/i);
   const add = hours ? Number(hours[2] ?? hours[1]) * 60 : mins ? Number(mins[2] ?? mins[1]) : null;
-  if (add != null && add <= 6 * 60) {
-    if (pastCutoff) return "tomorrow";
+  const first = hours ? Number(hours[1]) * 60 : mins ? Number(mins[1]) : null;
+  const tomorrow = { label: "tomorrow", earliest: dayStart(now, 1), latest: dayStart(now, 1) };
+  if (add != null && first != null && add <= 6 * 60) {
+    if (pastCutoff) return tomorrow;
     const at = new Date(now.getTime() + add * 60_000);
     const p = tbilisiParts(at);
-    return p.label === local.label ? `today by ${p.hm}` : `by ${p.hm} tomorrow`;
+    return { label: p.label === local.label ? `today by ${p.hm}` : `by ${p.hm} tomorrow`, earliest: new Date(now.getTime() + first * 60_000), latest: at };
   }
-  if (/same[- ]day/i.test(text)) return pastCutoff ? "tomorrow" : "today";
+  if (/same[- ]day/i.test(text)) return pastCutoff ? tomorrow : { label: "today", earliest: now, latest: now };
+  return undefined;
+}
+
+/**
+ * Whether an arrival window meets the buyer's deadline ("today by 19:00", in their words). Says nothing
+ * when the deadline or the shop's terms give no time to compare.
+ */
+export function deadlineCheck(window: { label: string; earliest: Date; latest: Date } | undefined, deliverAt: string | undefined, now = new Date()) {
+  const by = deliverAt ? deadlineIn(deliverAt, now) : undefined;
+  if (!window || !by) return undefined;
+  const t = Date.parse(by), byText = tbilisiTime(by);
+  if (window.earliest.getTime() > t) return { by: byText, certain: true, text: `The buyer wants it by ${byText}; by the shop's terms it arrives ${window.label}, which is later.` };
+  if (window.latest.getTime() > t) return { by: byText, certain: false, text: `The buyer wants it by ${byText}; the shop's terms say ${window.label}, so it may be later.` };
   return undefined;
 }
 
@@ -275,7 +310,7 @@ function payOption(mid: string, m: Merchant | undefined, items: { id: string; qu
   const verifiedLiveAt = live.every(Boolean) ? live.sort().at(-1) : undefined;
   const way = delivery.method === "pickup" ? delivery.area : `Delivery: ${delivery.area}`;
   const signed = signCheckout(mid, items.map(i => ({ id: i.id, quantity: i.quantity, unit: i.unit_price.amount, category: i.category })), delivery.cost_gel, total,
-    { verified_live_at: verifiedLiveAt, arrives: delivery.arrives ?? delivery.eta, way });
+    { verified_live_at: verifiedLiveAt, arrives: delivery.arrives ?? delivery.eta, way, window: delivery.window });
   const payee = merchantAccount(mid, m.name);
   const mandate = mandateFlow();
   return {
@@ -288,6 +323,9 @@ function payOption(mid: string, m: Merchant | undefined, items: { id: string; qu
 }
 
 // --- The checkout itself ----------------------------------------------------------------------
+
+// What the buyer and the assistant see of a quote: the arrival window is only for the pay token.
+const shown = ({ window: _w, ...q }: DeliveryQuote) => q;
 
 export async function buildCheckout(products: Product[], merchants: Merchant[], a: CheckoutArgs) {
   // One line per product: repeated ids add up, quantities are whole numbers from 1 to 99.
@@ -344,7 +382,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
     // Delivery to the buyer's city, or pickup where the shop offers it (free, so the amount is known).
     const pickup = pickupOf(m);
     const pickingUp = a.fulfilment === "pickup" && !!pickup;
-    const delivery = pickingUp ? pickupQuote(pickup!, a.pickup_point) : m && a.delivery_area ? quoteDelivery(m, a.delivery_area, count, subtotal, now) : null;
+    const delivery = pickingUp ? pickupQuote(pickup!, a.pickup_point) : m && a.delivery_area ? quoteDelivery(m, a.delivery_area, count, subtotal, now, a.deliver_at) : null;
     const draft = m ? whatsappDraft(m, items.map(i => ({ title: i.title, quantity: i.quantity, unit: i.unit_price.amount, url: i.url })), subtotal, a, pickingUp ? delivery!.point : undefined) : undefined;
     // The payment for what was asked, and, where the shop offers pickup, one for collecting it instead,
     // so the order card can switch to pickup without preparing the order again.
@@ -360,7 +398,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       // What the order card asks before payment: delivery or pickup, then the details this shop needs.
       pickup: pickup ? { available: true, points: pickup.points, ...(pickup.note ? { note: pickup.note } : {}), ...(pickupPay ? { pay: pickupPay } : {}) } : { available: false },
       fields: checkoutFields(m),
-      delivery: delivery ?? (a.delivery_area
+      delivery: (delivery && shown(delivery)) ?? (a.delivery_area
         ? { area: a.delivery_area, cost_gel: null, cost_note: `${m?.name ?? mid} lists no delivery for ${a.delivery_area}; see the options`, other_options: (m?.delivery ?? []).map(describe) }
         : { area: "not given", cost_gel: null, cost_note: "Ask the buyer which city (and Tbilisi district) to deliver to.", other_options: (m?.delivery ?? []).map(describe) }),
       total: { amount: round(subtotal + (delivery?.cost_gel ?? 0)), currency: "GEL", delivery_included: delivery?.cost_gel != null },
@@ -393,6 +431,8 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       problems.length ? "Some items can't be bought now (see problems): offer alternatives with search_catalog." : "",
       checkouts.some(c => (c.delivery.free_delivery_gap_gel ?? Infinity) <= 60) ? "Free delivery is within 60 ₾ for at least one shop (free_delivery_gap_gel): you may suggest one more item to reach it." : "",
       checkouts.some(c => c.delivery.below_minimum_gel) ? "At least one shop won't deliver an order this small (below_minimum_gel): say so, and suggest adding items or picking up." : "",
+      checkouts.some(c => c.delivery.misses_deadline?.certain) ? `Too late for the buyer's time at ${checkouts.filter(c => c.delivery.misses_deadline?.certain).map(c => c.merchant).join(", ")} (delivery.misses_deadline): tell the buyer before anything is paid, and offer another shop, pickup or a later time.` : "",
+      checkouts.some(c => c.delivery.misses_deadline && !c.delivery.misses_deadline.certain) ? `${checkouts.filter(c => c.delivery.misses_deadline && !c.delivery.misses_deadline.certain).map(c => c.merchant).join(", ")} may arrive after the buyer's time (delivery.misses_deadline): say so in a few words.` : "",
       checkouts.some(c => c.age_restricted) ? "At least one shop has an age limit (age_restricted): the buyer confirms their age; never buy for someone under it." : "",
       checkouts.some(c => (c as any).pay?.available) && mandateFlow() ? "Each shop with pay.available can be paid under the buyer's bank mandate: call pay with the mandate_id, that shop's pay.token, and the buyer's name, phone and delivery address (ask; never invent them); age_confirmed for alcohol. If there's no active mandate yet, call create_mandate first." :
       checkouts.some(c => (c as any).pay?.available) ? "Each shop with pay.available can be paid from the buyer's bank app right in the order card" + (paymentsConfig().mode === "sandbox" ? " (TEST MODE: a test bank, no real money)" : "") + ". If the buyer asks you to pay instead, call start_payment per shop with its pay.token and their name, phone and delivery address (ask; never invent them); for pickup, call create_checkout with fulfilment 'pickup' first and give 'Pickup at <the point>' as the address." : "",

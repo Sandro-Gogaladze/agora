@@ -10,7 +10,7 @@
   "expiry_minutes": 15,
   "mandates": {
     "initiator": { "id": "agora", "name": "Agora", "registration": "SBX-PISP-0001" },
-    "chat_caps": { "task_max_gel": 500, "task_max_hours": 48, "standing_max_gel_per_period": 300 },
+    "chat_caps": { "task_max_gel": 500, "task_max_hours": 48, "task_min_minutes": 15, "standing_max_gel_per_period": 300 },
     "approval_minutes": 30
   },
   "test_buyers": [

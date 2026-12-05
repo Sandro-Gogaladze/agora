@@ -18,6 +18,8 @@ import { readAudit, resetAudit, verifyChain } from "../src/pay/audit.ts";
 import { signCallback } from "../src/pay/mandates.ts";
 import { INJECTED_TEXT } from "../src/shop/redteam.ts";
 import { DEMO_PAYER, DINNER, TOMORROW } from "../src/pay/demo-scenario.ts";
+import { loadMerchants } from "../src/catalog/store.ts";
+import { quoteDelivery } from "../src/shop/checkout.ts";
 
 const PORT = Number(process.env.PAY_PORT || 8795);
 let BASE = `http://localhost:${PORT}`;
@@ -188,6 +190,30 @@ try {
   check("a category the buyer never asked for: refused", notAsked.isError && notAsked.data.error === "DRAFT_CATEGORY_NOT_ASKED", notAsked.text);
   const tooBig = await call("create_mandate", { user_request: "Wine for the office party, up to 900 lari", categories: ["wine"], max_total_gel: 900 });
   check("more than a chat may ask for: sent to the bank app", tooBig.isError && tooBig.data.error === "OVER_CHAT_LIMIT", tooBig.text);
+
+  // Time: too little left, requests that run out before they're approved, a shop that can't make the buyer's time.
+  const inFive = new Date(Date.now() + 5 * 60_000).toLocaleTimeString("en-GB", { timeZone: "Asia/Tbilisi", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const tooLate = await call("create_mandate", { user_request: `Flowers delivered by ${inFive}, up to 100 lari`, categories: ["flowers"], max_total_gel: 100 });
+  check(`"by ${inFive}", 5 minutes away: TOO_LATE, no mandate`, tooLate.isError && tooLate.data.error === "TOO_LATE", tooLate.text);
+  const past = () => new Date(Date.now() - 60_000).toISOString();
+  const never = await call("create_mandate", { user_request: "Flowers for mum tomorrow, up to 100 lari", categories: ["flowers"], max_total_gel: 100 });
+  update(s => { s.agora_mandates[never.data.mandate_id].valid_until = past(); });   // time passes, no bank chosen
+  const neverNow = await call("get_mandate", { mandate_id: never.data.mandate_id });
+  const link = await get(never.data.approve_url);
+  const endedPage = await (await get(link.headers.get("location") ?? "")).text();
+  check("never taken to a bank, time ran out: ended, the assistant asks for a new time, the link says so",
+    neverNow.data.status === "expired" && /time ran out/.test(neverNow.data.next) && !neverNow.data.approve_url && link.status === 303 && endedPage.includes("This request has ended"), neverNow.text);
+  const atBank = await call("create_mandate", { user_request: "Flowers for mum tomorrow, up to 100 lari", categories: ["flowers"], max_total_gel: 100 });
+  const sent = await form(atBank.data.approve_url, { bank: "tbc-demo" });
+  const atBankId = (sent.headers.get("location") ?? "").match(/((?:BOG|TBC)-AG-\d{4})/)?.[1] ?? "";
+  update(s => { s.agora_mandates[atBank.data.mandate_id].valid_until = past(); s.mandates[atBankId].valid_until = past(); });
+  const atBankNow = await call("get_mandate", { mandate_id: atBank.data.mandate_id });
+  check("at the bank, never approved, time ran out: ended (not left waiting for the approval window)", atBankNow.data.status === "expired" && /time ran out/.test(atBankNow.data.next), atBankNow.text);
+  const vintages = loadMerchants().find(m => m.id === "8000vintages")!;
+  const at1858 = new Date("2026-12-05T14:58:00Z");   // 18:58 in Tbilisi; 8000 Vintages delivers in Tbilisi in 1–2 hours
+  const by = (when: string) => quoteDelivery(vintages, "Vake, Tbilisi", 1, 30.75, at1858, when)?.misses_deadline;
+  check("8000 Vintages at 18:58: too late for 'today by 19:00', maybe for 'by 20:00', fine for tomorrow",
+    by("today by 19:00")?.certain === true && by("today by 20:00")?.certain === false && !by("tomorrow by 19:00"), JSON.stringify([by("today by 19:00"), by("today by 20:00")]));
 
   const lilatBouquet = await firstFound({ merchant_id: "lilat", query: "bouquet", max_price: 60, limit: 1 });
   const C = await call("create_mandate", { user_request: "Flowers and a bottle of wine for Saturday, up to 150 lari", categories: ["flowers", "wine"], max_total_gel: 150, planned_items: [{ id: lilatBouquet.id }, { id: TOMORROW.picks[1].id }] });

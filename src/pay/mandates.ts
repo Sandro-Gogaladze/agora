@@ -116,8 +116,11 @@ export function createMandate(r: CreateMandateRequest, bankId: string): { mandat
 
 const ageOf = (birthYear?: number) => birthYear ? new Date().getUTCFullYear() - birthYear : undefined;
 
-// Time passes: an approval nobody gave in time is rejected; an active mandate past its end expires.
+// Time passes: a mandate past its end expires, approved or not; an approval nobody gave in time is rejected.
 function refreshStatus(m: Mandate): boolean {
+  if (m.status === "awaiting_authorisation" && Date.now() > Date.parse(m.valid_until)) {
+    m.status = "expired"; m.status_reason = "ended before it was approved"; m.closed_at = m.valid_until; return true;
+  }
   if (m.status === "awaiting_authorisation" && Date.now() > Date.parse(m.created_at) + mandatesConfig().approval_minutes * 60_000) {
     m.status = "rejected"; m.status_reason = "not approved in time"; m.closed_at = now(); return true;
   }
@@ -366,7 +369,15 @@ function notifyStatus(s: State, m: Mandate) {
 }
 
 export const notificationsFor = (iban: string, after?: string) => load().notifications.filter(n => n.iban === iban && (!after || n.at > after)).reverse();
-export const mandatesFor = (iban: string) => Object.values(load().mandates).filter(m => m.debtor?.iban === iban).sort((a, b) => b.created_at.localeCompare(a.created_at));
+/** Brings stored statuses up to date (time passes), saving and announcing each change as getMandate does. */
+export function refreshMandates(which: (m: Mandate) => boolean = () => true) {
+  for (const m of Object.values(load().mandates)) if (which(m) && refreshStatus(structuredClone(m))) getMandate(m.id);
+}
+
+export function mandatesFor(iban: string) {
+  refreshMandates(m => m.debtor?.iban === iban);
+  return Object.values(load().mandates).filter(m => m.debtor?.iban === iban).sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
 
 // ---------- Callbacks to the initiator: signed, three tries, kept in the outbox ----------
 
