@@ -186,7 +186,7 @@ export function Answer({ text, at }: { text: string; at: number }) {
 }
 
 /** Agora's product cards, as they appear under the answer (the same cards as everywhere on the site). */
-export function Panel({ panel, at }: { panel: ProductPanel; at: number }) {
+export function Panel({ panel, at, bare }: { panel: ProductPanel; at: number; bare?: boolean }) {
   return (
     <Appear at={at}>
       <WidgetHeader />
@@ -204,7 +204,7 @@ export function Panel({ panel, at }: { panel: ProductPanel; at: number }) {
               show: { opacity: 1, y: 0, transition: { duration: 0.4, delay: at + 0.15 + i * 0.12, ease: EASE } },
             }}
           >
-            <PickCard productId={p.productId} reason={p.reason} top={i === 0} />
+            <PickCard productId={p.productId} reason={p.reason} top={i === 0} bare={bare} />
           </motion.li>
         ))}
       </ul>

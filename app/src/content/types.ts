@@ -118,6 +118,36 @@ export type Transcript = {
   panel?: ProductPanel;
 };
 
+/**
+ * The "with Agora" side of the comparison, as the mandate flow runs today (docs/MANDATES.md): one
+ * line, the mandate the buyer approves at their bank with Face ID, the search within it, the top
+ * picks, the one the assistant chooses ("My choice"), the payment the bank checks against the
+ * mandate, and the last answer. Text uses the same rules as `Transcript.answer`.
+ */
+export type MandateRun = {
+  /** The one line before the mandate card. */
+  intro: string;
+  mandate: {
+    /** The bank the buyer picks on the card (the other one is shown too). */
+    bank: string;
+    otherBank: string;
+    /** The bank's mandate id, e.g. "TBC-AG-3187". */
+    ref: string;
+    /** The card's fields, as in a commercial VRP consent: label, value, and the field's standard name. */
+    fields: { label: string; value: string; code: string }[];
+  };
+  /** What the assistant did once the mandate was approved. */
+  activity: { summary: string; steps: ActivityStep[] };
+  panel: ProductPanel;
+  /** Above "My choice": which one it's buying and why. */
+  choiceText: string;
+  choice: { productId: string; reason: string; deliveryGel: number; arrives: string; budgetGel: number };
+  /** The bank's checks, in the order the bank runs them, then the order number. */
+  payment: { checks: { label: string; detail: string }[]; orderId: string };
+  /** The last answer, once paid. */
+  done: string;
+};
+
 export type Metric = {
   id: string;
   label: string;
@@ -137,7 +167,7 @@ export type Scenario = {
   /** Title of the chat, shown in the window's top bar. */
   chatTitle: string;
   without: Transcript;
-  with: Transcript;
+  with: MandateRun;
   /** Shops the web search reached (the top results). Agora reaches every shop. */
   webShopIds: string[];
   /** The plain-language result, row by row. Every "with" value must come from the shop data. */

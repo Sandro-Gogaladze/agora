@@ -8,8 +8,12 @@
  * browses the web: it reads the top search results (one shop, `webShopIds`), answers in
  * plain text, can't confirm stock or delivery, and leaves the buying to you.
  *
- * Each side is a realistic transcript: the activity list (what the assistant did), the
- * answer, and on the Agora side the product card panel. Keep them short.
+ * The "without" side is a realistic transcript: the activity list (what the assistant did) and
+ * the answer. The "with" side is the mandate flow as Agora runs it today (docs/MANDATES.md): one
+ * approval at the bank with Face ID first, then the search within it, the top picks, "My choice",
+ * and the payment the bank checks against the mandate, to "Paid". Prices and delivery were checked
+ * live on the shops' sites through the Agora MCP (5 Dec 2026); the bank, the mandate, the account
+ * and the order number are the sandbox's (made up). Keep them short.
  *
  * `outcomes` is the table under the two chats: speed, choice, visibility, price and stock, tokens,
  * convenience, paying.
@@ -74,37 +78,70 @@ export const compareScenario: Scenario = {
       "My best pick is **Kvareli Winery Saperavi 2018, around 26 GEL, from 8000 Vintages.** The page lists it as a dry red qvevri wine. I couldn't see whether it's in stock right now or whether it can still arrive today, so check the site before you plan around it.\n\n**What I couldn't check:**\n- Other shops: I only read the top search results.\n- Stock and same-day delivery.\n\nTo buy it, go to 8000vintages.ge, add it to the cart and check out there.",
   },
   with: {
-    activity: {
-      summary: "Searched Agora, checked 3 shops",
-      steps: [
-        { thought: true, detail: "I'll search the shops on Agora for a dry qvevri Saperavi under 50 ₾ and check same-day delivery." },
-        { label: "Searched Agora", detail: "saperavi qvevri dry" },
-        { label: "Used Agora: Shop delivery and terms", detail: "8000vintages" },
-        { label: "Used Agora: Shop delivery and terms", detail: "orbeliani" },
-        { label: "Used Agora: Shop delivery and terms", detail: "winedelivery" },
+    intro: "I'll ask your bank for one approval that covers this: up to 50 ₾ for wine, delivered in Tbilisi today.",
+    mandate: {
+      bank: "TBC Bank",
+      otherBank: "Bank of Georgia",
+      ref: "TBC-AG-3187",
+      fields: [
+        { label: "Total limit", value: "50.00 ₾", code: "PeriodicLimits" },
+        { label: "Max per payment", value: "50.00 ₾", code: "MaximumIndividualAmount" },
+        { label: "Valid until", value: "Today, 23:59", code: "ValidToDateTime" },
+        { label: "Pay to", value: "5 verified wine shops", code: "CreditorAccount" },
+        { label: "Categories", value: "Wine", code: "checked per item" },
+        { label: "Payments", value: "at most 1", code: "checked by the bank" },
       ],
     },
-    answer:
-      "Three fit, and all of them can reach you in Tbilisi today.\n\n**My top pick: Kvareli Winery Saperavi 2018, 26.35 ₾ (8000 Vintages).** A dry red made in qvevri in Kakheti, delivered in 1–2 hours for 4.90 ₾.\n\n**Also good: Saperavi Qvevri 2022, 32.90 ₾ (Wine Store Orbeliani).** Ripe blackberry and cherry, full-bodied. Same-day delivery if you order before 23:00.\n\nTell me which one, approve once at your bank, and I'll pay the shop and place the order.",
+    activity: {
+      summary: "Searched Agora within your mandate",
+      steps: [
+        { label: "Used Agora: Wait for approval", detail: "approved at TBC Bank" },
+        { label: "Searched Agora", detail: "saperavi qvevri dry · within the mandate" },
+        { label: "Used Agora: Show products", detail: "3 picks" },
+      ],
+    },
     panel: {
       title: "Dry qvevri Saperavi under 50 ₾, delivered today",
-      subtitle: "8000 Vintages, Wine Store Orbeliani, WineDelivery.ge · 84 matches in all",
+      subtitle: "Within your mandate · 8000 Vintages, Wine Store Orbeliani, WineDelivery.ge · 84 matches in all",
       total: 84,
       picks: [
-        { productId: "8000vintages-3001037", reason: "Top pick: best value" },
+        { productId: "8000vintages-3001037", reason: "Best value" },
         { productId: "orbeliani-40453", reason: "Same day, order by 23:00" },
         { productId: "winedelivery-656160767a50", reason: "24/7 delivery backup" },
       ],
     },
+    choiceText:
+      "Approved. Three fit, and all of them reach you today.\n\n**I'm buying Kvareli Winery Saperavi 2018 from 8000 Vintages, 26.35 ₾.** A dry red made in qvevri in Kakheti, the best value of the three, delivered in 1–2 hours for 4.90 ₾.",
+    choice: {
+      productId: "8000vintages-3001037",
+      reason: "Dry qvevri Saperavi from Kakheti, the best value of the three.",
+      deliveryGel: 4.9,
+      arrives: "today, in 1–2 hours",
+      budgetGel: 50,
+    },
+    payment: {
+      checks: [
+        { label: "Mandate approved and active", detail: "TBC Bank TBC-AG-3187 · until 23:59" },
+        { label: "Shop is on the mandate", detail: "8000 Vintages · paid to its own account ••9662" },
+        { label: "Category is allowed", detail: "Wine · the mandate allows wine" },
+        { label: "Account holder is 18 or older", detail: "verified by the bank" },
+        { label: "Within the limit per payment", detail: "31.25 ₾ of at most 50.00 ₾" },
+        { label: "Within the budget left", detail: "31.25 ₾ of 50.00 ₾ left" },
+        { label: "Payments left", detail: "payment 1 of 1" },
+        { label: "Bank paid the shop", detail: "from Sandro ••0001 · ref SBX-8F21C4" },
+      ],
+      orderId: "ORD-7C41E2A9",
+    },
+    done: "Done. **Paid 31.25 ₾** from your account straight to 8000 Vintages, and the order is with the shop. It arrives in 1–2 hours.",
   },
   webShopIds: ["8000vintages"],
   outcomes: [
     { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
     { id: "choice", label: "Choice", without: "1 bottle from 1 shop", with: "84 matches from 4 wine shops, the best 3 picked" },
     { id: "visibility", label: "Visibility", without: "Only shops that rank high in a web search", with: "Every shop on Agora, small shops included" },
-    { id: "stock", label: "Price and stock", without: "Not confirmed: it may be sold out or arrive too late", with: "Checked live on the shop's site before you pay" },
+    { id: "stock", label: "Price and stock", without: "Not confirmed: it may be sold out or arrive too late", with: "Checked live on the shop's site before it pays" },
     { id: "tokens", label: "Tokens", without: "Many spent reading whole web pages, menus and ads included", with: "Far fewer: only clean product data from each shop" },
-    { id: "convenience", label: "Convenience", without: "You open the shops' sites and compare them yourself", with: "Ask once, then compare, choose and pay, all in the chat" },
+    { id: "convenience", label: "Convenience", without: "You open the shops' sites and compare them yourself", with: "Ask and approve once; it compares, chooses and pays, all in the chat" },
     { id: "pay", label: "Paying", without: "Go to the shop's site, fill in your details and pay there yourself", with: "Approve once at your bank, within your limits; your assistant pays the shop, end to end" },
   ],
   metrics: [

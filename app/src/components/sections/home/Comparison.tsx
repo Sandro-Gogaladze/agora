@@ -4,6 +4,7 @@ import { Check, FileText, Globe, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AgoraGlyph } from "@/components/chat/ChatParts";
+import { MandateRunChat, runTimeline, useRunClock } from "@/components/chat/MandateRun";
 import { Activity, Answer, ChatWindow, Panel, transcriptTimeline, UserMessage } from "@/components/chat/RealChat";
 import { ShopLogo } from "@/components/product/ShopLogo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -21,8 +22,9 @@ type Side = "without" | "with";
 
 /**
  * "Without Agora vs with Agora": one question (a bottle of wine), two answers side by side, in chat
- * windows of the same size. Below them, what the buyer gets, as one table with a "without" and a
- * "with" column.
+ * windows of the same size. Without Agora, the assistant searches the web and answers in text; with
+ * Agora, it runs the mandate flow: one approval at the bank, then it finds, chooses and pays the shop.
+ * Below them, what the buyer gets, as one table with a "without" and a "with" column.
  */
 export function Comparison() {
   const s = compareScenario;
@@ -74,22 +76,34 @@ const CHAT_HEIGHT = "h-[540px] sm:h-[600px]";
 function SideCard({ side, scenario }: { side: Side; scenario: Scenario }) {
   const c = t.home.compare;
   const good = side === "with";
-  const chat = good ? scenario.with : scenario.without;
-  // The "without" side plays slower: it's searching the web page by page.
-  const step = good ? 0.16 : 0.42;
+  const chat = scenario.without;
+  const run = scenario.with;
+  // The "without" side searches the web page by page; the "with" side runs Agora's mandate flow.
+  const step = 0.42;
   const base = 0.9;
   const tl = transcriptTimeline(chat, base, step);
-  const answerDone = tl.done;
+  const rt = runTimeline(run, base);
+  const answerDone = good ? rt.done : tl.done;
 
   // Like a chat app, keep the newest part of the conversation in view as it appears.
   const body = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
   useEffect(() => {
-    if (!started) return;
+    if (!started || good) return;
     const follow = () => body.current?.scrollTo({ top: body.current.scrollHeight, behavior: "smooth" });
     const timers = [tl.answer, tl.panel, tl.done].map((sec) => setTimeout(follow, sec * 1000 + 450));
     return () => timers.forEach(clearTimeout);
-  }, [started, tl.answer, tl.panel, tl.done]);
+  }, [started, good, tl.answer, tl.panel, tl.done]);
+
+  // The "with" side grows as the run goes on: follow each new part, and each check as it turns green.
+  const now = useRunClock(started && good, rt.end);
+  const reached = good ? [rt.intro, rt.mandate, rt.faceId, rt.approved, rt.header, rt.panel, rt.choiceText, rt.choice, rt.pay, ...rt.checks, rt.paid, rt.done].filter((x) => now >= x).length : 0;
+  useEffect(() => {
+    if (!reached) return;
+    const follow = () => body.current?.scrollTo({ top: body.current.scrollHeight, behavior: "smooth" });
+    const timers = [setTimeout(follow, 60), setTimeout(follow, 420)];
+    return () => timers.forEach(clearTimeout);
+  }, [reached]);
 
   return (
     <motion.article
@@ -138,15 +152,21 @@ function SideCard({ side, scenario }: { side: Side; scenario: Scenario }) {
       </header>
 
       {/* 2. Which shops it reached */}
-      <ShopsReached good={good} reached={scenario.webShopIds} delay={good ? tl.steps[1] : tl.steps[tl.steps.length - 1]} />
+      <ShopsReached good={good} reached={scenario.webShopIds} delay={good ? rt.header + rt.steps[1] : tl.steps[tl.steps.length - 1]} />
 
       {/* 3. The conversation, as it looks in the assistant, in a window the same size on both sides */}
       <div className="flex flex-1 flex-col gap-3 px-4 py-4 sm:px-5">
         <ChatWindow title={scenario.chatTitle} heightClass={CHAT_HEIGHT} bodyRef={body}>
-          <UserMessage at={tl.user}>{scenario.prompt}</UserMessage>
-          <Activity summary={chat.activity.summary} steps={chat.activity.steps} at={{ header: tl.header, steps: tl.steps }} />
-          <Answer text={chat.answer} at={tl.answer} />
-          {chat.panel && <Panel panel={chat.panel} at={tl.panel} />}
+          <UserMessage at={good ? rt.user : tl.user}>{scenario.prompt}</UserMessage>
+          {good ? (
+            <MandateRunChat run={run} now={now} tl={rt} />
+          ) : (
+            <>
+              <Activity summary={chat.activity.summary} steps={chat.activity.steps} at={{ header: tl.header, steps: tl.steps }} />
+              <Answer text={chat.answer} at={tl.answer} />
+              {chat.panel && <Panel panel={chat.panel} at={tl.panel} />}
+            </>
+          )}
         </ChatWindow>
         <Staggered delay={answerDone}>
           <p

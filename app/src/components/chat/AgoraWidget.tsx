@@ -88,6 +88,7 @@ export function PickCard({
   qty = 0,
   pressed,
   planned,
+  bare,
   className,
 }: {
   productId: string;
@@ -97,6 +98,8 @@ export function PickCard({
   pressed?: boolean;
   /** Part of the assistant's plan, to be paid under the buyer's mandate: no basket button. */
   planned?: boolean;
+  /** No button at all: the picks shown under an approved mandate, where the assistant chooses and buys. */
+  bare?: boolean;
   className?: string;
 }) {
   const p = getProduct(productId);
@@ -112,7 +115,7 @@ export function PickCard({
         <h4 className="line-clamp-2 text-[12px] leading-snug font-semibold text-fg">{p.name}</h4>
         <p className="truncate text-[10.5px] text-fg-muted">{shop.name} ↗</p>
         <p className="mt-auto pt-1.5 text-[13px] font-bold text-fg tabular-nums">{formatPrice(p.price, shop.currency)}</p>
-        {planned ? (
+        {bare ? null : planned ? (
           <span className="mt-1.5 flex h-8 items-center justify-center gap-1 rounded-[9px] border border-info-line text-[11.5px] font-semibold text-info">
             <Check aria-hidden className="size-3" strokeWidth={3} />
             {t.chat.mandate.planned}
