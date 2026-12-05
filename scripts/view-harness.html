@@ -4,8 +4,8 @@
      a 3-shop checkout with bank payments, and a payment the assistant starts, when the test bank is on), proxies the
      view's tool calls to a shop server, and logs messages, context updates and links.
      In the mandate flow ("flow": "mandate") it plays the chat instead: the buyer's request, the mandate card (its bank
-     buttons open the bank in a new tab: approve there), and, when the card posts "Approved…", the top picks, my choice
-     and the payment, each as its own card, as the assistant would.
+     buttons open the bank in a new tab: approve there), and, when the card posts "Approved…", the top picks, then
+     the purchase (my choice, the bank's checks, "Purchase complete"), as the assistant would.
        PORT=8787 node src/shop/http.ts
        cd scripts && python3 -m http.server 8765      then open http://localhost:8765/view-harness.html
      Another server: http://localhost:8765/view-harness.html#https://<host>/mcp -->
@@ -82,10 +82,7 @@ if (tools.includes("buy")) {
     await card("show_products", { ids, reasons: ["Best value", "Cellar-aged", "Lightest", "Qvevri"], heading: "Dry Saperavi for dinner" }, { into: chat });
     await sleep(600);
     bubble(chat, "say", "I'm choosing the first one: dry, food-friendly, and it fits your budget with delivery.");
-    await card("show_best_pick", { product_id: ids[0], reason: "A dry Saperavi that suits dinner, from a shop that delivers to Vake in time.", mandate_id: id }, { into: chat });
-    await sleep(600);
-    bubble(chat, "say", "Starting the order and payment now, under your mandate.");
-    await card("buy", { mandate_id: id, product_id: ids[0], verify: false }, { into: chat });
+    await card("buy", { mandate_id: id, product_id: ids[0], reason: "A dry Saperavi that suits dinner, from a shop that delivers to Vake in time.", verify: false }, { into: chat });
     await sleep(2800);
     bubble(chat, "say", "Done: paid and ordered. It arrives tomorrow by 19:00.");
     log("flow done");

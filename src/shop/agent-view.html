@@ -114,7 +114,10 @@
   .ck.not_reached .dot { border-style: dashed; }
   @keyframes pop { from { transform: scale(.5); } }
   .result { margin: 6px 14px 14px; padding: 12px 13px; border-radius: 11px; display: flex; gap: 10px; align-items: center; transition: opacity .3s; }
-  .result.ok { background: var(--ok-strong); color: #fff; }
+  .result.ok { background: var(--ok-strong); color: #fff; padding: 16px; gap: 14px; }
+  .result.ok b { font-size: 16px; }
+  .result.ok .tick { width: 38px; height: 38px; font-size: 21px; }
+  .best .sec { border-top: 1px solid var(--line); }
   .result.no { background: var(--no-bg); color: var(--no); }
   .result.hide { visibility: hidden; opacity: 0; }
   .result b { font-size: 14px; }
@@ -304,34 +307,39 @@
   // ---------- 4. The payment, checked against the mandate ----------
   const PENDING = ["Mandate approved and active", "Shop is on the mandate", "Category is allowed", "Within the limit per payment", "Within the budget left", "Payments left", "Bank pays the shop"];
 
-  function payCard(d, animate) {
+  // One card: my choice (what the assistant chose and why), then the bank checking the payment against the
+  // mandate, each check turning green, then "Purchase complete".
+  function payCard(d, animate, pending = {}) {
     const p = d && d.product;
     const checks = d ? d.checks : PENDING.map((label) => ({ label, detail: "", state: "pending" }));
     const paid = d && d.status === "paid";
-    const pill = !d ? el("span", { className: "pill wait" }, el("span", { className: "spin" }), "Checking")
-      : paid ? el("span", { className: "pill ok", textContent: "✓ Paid" }) : el("span", { className: "pill no", textContent: "Not paid" });
+    const reason = (d && d.why) || pending.reason;
+    const ribbon = el("div", { className: "ribbon" },
+      !d ? el("span", { className: "spin" }) : el("span", { textContent: paid ? "✓" : "×" }),
+      !d ? "My choice · ordering and paying…" : paid ? (animate ? "My choice · paying…" : "My choice · bought") : "My choice · not paid");
+    const choice = el("div", { className: "row" }, photo(p && p.image, p && p.title, 260),
+      el("div", { className: "info" },
+        el("div", { className: "nm", textContent: p ? (p.quantity > 1 ? p.quantity + " × " : "") + p.title : "Checking price and stock on the shop's site…" }),
+        p ? el("div", { className: "sh", textContent: p.merchant, onclick: () => open(p.url) }) : null,
+        reason ? el("div", { className: "why", textContent: reason }) : null,
+        d ? el("div", { className: "total" }, el("b", { textContent: gel(d.amounts.total) }), el("span", { textContent: gel(d.amounts.items) + " + " + gel(d.amounts.delivery) + " delivery" })) : null,
+        d && d.arrives ? el("div", { className: "arr", textContent: "Arrives " + d.arrives }) : null));
     const rows = checks.map((c) => el("li", { className: "ck " + (animate ? "pending" : c.state) },
       el("span", { className: "dot", textContent: c.state === "failed" ? "×" : "✓" }),
       el("div", {}, el("div", { className: "lb", textContent: c.label }), c.detail ? el("div", { className: "dt", textContent: c.detail }) : null)));
     const result = !d ? null : paid
       ? el("div", { className: "result ok" + (animate ? " hide" : "") }, el("span", { className: "tick", textContent: "✓" }),
-          el("div", {}, el("b", { textContent: (d.already_paid ? "Already paid " : "Paid ") + gel(d.amounts.total) + " to " + p.merchant }), el("div", { className: "sub", textContent: "The order went to the shop" + (d.arrives ? " · arrives " + d.arrives : "") })))
+          el("div", {}, el("b", { textContent: d.already_paid ? "Already bought" : "Purchase complete" }), el("div", { className: "sub", textContent: gel(d.amounts.total) + " paid to " + p.merchant + " · the order went to the shop" + (d.arrives ? " · arrives " + d.arrives : "") })))
       : el("div", { className: "result no" + (animate ? " hide" : "") }, el("div", {}, el("b", { textContent: "Not paid: " + ((d.checks.find((c) => c.state === "failed") || {}).label || "the bank refused") }), el("div", { className: "sub", textContent: d.reason || "" })));
     const meta = !d ? null : el("div", { className: "meta" + (animate ? " hide" : "") },
       el("div", { textContent: "Delivery to " + d.deliver_to.name + ", " + d.deliver_to.address + (d.deliver_to.from_profile ? " (your profile" + (d.sandbox ? ", demo" : "") + ")" : "") }),
       paid ? el("div", { textContent: "Bank reference " + d.bank_reference + " · order " + d.order_id + " · budget left " + gel(d.mandate.budget_left) }) : null,
       d.sandbox ? el("div", { textContent: "Demo bank · no real money" }) : null);
-    const card = el("div", { className: "card" },
-      el("div", { className: "hd" }, el("span", { className: "ico" }, svg(ICON.card)),
-        el("div", {}, el("div", { className: "t", textContent: paid ? "Order placed and paid" : d ? "Order and payment" : "Starting your order and payment" }),
-          el("div", { className: "s", textContent: d ? "Paid from your account straight to the shop" : "Checking price, delivery and your mandate…" })), pill),
-      el("div", { className: "item" }, photo(p && p.image, p && p.title, 120),
-        el("div", { className: "info" }, el("div", { className: "nm", textContent: p ? (p.quantity > 1 ? p.quantity + " × " : "") + p.title : "Your choice" }), el("div", { className: "sh", textContent: p ? p.merchant : "…" , onclick: () => p && open(p.url) })),
-        d ? el("div", { className: "amt" }, gel(d.amounts.total), el("small", { textContent: gel(d.amounts.items) + " + " + gel(d.amounts.delivery) + " delivery" })) : null),
+    const card = el("div", { className: "card best" }, ribbon, choice,
       el("div", { className: "sec" }, "Checked by your bank against mandate ", el("b", { textContent: d ? (d.mandate.bank_mandate_id || d.mandate.id) : "…" })),
       el("ul", { className: "checks" }, ...rows),
       result, meta);
-    return { card, rows, result, meta, checks };
+    return { card, rows, result, meta, checks, ribbon };
   }
 
   // The bank checked everything before answering; the card shows those checks one after another.
@@ -341,7 +349,11 @@
     show(v.card);
     if (!animate) return;
     v.checks.forEach((c, i) => setTimeout(() => { v.rows[i].className = "ck " + c.state; size(); }, 260 * (i + 1)));
-    setTimeout(() => { v.result && v.result.classList.remove("hide"); v.meta && v.meta.classList.remove("hide"); size(); }, 260 * (v.checks.length + 1));
+    setTimeout(() => {
+      v.result && v.result.classList.remove("hide"); v.meta && v.meta.classList.remove("hide");
+      if (d.status === "paid") v.ribbon.lastChild.textContent = "My choice · bought";
+      size();
+    }, 260 * (v.checks.length + 1));
   }
 
   // ---------- routing ----------
@@ -372,8 +384,8 @@
     const a = (params && params.arguments) || {};
     if (a.user_request) show(el("div", { className: "card" }, el("div", { className: "empty" }, el("span", { className: "spin" }), "Preparing the request for your bank…")));
     else if (Array.isArray(a.ids)) show(picksSkeleton(Math.min(5, Math.max(3, a.ids.length))));
+    else if (a.product_id && a.mandate_id) show(payCard(null, false, { reason: a.reason }).card);
     else if (a.product_id && a.reason !== undefined) show(bestSkeleton());
-    else if (a.product_id && a.mandate_id) show(payCard(null).card);
   };
   app.ontoolresult = render;
   const applyTheme = (ctx) => {
