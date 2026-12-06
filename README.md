@@ -11,17 +11,23 @@
 
 <p align="center">
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-22.18+-5FA04E?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js 22.18+" /></a>
-  <a href="#run-it"><img src="https://img.shields.io/badge/TypeScript-runs_directly-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript, run directly" /></a>
+  <a href="#repository"><img src="https://img.shields.io/badge/TypeScript-runs_directly-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript, run directly" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-stdio_%7C_HTTP-ECE6DA?style=flat&logo=modelcontextprotocol&logoColor=black" alt="MCP over stdio and HTTP" /></a>
   <a href="#the-payment-in-the-chat"><img src="https://img.shields.io/badge/MCP_Apps-cards_in_the_chat-F2A93B?style=flat" alt="MCP Apps cards in the chat" /></a>
   <a href="#payments-and-standards"><img src="https://img.shields.io/badge/AP2-intent_%C2%B7_cart_%C2%B7_payment-6B5CE7?style=flat" alt="AP2: intent, cart and payment mandates" /></a>
   <a href="#payments-and-standards"><img src="https://img.shields.io/badge/Bank_mandate-cVRP_%C2%B7_sandbox-1A1630?style=flat" alt="Bank mandate: cVRP-style, sandbox" /></a>
   <br/>
   <a href="#security-and-control"><img src="https://img.shields.io/badge/Audit_log-hash--chained-3DA639?style=flat" alt="Hash-chained audit log" /></a>
-  <a href="#run-it"><img src="https://img.shields.io/badge/Mandate_checks-75_passing-3DA639?style=flat" alt="75 mandate checks passing" /></a>
-  <a href="#deploy"><img src="https://img.shields.io/badge/Live_on-Google_Cloud_Run-4285F4?style=flat&logo=googlecloud&logoColor=white" alt="Live on Google Cloud Run" /></a>
+  <a href="#when-things-go-wrong"><img src="https://img.shields.io/badge/Mandate_checks-75_passing-3DA639?style=flat" alt="75 mandate checks passing" /></a>
+  <a href="#add-agora-to-claude"><img src="https://img.shields.io/badge/Live_on-Google_Cloud_Run-4285F4?style=flat&logo=googlecloud&logoColor=white" alt="Live on Google Cloud Run" /></a>
   <a href="#the-website"><img src="https://img.shields.io/badge/Website-Next.js_16_%7C_Tailwind_4_%7C_Motion-0B0B0C?style=flat&logo=nextdotjs&logoColor=white" alt="Website: Next.js 16, Tailwind 4, Motion" /></a>
-  <a href="#gaia-hackathon-requirements"><img src="https://img.shields.io/badge/Made_for-GAIA_National_AI_Hackathon_2026-7B3FF2?style=flat&labelColor=161618" alt="Made for the GAIA National AI Hackathon 2026" /></a>
+  <a href="https://aiassociation.ge"><img src="https://img.shields.io/badge/Made_for-GAIA_National_AI_Hackathon_2026-7B3FF2?style=flat&labelColor=161618" alt="Made for the GAIA National AI Hackathon 2026" /></a>
+</p>
+
+<p align="center">
+  <b>Website:</b> <a href="https://agora-157470207506.europe-west1.run.app/">agora-157470207506.europe-west1.run.app</a>
+  <br/>
+  <b>MCP server:</b> <code>https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp</code> · <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Agora&amp;connectorUrl=https%3A%2F%2Fagent-ready-georgia-360309906000.europe-west1.run.app%2Fmcp"><b>Add to Claude</b></a>
 </p>
 
 <p align="center">
@@ -31,8 +37,7 @@
   <a href="#payments-and-standards">Payments</a> ·
   <a href="#real-vs-mock">Real vs mock</a> ·
   <a href="#the-website">Website</a> ·
-  <a href="#run-it">Run it</a> ·
-  <a href="#gaia-hackathon-requirements">GAIA</a>
+  <a href="#add-agora-to-claude">Add to Claude</a>
 </p>
 
 <p align="center">
@@ -160,11 +165,11 @@ Every scenario is played by `scripts/demo-mandate.ts` (75 checks).
 
 | Real | Mock (sandbox, marked DEMO on every screen) |
 |---|---|
-| 17 shops and 16,303 products, imported from their own websites | The bank: one built-in sandbox behind Bank of Georgia and TBC demo screens |
-| Price and stock re-checked on the shop's page before each payment | Accounts, balances, Face ID and every money movement |
-| The shops' names and published legal details | The shops' IBANs and signed agreements |
-| The mandate rules, checks, audit log and signed callbacks | "Paid = ordered": orders land on the shop's Agora page, not in its own system |
-| The shop MCP, live on Cloud Run | The website's sample numbers (metrics, reports, pricing) |
+| **A ready MCP server for every shop**: all 17 shops, live on Cloud Run, one endpoint for all of them and one per shop | The bank: one built-in sandbox behind Bank of Georgia and TBC demo screens |
+| **The real Agora pipeline**: it read each shop's own website, wrote its recipe and imported the catalog, 16,303 products in all | Accounts, balances, Face ID and every money movement |
+| Price and stock re-checked on the shop's own page before each payment | The shops' IBANs and signed agreements |
+| The shops' names and published legal details | "Paid = ordered": orders land on the shop's Agora page, not in its own system |
+| The mandate rules, checks, audit log and signed callbacks | The "Pay with Agora" Chrome extension: it shows the screens; nothing is created or paid |
 
 No real money, cards or production keys are used.
 
@@ -186,81 +191,39 @@ No real money, cards or production keys are used.
   <sub><i>Pay with Agora: added next to the payment options a shop already has.</i></sub>
 </p>
 
-<details>
-<summary><b>Run the website</b></summary>
-
-<br/>
-
-Needs Node.js 20.9 or newer.
+**Live at [agora-157470207506.europe-west1.run.app](https://agora-157470207506.europe-west1.run.app/).** To run it yourself, with Node.js 20.9 or newer:
 
 ```bash
 cd app
 npm install
-npm run dev          # http://localhost:3000
+npm run dev
 ```
 
 More in [app/README.md](app/README.md).
 
-</details>
-
 ---
 
-## Run it
+## Add Agora to Claude
 
-Needs **Node.js 22.18** or newer. The servers have no dependencies to install.
+Agora's MCP server is public and needs no account. The quickest way is the **[Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Agora&connectorUrl=https%3A%2F%2Fagent-ready-georgia-360309906000.europe-west1.run.app%2Fmcp)** link: it opens Claude with Agora already filled in. Click **Continue**, choose **No sign in**, then **Add**.
 
-```bash
-# Every mandate scene and edge case, from a clean sandbox (ends "OK: 75 passed, 0 failed")
-node scripts/demo-mandate.ts
+Or add it by hand:
 
-# The shop MCP, the bank and the demo pages on http://localhost:8787
-node src/shop/http.ts
-```
+1. In Claude on the web or desktop, open **Customize → Connectors**.
+2. Click **Add**, then **Add custom connector**.
+3. Name it **Agora**, paste this URL and click **Continue**:
 
-Then open:
+   ```
+   https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp
+   ```
 
-| Page | What |
-|---|---|
-| [`localhost:8787/demo`](http://localhost:8787/demo) | The demo, screen by screen, with autoplay |
-| [`localhost:8787/agora/control`](http://localhost:8787/agora/control) | The control room: audit log, bank decisions, callbacks |
-| [`localhost:8787/sandbox-bank/app?bank=tbc-demo`](http://localhost:8787/sandbox-bank/app?bank=tbc-demo) | The bank app: payments, pause, revoke |
+4. Under **Authentication**, choose **No sign in**, then click **Add**.
+5. In a chat, click **+** (or type **/**), open **Connectors** and switch **Agora** on.
+6. Try it: *"Use Agora to find three Georgian wines under 50 ₾ that are in stock right now."* Claude searches the shops and shows product cards with prices and a link to each shop.
 
-**Connect an assistant.** Add `https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp` as a custom connector (in Claude: Customize → Connectors), then ask: *"A bottle of dry Saperavi for dinner tomorrow, delivered to Vake by 19:00, up to 80 lari."*
+To buy, ask for something with a budget, for example *"A bottle of dry Saperavi for dinner tomorrow, delivered to Vake by 19:00, up to 80 lari."* Claude asks the bank for one approval, then finds, chooses and pays. Payments run on the sandbox bank: no real money moves.
 
-The full demo script: [docs/DEMO.md](docs/DEMO.md).
-
-### Deploy
-
-The shop MCP runs on **Google Cloud Run**, built from the `Dockerfile` on every push to `main`. Live at `https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp`. Setup: [docs/HOSTING.md](docs/HOSTING.md).
-
----
-
-## GAIA hackathon requirements
-
-**Task:** Agentic Payments and AI E-Commerce · GAIA National AI Hackathon 2026 · 5–6 December 2026
-
-| Direction | Agora |
-|---|---|
-| 01 · Mandates and human control | ✅ One mandate per task, approved at the bank; limits, pause, revoke |
-| 02 · Agent security and red-teaming | ✅ Two layers of checks; a tested prompt injection |
-| 03 · Agent-ready Georgian merchant | ✅ 17 Georgian shops, each with its own MCP endpoint |
-| 04 · Georgian shopping agent | ✅ Searches in Georgian, compares, explains its choice, pays |
-| 05 · Refunds and disputes | ◐ Refunds and an audit log for disputes; no delivery tracking yet |
-
-| Requirement | Agora |
-|---|---|
-| LLM with tool calling, agentic workflow | ✅ The assistant plans and calls Agora's tools ([What the AI does](#what-the-ai-does)) |
-| MCP | ✅ Two MCP servers, over stdio and HTTP |
-| An agentic payment standard | ✅ AP2 mandates, UCP tool names |
-| Sandbox only, no real money or keys | ✅ A built-in sandbox bank. TBC's own sandbox is not connected |
-| No ready-made platforms or scripted chatbots | ✅ The mandate engine, checks and bank are written here; the LLM decides each step |
-| Demo: full flow, payment check, a failure | ✅ [The payment in the chat](#the-payment-in-the-chat) · [When things go wrong](#when-things-go-wrong) |
-| README: design, setup, how the AI works, real vs mock | ✅ [How it works](#how-it-works) · [Run it](#run-it) · [Real vs mock](#real-vs-mock) |
-| Built at the hackathon | ⚠️ Partly. See below |
-
-**What existed before (up to 4 December).** Agora's discovery part: the admin MCP, the importer, the 17 shops, the shop MCP with search and checkout, demo payments approved one at a time, and the website.
-
-**What was built at the hackathon (5–6 December):** the mandate payments, both layers of checks, the bank's consent screen and app, signed callbacks and refunds, the audit log and control room, the prompt-injection test, the 75-check demo script and the website rewrite.
+Custom connectors work on Claude's Free plan (one connector), Pro, Max, Team and Enterprise. On Team and Enterprise, an owner [adds it for the organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Agora&connectorUrl=https%3A%2F%2Fagent-ready-georgia-360309906000.europe-west1.run.app%2Fmcp) first.
 
 ---
 
