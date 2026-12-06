@@ -25,9 +25,11 @@
 </p>
 
 <p align="center">
-  <b>Website:</b> <a href="https://agora-157470207506.europe-west1.run.app/">agora-157470207506.europe-west1.run.app</a>
-  <br/>
-  <b>MCP server:</b> <code>https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp</code> · <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Agora&amp;connectorUrl=https%3A%2F%2Fagent-ready-georgia-360309906000.europe-west1.run.app%2Fmcp"><b>Add to Claude</b></a>
+  <b>Website:</b> <a href="https://agora-157470207506.europe-west1.run.app/">Agora</a>
+  &nbsp;·&nbsp;
+  <b>MCP server:</b> <a href="https://agent-ready-georgia-360309906000.europe-west1.run.app">Agora MCP</a>
+  &nbsp;·&nbsp;
+  <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Agora&amp;connectorUrl=https%3A%2F%2Fagent-ready-georgia-360309906000.europe-west1.run.app%2Fmcp"><b>Add to Claude</b></a>
 </p>
 
 <p align="center">
@@ -248,7 +250,5 @@ Custom connectors work on Claude's Free plan (one connector), Pro, Max, Team and
 </p>
 
 <p align="center">
-  <sub>Made for the <a href="https://aiassociation.ge"><b>GAIA National AI Hackathon 2026</b></a> by the Georgian AI Association, with <a href="https://www.tbcbank.ge"><b>TBC</b></a> · Agentic Payments and AI E-Commerce · 5–6 December 2026 · University of Georgia</sub>
-  <br/>
-  <sub>Shop names, logos, products, prices and photos belong to the shops shown and come from their own websites. The GAIA and TBC logos belong to their owners. The bank screens are demos and not the banks' own systems.</sub>
+  <sub>Made for the <a href="https://aiassociation.ge"><b>GAIA National AI Hackathon 2026</b></a> by the Georgian AI Association, with <a href="https://www.tbcbank.ge"><b>TBC</b></a> · Agentic Payments and AI E-Commerce</sub>
 </p>
