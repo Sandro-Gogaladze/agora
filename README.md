@@ -194,7 +194,7 @@ Every shop on Agora gets two parts.
   <sub><i>For merchants: from a website to agent-ready, in four steps.</i></sub>
 </p>
 
-**Agora Pay: AI agents can pay the shop.** *Pay with Agora* is added to the shop's checkout, next to the payment options it already has. The buyer approves a mandate once at their bank, and their agent pays through it, bank to bank, straight to the shop's account. In this build, a demo Chrome extension shows it on the shops' own sites (see [Real vs mock](#real-vs-mock)).
+**Agora Pay: AI agents can pay the shop.** *Pay with Agora* is added to the shop's checkout, next to the payment options it already has. The buyer approves a mandate once at their bank, and their agent pays through it, bank to bank, straight to the shop's account.
 
 <p align="center">
   <img src="docs/images/website-pay-with-agora.gif" width="100%" alt="Pay with Agora: in a shop's own checkout, next to card, installments and bank transfer, Pay with Agora is added and the shop becomes payable by agents." />
