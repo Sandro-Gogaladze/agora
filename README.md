@@ -48,6 +48,10 @@
   <sub><i>One request, one approval at the bank, then the assistant finds, chooses and pays the shop.</i></sub>
 </p>
 
+<p align="center">
+  <img src="docs/images/shops-marquee.svg" width="100%" alt="Shops on Agora: 8000 Vintages, Wine Store Orbeliani, WineDelivery.ge, Wineland, Alcozon, FlowerStore.ge, Amelie, Lilat Flowers, Songflowers, Camellia, Monta&amp;Go, Biblusi and Sulakauri Publishing." />
+</p>
+
 ---
 
 ## Why Agora
