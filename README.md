@@ -20,7 +20,7 @@
   <a href="#security-and-control"><img src="https://img.shields.io/badge/Audit_log-hash--chained-3DA639?style=flat" alt="Hash-chained audit log" /></a>
   <a href="#when-things-go-wrong"><img src="https://img.shields.io/badge/Mandate_checks-75_passing-3DA639?style=flat" alt="75 mandate checks passing" /></a>
   <a href="#add-agora-to-claude"><img src="https://img.shields.io/badge/Live_on-Google_Cloud_Run-4285F4?style=flat&logo=googlecloud&logoColor=white" alt="Live on Google Cloud Run" /></a>
-  <a href="#the-website"><img src="https://img.shields.io/badge/Website-Next.js_16_%7C_Tailwind_4_%7C_Motion-0B0B0C?style=flat&logo=nextdotjs&logoColor=white" alt="Website: Next.js 16, Tailwind 4, Motion" /></a>
+  <a href="#run-the-website"><img src="https://img.shields.io/badge/Website-Next.js_16_%7C_Tailwind_4_%7C_Motion-0B0B0C?style=flat&logo=nextdotjs&logoColor=white" alt="Website: Next.js 16, Tailwind 4, Motion" /></a>
   <a href="https://aiassociation.ge"><img src="https://img.shields.io/badge/Made_for-GAIA_National_AI_Hackathon_2026-7B3FF2?style=flat&labelColor=161618" alt="Made for the GAIA National AI Hackathon 2026" /></a>
 </p>
 
@@ -38,7 +38,8 @@
   <a href="#security-and-control">Security</a> ·
   <a href="#payments-and-standards">Payments</a> ·
   <a href="#real-vs-mock">Real vs mock</a> ·
-  <a href="#the-website">Website</a> ·
+  <a href="#agora-mcp-and-agora-pay">MCP &amp; Pay</a> ·
+  <a href="#run-the-website">Website</a> ·
   <a href="#add-agora-to-claude">Add to Claude</a>
 </p>
 
@@ -181,9 +182,11 @@ No real money, cards or production keys are used.
 
 ---
 
-## The website
+## Agora MCP and Agora Pay
 
-[`app/`](app/) is Agora's website: one static page for shoppers and for merchants, built with Next.js 16, Tailwind CSS 4 and Motion. Its animations pause off screen and respect reduced motion.
+Every shop on Agora gets two parts.
+
+**Agora MCP: AI agents can find the shop.** The shop gives its website and a few business details, and the Agora pipeline does the rest. It reads the whole site, writes a recipe for where the products are, tests the recipe against the shop's live pages, then imports every product into the shop's own MCP server. Claude, ChatGPT, Gemini or any other AI agent can then search the products, compare them and check live price and stock.
 
 <p align="center">
   <img src="docs/images/website-onboarding.gif" width="100%" alt="The onboarding animation: a shop joins with its website, legal name and IBAN; Agora verifies the business, reads the site and imports every product, then adds Pay with Agora; the shop is agent-ready in Claude, ChatGPT, Gemini and any AI agent." />
@@ -191,13 +194,19 @@ No real money, cards or production keys are used.
   <sub><i>For merchants: from a website to agent-ready, in four steps.</i></sub>
 </p>
 
+**Agora Pay: AI agents can pay the shop.** *Pay with Agora* is added to the shop's checkout, next to the payment options it already has. The buyer approves a mandate once at their bank, and their agent pays through it, bank to bank, straight to the shop's account. In this build, a demo Chrome extension shows it on the shops' own sites (see [Real vs mock](#real-vs-mock)).
+
 <p align="center">
   <img src="docs/images/website-pay-with-agora.gif" width="100%" alt="Pay with Agora: in a shop's own checkout, next to card, installments and bank transfer, Pay with Agora is added and the shop becomes payable by agents." />
   <br/>
   <sub><i>Pay with Agora: added next to the payment options a shop already has.</i></sub>
 </p>
 
-**Live at [agora-157470207506.europe-west1.run.app](https://agora-157470207506.europe-west1.run.app/).** To run it yourself, with Node.js 20.9 or newer:
+---
+
+## Run the website
+
+[`app/`](app/) is Agora's website: one static page for shoppers and for merchants, built with Next.js 16, Tailwind CSS 4 and Motion. **Live at [agora-157470207506.europe-west1.run.app](https://agora-157470207506.europe-west1.run.app/).** To run it yourself, with Node.js 20.9 or newer:
 
 ```bash
 cd app
